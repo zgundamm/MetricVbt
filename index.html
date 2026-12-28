@@ -333,13 +333,15 @@ font-size:13px;line-height:1.45;color:var(--muted)}
   </section>
   <section class="card">
     <h2>壺鈴 swing 為什麼用角速度？還能用在哪？</h2>
-    <p><b>是，swing 用角速度更準、也更合理。</b>壺鈴走的是以髖部為支點的弧線，線速度（m/s）＝角速度 × 擺長（髖到壺鈴距離），手臂長、站距不同，線速度就不同，跨人／跨重量不好比；而且只算垂直分量會低估弧線速度。角速度（rad/s，同時顯示 deg/s）只看「髖→壺鈴擺角」變化快慢，<b>不需要長度校準</b>（角度與距離無關），少一個誤差來源，也直接反映髖部爆發出力與擺盪節奏。本 app 追蹤壺鈴點位相對骨架髖中點的擺角，報每下平均角速度、峰值角速度（參考）與角速度損失率，語音只報平均角速度數字。</p>
+    <p><b>是，swing 用角速度更準、也更合理。</b>壺鈴走的是以肩膀為軸心的弧線（肩—手腕—壺鈴是固定擺長的擺臂），線速度（m/s）＝角速度 × 擺長（肩到壺鈴距離），手臂長、站距不同，線速度就不同，跨人／跨重量不好比；而且只算垂直分量會低估弧線速度。角速度（rad/s，同時顯示 deg/s）只看「肩→壺鈴擺角」變化快慢，<b>不需要長度校準</b>（角度與距離無關），少一個誤差來源，也直接反映髖部爆發出力與擺盪節奏。本 app 追蹤壺鈴點位相對骨架肩膀的擺角（肩軸擺角，與舊版髖軸數字不可直接比較，同一組內的損失率不受影響），報每下平均角速度、峰值角速度（參考）與角速度損失率，語音只報平均角速度數字。</p>
     <p>角速度還適合：<b>壺鈴 clean／snatch</b>（同樣是髖驅動弧線）、<b>深蹲／硬舉的髖膝伸展角速度</b>（看關節出力時機）、<b>啞鈴側平舉／肩推</b>等繞肩關節的動作、<b>引體向上擺盪</b>（kipping 擺角）、以及揮棒／投擲類的旋轉爆發。反之槓鈴深蹲硬舉臥推是近垂直直線，維持線速度 m/s 才能對照 %1RM 速度區間；兩者不要混比。</p>
-    <p class="muted">限制：角速度仍是 2D 側面投影，手機要正側面、壺鈴與髖同平面；峰值角速度受推論幀數影響最大，所以以平均角速度與損失率為主，幀數低於 15fps 時畫面會提示僅供參考。</p>
+    <p class="muted">限制：角速度仍是 2D 側面投影，手機要正側面、肩髖膝踝與壺鈴同平面且全程入鏡；峰值角速度受推論幀數影響最大，所以以平均角速度與損失率為主，幀數低於 15fps 時畫面會提示僅供參考。</p>
   </section>
   <section class="card">
     <h2>遮擋推估（所有動作）</h2>
-    <p><b>壺鈴 swing 胯下遮擋</b>：壺鈴盪過胯下被腳擋住、單點追蹤抓不到時，app 會自動用骨架的<b>髖部＋手腕／前臂方向</b>推估壺鈴位置與擺角（畫面橘色虛線圈標「推估中」），遮擋段以推估／預測插值連續計算，<b>不中斷計數</b>；壺鈴一露出、重新抓到就自動接回實際追蹤。為避免追蹤點黏在腳上，swing 搜尋會排除／重罰骨架腿部區、搜尋中心跟著擺角軌跡預測走、提高接回信心門檻，後擺段也不讓樣板適應腳的紋理。圈選時只留細黃圈（圓周無黃點）＋中心紅色十字準心，不擋器材邊界與中心。開始前用圓圈圈住壺鈴（大小可調）抓點，圈得越貼合、圓心對準鈴身／把手，追蹤越準、遮擋後也越容易接回。</p>
+    <p><b>壺鈴 swing 胯下遮擋</b>：壺鈴盪過胯下被腳擋住、單點追蹤抓不到時，app 以<b>肩膀為軸心</b>推估：肩—手腕—壺鈴擺臂長固定，先在壺鈴可見段學習擺長與「軀幹前傾＋膝屈曲 → 擺角」對照（上擺／下擺分開學），遮擋時融合擺錘動力（重力）、<b>髖鉸鏈與膝的伸展速度</b>（髖膝開始伸展＝後擺轉折、伸展完成＝前擺到頂，轉折時機由此預測）、髖膝角度對照目標與手腕方向，推估壺鈴位置與擺角（畫面橘色虛線圈＋肩到壺鈴虛線標「推估中」，畫面同時顯示髖鉸鏈／膝角度），遮擋段連續計算，<b>不中斷計數</b>；壺鈴一露出、重新抓到就自動接回實際追蹤。</p>
+    <p><b>讓推估更準的調整</b>：①正式組前先做 2–3 下暖身、讓壺鈴全程可見，畫面顯示「肩軸模型已校準」後再開始（學習到的擺長與髖膝對照會保留到正式組）；②正側面、手機約腰高、距離 3–4 公尺，肩髖膝踝全程入鏡，寬鬆衣物與深色長褲會讓髖膝點跳動，盡量貼身；③手臂打直不要屈肘拉壺鈴，擺長固定推估才成立；④壺鈴貼一小塊亮色膠帶、圓圈貼合鈴身，可見段抓得越穩，學習越準、遮擋後接回越快；⑤若肩膀被擋或出鏡，推估會停（肩是軸心，不能用髖代替），請調整站位讓肩全程可見。</p>
+    <p>為避免追蹤點黏在腳上，swing 搜尋會排除／重罰骨架腿部區、搜尋中心跟著擺角軌跡預測走、提高接回信心門檻，後擺段也不讓樣板適應腳的紋理。圈選時只留細黃圈（圓周無黃點）＋中心紅色十字準心，不擋器材邊界與中心。開始前用圓圈圈住壺鈴（大小可調）抓點，圈得越貼合、圓心對準鈴身／把手，追蹤越準、遮擋後也越容易接回。</p>
     <p><b>其他動作也一樣有推估</b>：深蹲保護桿擋住髖／膝（骨架模式逐關節橘虛線推估；器材模式追槓片本來就不受髖膝遮擋影響）、槓片／啞鈴／壺鈴被擋或點位遺失、引體向上髖點遺失時，都會用<b>前一刻位置＋速度</b>推估插值連續計算，畫面標「推估中」，重新抓到自動接回實際追蹤；含推估段的次數會在結果標「推估」。若遮擋超過約 1.5 秒仍抓不到，推估會停止餵入、畫面標「數據僅供參考，已暫停計數」並作廢當前段，避免假次數，請確認正側面、全身／器材入鏡後再繼續。</p>
   </section>
   <section class="card">
@@ -1151,7 +1153,7 @@ var EXERCISES=[
  {id:"kb-squat",name:"壺鈴深蹲",cat:"dumbbell",track:"wrist",autoTrack:"equipment",metric:"linear",unit:"m/s",minDisp:0.2,calibDefault:20,presets:[[15,"15cm"],[20,"20cm"],[25,"25cm"],[30,"30cm"]],
   guide:"<b>②壺鈴深蹲（高腳杯）</b>：自動單點追壺鈴、先以壺鈴尺寸校準。看站起平均速度＋損失率。"},
  {id:"kb-swing",name:"壺鈴 swing",cat:"dumbbell",track:"hip",autoTrack:"hybrid",metric:"angular",unit:"rad/s",minDisp:0.7,calibDefault:20,presets:[],
-  guide:"<b>②壺鈴 swing（角速度）</b>：自動切骨架＋器材混合追蹤——骨架抓髖中點、圓圈圈選壺鈴追蹤（大小可調），算壺鈴相對髖部的<b>擺角變化率</b>；盪過胯下被腳擋住時自動以髖＋手腕／前臂方向推估擺角（畫面標「推估中」），不中斷計數，露出後自動接回，以平均角速度 rad/s（同步顯示 deg/s）為主、峰值參考，損失率門檻沿用，語音報角速度數字。角度與距離無關，<b>免長度校準</b>；正側面拍攝、髖與壺鈴同平面。"},
+  guide:"<b>②壺鈴 swing（角速度）</b>：自動切骨架＋器材混合追蹤——骨架抓肩膀（軸心）＋髖膝角度、圓圈圈選壺鈴追蹤（大小可調），算壺鈴相對肩膀的<b>擺角變化率</b>；盪過胯下被腳擋住時自動以肩軸固定擺長＋髖鉸鏈／膝伸展速度推估擺角（先做2-3下全程可見讓模型學習擺長）（畫面標「推估中」），不中斷計數，露出後自動接回，以平均角速度 rad/s（同步顯示 deg/s）為主、峰值參考，損失率門檻沿用，語音報角速度數字。角度與距離無關，<b>免長度校準</b>；正側面拍攝、肩髖膝與壺鈴同平面。"},
  {id:"pullup",name:"引體向上",cat:"body",track:"hip",autoTrack:"skeleton",metric:"linear",unit:"m/s",minDisp:0.22,calibDefault:55,presets:[[50,"軀幹 50"],[55,"軀幹 55"],[60,"軀幹 60"]],
   guide:"<b>③引體向上</b>：自動切骨架追<b>左右髖中點</b>（手腕握槓不動不能追）。先靜止懸吊，用髖—肩距離校準（輸入實際軀幹長 cm 後按懸吊校準），只算拉起向心平均速度；髖水平擺盪過大會提示僅供參考。髖點被擋／遺失時自動以位置＋速度推估（畫面標「推估中」）不中斷，恢復自動接回。"}
 ];
@@ -1170,17 +1172,35 @@ var equip={point:null,smooth:null,template:null,offX:null,offY:null,
 /* 圓圈圈選：拖移圓圈圈住槓片／器材，滑桿／捏合／＋－調大小。
    r 為半徑（正規化Y單位），圓直徑 2r＝校準長度，圓心＝追蹤點。 */
 var circleSel={active:false,purpose:"calib",cx:0.5,cy:0.5,r:0.16};
-/* swing 胯下遮擋推估：壺鈴被腳擋住抓不到時，以骨架髖＋手腕／
-   前臂方向推估壺鈴位置與擺角，遮擋段插值不中斷計數。 */
-var swingEst={active:false,pos:null,theta:null,lastTheta:null,lastT:0,
-  omega:0,armLen:0,occlSince:0};
-function resetSwingEst(){swingEst={active:false,pos:null,theta:null,
-  lastTheta:null,lastT:0,omega:0,armLen:0,occlSince:0};}
+/* swing 肩軸擺臂模型：動作以肩膀為軸心，肩—手腕—壺鈴擺臂長固定，
+   擺角 theta＝肩→壺鈴相對垂直的角度。可見段學習擺長 armLen（肩→壺鈴）
+   與「軀幹前傾＋膝屈曲 → 擺角」對照（上擺／下擺分開學，含遲滯）；
+   胯下遮擋時以肩為支點，用擺錘動力（重力）＋髖鉸鏈／膝伸展速度驅動
+   ＋髖膝角度對照目標＋手腕方向融合推估，遮擋段不中斷計數。 */
+function makeSwingReg(a,b,c){return{w:[a,b,c],
+  P:[[0.3,0,0],[0,0.6,0],[0,0,0.6]],n:0};}
+function makeSwingEst(){return{active:false,pos:null,theta:null,
+  lastTheta:null,lastT:0,lastEstT:0,omega:0,armLen:0,occlSince:0,
+  staleHandled:false,pivot:null,face:0,phiMax:0,phiMin:0,learnN:0,
+  torsoLen:0,jointT:0,alpha:null,hinge:null,knee:null,
+  alphaVel:0,hingeVel:0,kneeVel:0,
+  regRise:makeSwingReg(1.32,-1.95,-0.55),
+  regFall:makeSwingReg(1.28,-1.85,-0.5)};}
+var swingEst=makeSwingEst();
+/* keep=true：保留已學習的擺長／髖膝對照（暖身可見段學到的不浪費，
+   正式組與重新抓點沿用）；換動作／重開相機才全部重學。 */
+function resetSwingEst(keep){
+  var old=swingEst;swingEst=makeSwingEst();
+  if(keep&&old){swingEst.armLen=old.armLen;swingEst.torsoLen=old.torsoLen;
+    swingEst.face=old.face;swingEst.phiMax=old.phiMax;
+    swingEst.phiMin=old.phiMin;swingEst.learnN=old.learnN;
+    swingEst.regRise=old.regRise;swingEst.regFall=old.regFall;}
+}
 /* ===== 通用遮擋推估（所有動作） =====
    深蹲保護桿擋髖／膝、槓片／啞鈴／壺鈴被擋、引體髖點遺失時，
    用前一刻位置＋速度（衰減外推）插值不中斷，畫面橘虛線標「推估中」；
    遮擋超過 1.5 秒停止餵入、標僅供參考並作廢當前段，避免假計數；
-   重新抓到自動接回實際追蹤。swing 另有髖＋手腕專用推估。 */
+   重新抓到自動接回實際追蹤。swing 另有肩軸＋髖膝專用推估。 */
 function makeOcclEst(){return{active:false,pos:null,vel:{x:0,y:0},
   lastPos:null,lastT:0,estT:0,occlSince:0,stale:false,staleHandled:false};}
 var occlEquip=makeOcclEst(),occlSkel=makeOcclEst();
@@ -1303,14 +1323,14 @@ function renderSettings(){
     b.className=b.dataset.v===settings.trackMode?"on":"";
   });
   $("trackModeGuide").innerHTML=isHybrid()
-    ?"<b>骨架＋器材混合</b>：swing 專用，骨架抓髖中點＋圓圈圈選壺鈴算擺角角速度（rad/s／deg/s），免長度校準；胯下／髖點遮擋自動推估不中斷，需載入 AI 模型。"
+    ?"<b>骨架＋器材混合</b>：swing 專用，骨架抓肩膀（軸心）＋髖膝角度、圓圈圈選壺鈴算肩軸擺角角速度（rad/s／deg/s），免長度校準；胯下遮擋以肩軸＋髖膝推估不中斷，需載入 AI 模型。"
     :(isEquip()
       ?"<b>器材單點</b>："+(ex.cat==="barbell"?"追槓片中心":"追器材本身")+"，按「開始量測」自動全螢幕，用圓圈圈住器材校準（大小可調、圓直徑＝校準長度、圓心＝追蹤點），黃圈跟住自動開始，不需 AI 模型。器材被擋／點位遺失時自動推估（橘虛線「推估中」）不中斷，露出自動接回。"
       :"<b>人體骨架</b>："+(ex.cat==="body"?"追左右髖中點，懸吊髖—肩距校準":"手動覆寫：骨架關節量測，準度不如追槓片，僅供參考")+"，需先載入 AI 模型並全身入鏡。關節被保護桿等擋住／遺失時逐點推估（橘虛線）不中斷，恢復自動接回。");
   $("equipModelNote").classList.toggle("hidden",!isEquip());
   updateHudBtns();
   $("stageHint").textContent=isHybrid()
-    ?"手機正側面固定、全身入鏡；用圓圈圈住壺鈴（拖移＋滑桿／捏合／＋－調大小），骨架同時抓髖部；盪過胯下被擋住會自動推估（橘虛線圈），不中斷計數。"
+    ?"手機正側面固定、全身入鏡；用圓圈圈住壺鈴（拖移＋滑桿／捏合／＋－調大小），骨架同時抓肩髖膝；先做2-3下全程可見學習擺長，盪過胯下被擋住會以肩軸＋髖膝自動推估（橘虛線圈），不中斷計數。"
     :(isEquip()
       ?"手機側面固定、鏡頭與器材路徑垂直；用圓圈圈住"+(ex.cat==="barbell"?"槓片（圓心對槓片中心）":"器材")+"，大小可調，黃圈跟住即可開始。"
       :"手機側面固定、距離約 3–4 公尺、全身入鏡；引體向上先靜止懸吊校準髖—肩距。");
@@ -1380,14 +1400,14 @@ function setTrackMode(mode){
 }
 function clearEquipPoint(){
   equip.point=null;equip.smooth=null;equip.template=null;equip.score=null;
-  equip.lost=0;trail=[];resetRepTrack();resetSwingEst();resetAllOccl();
+  equip.lost=0;trail=[];resetRepTrack();resetSwingEst(true);resetAllOccl();
   if(live.running)activateCircle(calib.scale||isHybrid()?"equip":"calib");
 }
 function setCalibCm(v){settings.calibCm=v;$("calibCm").value=v;saveSettings();}
 function updateCalibStatus(){
   var ex=curEx();
   $("calibStatus").textContent=isAngular()
-    ?"角速度以擺角變化率計算，與距離無關，免長度校準 ✓ 只需正側面拍攝、用圓圈圈住壺鈴（大小可調），骨架同時抓髖部；胯下遮擋自動推估。"
+    ?"角速度以擺角變化率計算，與距離無關，免長度校準 ✓ 只需正側面拍攝、用圓圈圈住壺鈴（大小可調），骨架同時抓肩髖膝；胯下遮擋以肩軸＋髖膝推估。"
     :(calib.scale
       ?"已校準 ✓（比例已儲存，換手機位置或距離後請重新校準）"
       :(ex.cat==="body"
@@ -1603,7 +1623,7 @@ function captureEquipPoint(x,y,halfOpt){
   equip.point={x:cx/f.w,y:cy/f.h};
   equip.smooth={x:equip.point.x,y:equip.point.y};
   equip.score=0;equip.lost=0;equip.search=26;
-  trail=[];resetRepTrack();resetSwingEst();resetAllOccl();
+  trail=[];resetRepTrack();resetSwingEst(true);resetAllOccl();
   return true;
 }
 function equipMatchScore(f,cx,cy,bestScore){
@@ -1932,6 +1952,14 @@ function drawOverlay(pts,tp){
   if(swingEst.active&&swingEst.pos){ /* 胯下遮擋推估中：橘色虛線圈＋標示 */
     var ep=swingEst.pos,er=Math.max(20,(equip.half/Math.max(1,equip.h))*m.dh);
     ctx.save();
+    if(swingEst.pivot){ /* 肩軸擺臂：肩→推估壺鈴虛線，看得出推估跟著肩走 */
+      ctx.strokeStyle="rgba(255,152,0,.85)";ctx.lineWidth=2;
+      ctx.setLineDash([5,5]);ctx.beginPath();
+      ctx.moveTo(X(swingEst.pivot),Y(swingEst.pivot));
+      ctx.lineTo(X(ep),Y(ep));ctx.stroke();ctx.setLineDash([]);
+      ctx.fillStyle="#ff9800";ctx.beginPath();
+      ctx.arc(X(swingEst.pivot),Y(swingEst.pivot),5,0,7);ctx.fill();
+    }
     ctx.strokeStyle="#ff9800";ctx.lineWidth=3;ctx.setLineDash([7,6]);
     ctx.beginPath();ctx.arc(X(ep),Y(ep),er,0,7);ctx.stroke();
     ctx.setLineDash([]);
@@ -1975,13 +2003,114 @@ function drawOverlay(pts,tp){
     ctx.lineTo(X(calib.points[1]),Y(calib.points[1]));ctx.stroke();
   }
 }
-/* ===== swing 胯下遮擋推估 =====
-   壺鈴盪過胯下被腳擋住、樣板追蹤遺失時，不中斷：以骨架髖中點為
-   支點，用手腕位置＋前臂（肘→腕）方向往外延伸推估壺鈴位置與擺角；
-   手腕也抓不到時用上一刻擺角＋角速度預測（插值）。遮擋超過 1.5 秒
-   停止推估避免假次數；壺鈴露出重新抓到即自動接回實際追蹤。 */
-function swingThetaOf(pos,hip,aspect){
+/* ===== swing 肩軸推估 =====
+   壺鈴盪過胯下被腳擋住、樣板追蹤遺失時，不中斷：以肩膀為軸心，
+   肩—手腕—壺鈴視為固定擺長的擺臂。可見段先學習擺長與
+   「軀幹前傾角＋膝屈曲角 → 肩軸擺角」對照（上擺／下擺分開）；
+   遮擋時融合四路訊號推估擺角與位置：
+   ①擺錘動力：重力把擺拉回最低點（係數由擺長／軀幹長換算）；
+   ②髖膝驅動：髖鉸鏈與膝的伸展速度把壺鈴往前送、屈曲把壺鈴往後帶，
+     髖膝開始伸展＝後擺轉折、伸展完成＝前擺到頂，時機由此預測；
+   ③髖膝角度對照目標：目前前傾／膝角在可見段通常對應的擺角；
+   ④手腕／手肘方向：手臂打直時肩→手腕方向就是擺臂方向。
+   遮擋超過 1.5 秒停止推估避免假次數；露出重新抓到即接回實際追蹤。
+   擺角一律以肩為軸（肩→壺鈴），與舊版髖軸數字不可直接比較，
+   同一組內的損失率不受影響。 */
+function swingPhiOf(pos,pivot,aspect){
+  return Math.atan2((pos.x-pivot.x)*aspect,pos.y-pivot.y);
+}
+function swingThetaOf(pos,hip,aspect){ /* 髖相對角，僅供相容保留 */
   return Math.atan2((pos.x-hip.x)*aspect,pos.y-hip.y);
+}
+function jointFlex(ax,ay,bx,by){ /* 兩向量夾角的補角：打直=0，屈曲為正 */
+  var la=Math.hypot(ax,ay),lb=Math.hypot(bx,by);
+  if(la<0.02||lb<0.02)return null;
+  var c=(ax*bx+ay*by)/(la*lb);
+  return Math.PI-Math.acos(Math.max(-1,Math.min(1,c)));
+}
+/* 一幀的肩／髖／膝／手腕狀態與角度（x 以 aspect 校正成等比座標） */
+function swingJoints(pts,aspect){
+  var d=pts._draw||pts;
+  var sh=trackPoint(d,"shoulder"),hip=trackPoint(d,"hip");
+  var legSide=0,legScore=-1,armSide=0,armScore=-1,i,sc;
+  [[11,13,15],[12,14,16]].forEach(function(t,idx){
+    sc=Math.min(d[t[0]].conf,d[t[1]].conf,d[t[2]].conf);
+    if(sc>legScore){legScore=sc;legSide=idx;}
+  });
+  [[5,7,9],[6,8,10]].forEach(function(t,idx){
+    sc=Math.min(d[t[0]].conf,d[t[1]].conf,d[t[2]].conf);
+    if(sc>armScore){armScore=sc;armSide=idx;}
+  });
+  var knee=d[legSide?14:13],ankle=d[legSide?16:15];
+  var elbow=d[armSide?8:7],wrist=d[armSide?10:9];
+  var alpha=Math.atan2((sh.x-hip.x)*aspect,-(sh.y-hip.y)); /* 軀幹前傾，0=直立 */
+  var hinge=jointFlex((sh.x-hip.x)*aspect,sh.y-hip.y,
+                      (knee.x-hip.x)*aspect,knee.y-hip.y); /* 髖鉸鏈屈曲 */
+  var kneeFlex=jointFlex((hip.x-knee.x)*aspect,hip.y-knee.y,
+                         (ankle.x-knee.x)*aspect,ankle.y-knee.y);
+  return{sh:sh,hip:hip,knee:knee,ankle:ankle,elbow:elbow,wrist:wrist,
+    alpha:alpha,hinge:hinge,kneeFlex:kneeFlex,
+    torsoLen:Math.hypot((sh.x-hip.x)*aspect,sh.y-hip.y),
+    shOk:sh.conf>=0.25||!!sh.estimated,
+    shReal:sh.conf>=0.25&&!sh.estimated,
+    hipOk:hip.conf>=0.25||!!hip.estimated,
+    hipReal:hip.conf>=0.25&&!hip.estimated,
+    legReal:knee.conf>=0.25&&ankle.conf>=0.25&&!knee.est&&!ankle.est};
+}
+/* 髖膝角度速度（EMA 微分）＋面向判定；每幀只呼叫一次 */
+function updateSwingJointVel(js,now){
+  var dt=swingEst.jointT?(now-swingEst.jointT)/1000:0;
+  if(dt>0.005&&dt<0.3&&swingEst.alpha!==null){
+    function vel(oldV,cur,prev){
+      if(cur===null||prev===null)return oldV*0.8;
+      var v=Math.max(-6,Math.min(6,(cur-prev)/dt));
+      return oldV*0.55+v*0.45;
+    }
+    swingEst.alphaVel=vel(swingEst.alphaVel,js.alpha,swingEst.alpha);
+    swingEst.hingeVel=vel(swingEst.hingeVel,js.hinge,swingEst.hinge);
+    swingEst.kneeVel=vel(swingEst.kneeVel,js.kneeFlex,swingEst.knee);
+  }
+  swingEst.alpha=js.alpha;swingEst.hinge=js.hinge;swingEst.knee=js.kneeFlex;
+  swingEst.jointT=now;
+  if(swingSign)swingEst.face=swingSign;
+  else if(Math.abs(js.alpha)>0.35)swingEst.face=js.alpha>0?1:-1;
+}
+/* 髖膝伸展驅動（前擺為正的角加速度）：鉸鏈／膝屈曲把壺鈴往後帶，
+   伸展把壺鈴往前送；後擺轉折與前擺到頂的時機主要由此決定。 */
+function swingDriveF(){
+  if(!swingEst.face)return 0;
+  var d=-1.2*(swingEst.face*swingEst.alphaVel)
+        -0.7*swingEst.hingeVel-0.5*swingEst.kneeVel;
+  return Math.max(-7,Math.min(7,d));
+}
+function swingPendK(){ /* 重力係數 g/L：擺長以軀幹長（約55cm）換算公尺 */
+  if(swingEst.armLen>0.05&&swingEst.torsoLen>0.05){
+    var Lm=Math.max(0.45,Math.min(1.1,
+      swingEst.armLen/swingEst.torsoLen*0.55));
+    return Math.max(8,Math.min(18,9.81/Lm));
+  }
+  return 11;
+}
+function swingRegPred(reg,alphaF,kneeFlex){
+  return reg.w[0]+reg.w[1]*alphaF+reg.w[2]*(kneeFlex||0);
+}
+/* 線上遞迴最小平方（遺忘因子）：可見段持續校正髖膝→擺角對照，
+   離群樣本（樣板黏腳等）誤差過大直接丟棄，係數夾在合理範圍。 */
+function swingRegLearn(reg,alphaF,kneeFlex,phiF){
+  var x=[1,alphaF,kneeFlex||0],lam=0.996,i,j;
+  var err=phiF-swingRegPred(reg,alphaF,kneeFlex);
+  if(Math.abs(err)>0.6)return;
+  var Px=[0,0,0];
+  for(i=0;i<3;i++)for(j=0;j<3;j++)Px[i]+=reg.P[i][j]*x[j];
+  var den=lam+x[0]*Px[0]+x[1]*Px[1]+x[2]*Px[2];
+  var K=[Px[0]/den,Px[1]/den,Px[2]/den];
+  for(i=0;i<3;i++)reg.w[i]+=K[i]*err;
+  for(i=0;i<3;i++)for(j=0;j<3;j++)
+    reg.P[i][j]=(reg.P[i][j]-K[i]*Px[j])/lam;
+  reg.w[0]=Math.max(0.6,Math.min(1.8,reg.w[0]));
+  reg.w[1]=Math.max(-3,Math.min(-0.8,reg.w[1]));
+  reg.w[2]=Math.max(-1.5,Math.min(0.3,reg.w[2]));
+  reg.n++;
 }
 /* 腿部遮擋區：髖—膝—踝骨架線段（r 為半寬，正規化Y單位）。
    壺鈴盪過胯下時樣板最容易黏上大腿／小腿／鞋的深色紋理，
@@ -2003,90 +2132,136 @@ function segDist(px,py,sg,aspect){
   var t=L2?Math.max(0,Math.min(1,((X-x1)*dx+(Y-y1)*dy)/L2)):0;
   return Math.hypot(X-(x1+dx*t),Y-(y1+dy*t));
 }
-/* 擺角軌跡預測：上一刻擺角＋角速度（含重力把擺拉回最低點的
-   修正），換算預測壺鈴位置，搜尋中心與先驗都跟著擺弧走，
+/* 擺弧軌跡預測（肩軸）：上一刻擺角＋角速度＋重力／髖膝驅動，
+   換算預測壺鈴位置，搜尋中心與先驗都跟著肩軸擺弧走，
    胯下遮擋後一露出就容易在預測位置附近接回，而不是黏在腳上。 */
-function swingPred(hip,aspect,now){
-  if(swingEst.lastTheta===null||!(swingEst.armLen>0.05))return null;
+function swingPred(js,aspect,now){
+  if(swingEst.lastTheta===null||!(swingEst.armLen>0.05)||!js.shOk)
+    return null;
   var base=(swingEst.active&&swingEst.theta!==null)
     ?swingEst.theta:swingEst.lastTheta;
   var prevT=(swingEst.active&&swingEst.lastEstT)
     ?swingEst.lastEstT:swingEst.lastT;
   var dt=prevT?Math.max(0,Math.min(0.25,(now-prevT)/1000)):0;
-  var theta=base+swingEst.omega*dt-3.5*Math.sin(base)*dt*dt;
-  theta=Math.max(-1.7,Math.min(1.7,theta));
+  var acc=-swingPendK()*Math.sin(base)
+          +(swingEst.face?swingEst.face*swingDriveF():0);
+  var theta=base+swingEst.omega*dt+0.5*acc*dt*dt;
+  theta=Math.max(-1.75,Math.min(1.75,theta));
   return{theta:theta,pos:{
-    x:hip.x+Math.sin(theta)*swingEst.armLen/aspect,
-    y:hip.y+Math.cos(theta)*swingEst.armLen}};
+    x:js.sh.x+Math.sin(theta)*swingEst.armLen/aspect,
+    y:js.sh.y+Math.cos(theta)*swingEst.armLen}};
 }
-
-function noteSwingVisible(theta,pos,hip,aspect,now){
+/* 壺鈴可見：更新角速度，並用這段可見資料學習擺長與髖膝對照 */
+function noteSwingVisible(theta,pos,js,aspect,now){
   var prevT=swingEst.active&&swingEst.lastEstT?swingEst.lastEstT:swingEst.lastT;
   var prevTheta=swingEst.active&&swingEst.theta!==null?swingEst.theta:swingEst.lastTheta;
   if(prevTheta!==null&&prevT&&now>prevT){
     var om=(theta-prevTheta)/((now-prevT)/1000);
     if(Math.abs(om)<12)swingEst.omega=swingEst.omega*0.6+om*0.4;
   }
-  var dx=(pos.x-hip.x)*aspect,dy=pos.y-hip.y;
-  var len=Math.sqrt(dx*dx+dy*dy);
-  if(len>0.05)swingEst.armLen=swingEst.armLen?swingEst.armLen*0.85+len*0.15:len;
+  if(js.shReal&&js.hipReal&&js.torsoLen>0.08&&js.torsoLen<0.6){
+    if(!swingEst.torsoLen||Math.abs(js.torsoLen-swingEst.torsoLen)
+       <0.3*swingEst.torsoLen)
+      swingEst.torsoLen=swingEst.torsoLen
+        ?swingEst.torsoLen*0.95+js.torsoLen*0.05:js.torsoLen;
+  }
+  if(js.shReal){ /* 擺長校準：肩→壺鈴距離，離群（黏腳／誤抓）不學 */
+    var len=Math.hypot((pos.x-js.sh.x)*aspect,pos.y-js.sh.y);
+    var ratioOk=!swingEst.torsoLen
+      ||(len/swingEst.torsoLen>0.85&&len/swingEst.torsoLen<2.3);
+    if(len>0.1&&len<0.9&&ratioOk&&
+       (!swingEst.armLen||swingEst.learnN<20
+        ||Math.abs(len-swingEst.armLen)<0.3*swingEst.armLen)){
+      var aLen=swingEst.learnN<20?0.25:0.08;
+      swingEst.armLen=swingEst.armLen
+        ?swingEst.armLen*(1-aLen)+len*aLen:len;
+    }
+  }
+  var face=swingEst.face;
+  if(face){
+    var phiF=face*theta;
+    if(phiF>swingEst.phiMax)swingEst.phiMax=Math.min(1.75,phiF);
+    if(phiF<swingEst.phiMin)swingEst.phiMin=Math.max(-1.2,phiF);
+    /* 髖膝對照學習：只學真的在擺的幀（靜止垂掛不學），
+       上擺／下擺分開，同一髖膝角度在去程回程擺角不同 */
+    var alphaF=face*js.alpha,omegaF=face*swingEst.omega;
+    if(js.shReal&&js.hipReal&&js.legReal&&Math.abs(theta)<1.75&&
+       (Math.abs(omegaF)>0.8||alphaF>0.3)){
+      if(omegaF>0.6)swingRegLearn(swingEst.regRise,alphaF,js.kneeFlex,phiF);
+      else if(omegaF<-0.6)swingRegLearn(swingEst.regFall,alphaF,js.kneeFlex,phiF);
+      swingEst.learnN++;
+    }
+  }
   swingEst.active=false;swingEst.pos=null;swingEst.theta=null;
+  swingEst.pivot=null;
   swingEst.occlSince=0;swingEst.staleHandled=false;
   swingEst.lastTheta=theta;swingEst.lastT=now;
   swingEst.lastEstT=0;
 }
-function estimateSwing(pts,hip,aspect,now){
-  if(swingEst.lastTheta===null||hip.conf<0.2)return null;
+function estimateSwing(pts,js,aspect,now){
+  if(swingEst.lastTheta===null||!js.shOk||!(swingEst.armLen>0.05))
+    return null;
   if(!swingEst.occlSince)swingEst.occlSince=now;
-  if(now-swingEst.occlSince>1500){swingEst.active=false;swingEst.pos=null;return null;}
-  var base=(swingEst.active&&swingEst.theta!==null)?swingEst.theta:swingEst.lastTheta;
+  if(now-swingEst.occlSince>1500){
+    swingEst.active=false;swingEst.pos=null;swingEst.pivot=null;return null;}
+  var base=(swingEst.active&&swingEst.theta!==null)
+    ?swingEst.theta:swingEst.lastTheta;
   var prevT=swingEst.lastEstT||swingEst.lastT||now;
   var dtF=Math.max(0,Math.min(0.1,(now-prevT)/1000));
-  /* 重力修正：擺角越偏離最低點，角加速度越把壺鈴拉回來，
-     後擺轉折點不會用等速預測衝過頭卡在腳後面 */
-  swingEst.omega+=-7*Math.sin(base)*dtF;
-  swingEst.omega=Math.max(-9,Math.min(9,swingEst.omega));
-  var thetaPred=base+swingEst.omega*dtF;
-  var theta=thetaPred,wristPos=null;
-  /* 手腕＋前臂方向：壺鈴在手握處外側，沿肘→腕方向延伸 */
-  var d=pts._draw||pts,bestSide=null;
-  [[7,9],[8,10]].forEach(function(pr){
-    var e=d[pr[0]],w=d[pr[1]];
-    if(!e||!w)return;
-    var sc=Math.min(e.conf,w.conf);
-    if(w.conf>=0.2&&e.conf>=0.15&&(!bestSide||sc>bestSide.sc))
-      bestSide={e:e,w:w,sc:sc};
-  });
-  if(bestSide){
-    var fdx=(bestSide.w.x-bestSide.e.x)*aspect,fdy=bestSide.w.y-bestSide.e.y;
-    var flen=Math.sqrt(fdx*fdx+fdy*fdy);
-    if(flen>0.03){
-      var ext=flen*0.35+0.02;
-      wristPos={x:bestSide.w.x+(fdx/flen*ext)/aspect,
-                y:bestSide.w.y+fdy/flen*ext};
-      var thetaW=swingThetaOf(wristPos,hip,aspect);
-      if(Math.abs(thetaW-thetaPred)<0.5){
-        /* 手腕落在腿部區內時骨架手腕也可能黏腳，降低權重、
-           以擺角軌跡預測為主 */
-        var wgt=0.7,legsE=legSegsOf(pts);
-        for(var li=0;li<legsE.length;li++)
-          if(segDist(bestSide.w.x,bestSide.w.y,legsE[li],aspect)
-             <legsE[li].r*0.7)wgt=0.3;
-        theta=thetaW*wgt+thetaPred*(1-wgt);
-      }
+  var face=swingEst.face;
+  /* ①②擺錘動力＋髖膝驅動：髖膝伸展送壺鈴向前、屈曲帶向後，
+     後擺轉折點由髖開始伸展的時機決定，不會等速衝過頭卡在腳後 */
+  var acc=-swingPendK()*Math.sin(base)+(face?face*swingDriveF():0);
+  swingEst.omega+=acc*dtF;
+  swingEst.omega=Math.max(-10,Math.min(10,swingEst.omega));
+  var theta=base+swingEst.omega*dtF;
+  /* ③髖膝角度對照目標：目前前傾／膝角通常對應的擺角，緩拉過去 */
+  if(face&&js.hipOk&&js.kneeFlex!==null){
+    var alphaF=face*js.alpha,omegaF=face*swingEst.omega,phiKinF;
+    if(omegaF>0.3)phiKinF=swingRegPred(swingEst.regRise,alphaF,js.kneeFlex);
+    else if(omegaF<-0.3)phiKinF=swingRegPred(swingEst.regFall,alphaF,js.kneeFlex);
+    else phiKinF=(swingRegPred(swingEst.regRise,alphaF,js.kneeFlex)
+                 +swingRegPred(swingEst.regFall,alphaF,js.kneeFlex))/2;
+    var phiKin=face*phiKinF;
+    if(Math.abs(phiKin-theta)<0.85){
+      var wKin=1-Math.exp(-dtF/0.12);
+      if(!js.legReal||js.sh.estimated)wKin*=0.5;
+      theta+=(phiKin-theta)*wKin;
     }
-  }else swingEst.omega*=0.97; /* 純預測時角速度緩衰減，避免衝過頭 */
-  var maxDelta=9*dtF+0.06;
+  }
+  /* ④手腕／手肘方向：手臂打直，肩→手腕就是擺臂方向（壺鈴在延長線上） */
+  var obs=null,wObs=0;
+  if(js.wrist.conf>=0.35&&!js.wrist.est){obs=js.wrist;wObs=0.65;}
+  else if(js.elbow.conf>=0.4&&!js.elbow.est){obs=js.elbow;wObs=0.4;}
+  if(obs){
+    var phiObs=swingPhiOf(obs,js.sh,aspect);
+    if(Math.abs(phiObs-theta)<0.65){
+      var legsE=legSegsOf(pts);
+      for(var li=0;li<legsE.length;li++)
+        if(segDist(obs.x,obs.y,legsE[li],aspect)<legsE[li].r*0.7)
+          wObs*=0.45; /* 手腕落在腿部區：骨架也可能黏腳，降權重 */
+      theta+=(phiObs-theta)*Math.min(wObs,1-Math.exp(-dtF/0.07)+0.15);
+    }
+  }
+  /* 已學習的擺幅上下限：前擺不衝過歷史最高、後擺不鑽過歷史最深 */
+  if(face&&swingEst.phiMax>0.7){
+    var thetaF=face*theta;
+    thetaF=Math.min(thetaF,swingEst.phiMax+0.08);
+    if(swingEst.phiMin<-0.15)
+      thetaF=Math.max(thetaF,swingEst.phiMin-0.12);
+    theta=face*thetaF;
+  }
+  var maxDelta=10*dtF+0.05;
   if(theta>base+maxDelta)theta=base+maxDelta;
   if(theta<base-maxDelta)theta=base-maxDelta;
-  theta=Math.max(-1.7,Math.min(1.7,theta));
-  var pos;
-  if(swingEst.armLen>0.05)
-    pos={x:hip.x+Math.sin(theta)*swingEst.armLen/aspect,
-         y:hip.y+Math.cos(theta)*swingEst.armLen};
-  else if(wristPos)pos=wristPos;
-  else return null;
+  theta=Math.max(-1.75,Math.min(1.75,theta));
+  if(dtF>0.005) /* 角速度與融合後擺角保持一致，下一幀動力才接得上 */
+    swingEst.omega=Math.max(-10,Math.min(10,
+      swingEst.omega*0.6+((theta-base)/dtF)*0.4));
+  var pos={x:js.sh.x+Math.sin(theta)*swingEst.armLen/aspect,
+           y:js.sh.y+Math.cos(theta)*swingEst.armLen};
   swingEst.active=true;swingEst.pos=pos;swingEst.theta=theta;
+  swingEst.pivot={x:js.sh.x,y:js.sh.y};
   swingEst.lastEstT=now;
   /* 搜尋中心跟著推估位置走，壺鈴一露出就容易重新抓到接回 */
   if(equip.template){equip.smooth={x:pos.x,y:pos.y};
@@ -2139,21 +2314,22 @@ function liveLoop(gen){
     var t0=performance.now();
     poseTracked(v,v.videoWidth,v.videoHeight).then(function(pts){
       lastPosePts=pts;
-      if(isHybrid()){ /* swing：骨架髖中點＋壺鈴單點 → 擺角角速度 */
+      if(isHybrid()){ /* swing：肩軸擺臂（肩→壺鈴）＋髖膝角度 → 擺角角速度 */
         if(!live.running||gen!==live.gen)return;
         frames++;
         var nowH=performance.now();
         if(nowH-lastFpsT>=1000){live.infFps=frames;frames=0;lastFpsT=nowH;}
         var metaH=pts._meta||{};
         live.person=!!metaH.person;
-        fillOccludedJoints(pts,nowH); /* 髖等關節被擋先逐點推估 */
+        fillOccludedJoints(pts,nowH); /* 肩／髖等關節被擋先逐點推估 */
         var hip=trackPoint(pts._draw||pts,"hip");
-        var hipOk=hip.conf>=0.25||hip.estimated;
         var aspect=(v.videoWidth||16)/(v.videoHeight||9);
-        /* 胯下防黏腳：搜尋中心跟擺弧預測走；腿部區候選重罰
-           （推估優先）、擺角跳變／臂長不合理／離手腕太遠都罰分，
+        var js=swingJoints(pts,aspect);
+        updateSwingJointVel(js,nowH); /* 髖鉸鏈／膝角度與伸展速度 */
+        /* 胯下防黏腳：搜尋中心跟肩軸擺弧預測走；腿部區候選重罰
+           （推估優先）、肩軸擺角跳變／擺長不合理／離手腕太遠都罰分，
            信心門檻提高（score≤31），後擺段禁止樣板適應。 */
-        var pred=hipOk?swingPred(hip,aspect,nowH):null;
+        var pred=swingPred(js,aspect,nowH);
         var legs=legSegsOf(pts);
         var moving=Math.abs(swingEst.omega)>1.0||!!swingSign;
         var wrists=[];
@@ -2169,11 +2345,12 @@ function liveLoop(gen){
               pen=Math.max(pen,8+20*(1-dd/legs[i].r));
           }
           if(pred){
-            var dth=Math.abs(swingThetaOf({x:nx,y:ny},hip,aspect)-pred.theta);
+            var dth=Math.abs(swingPhiOf({x:nx,y:ny},js.sh,aspect)-pred.theta);
             if(dth>0.38)pen+=(dth-0.38)*36;
-            var ratio=Math.hypot((nx-hip.x)*aspect,ny-hip.y)/swingEst.armLen;
-            if(ratio<0.6)pen+=(0.6-ratio)*45;
-            else if(ratio>1.55)pen+=(ratio-1.55)*30;
+            /* 擺長固定：候選點離肩的距離應接近已學習的肩→壺鈴長 */
+            var ratio=Math.hypot((nx-js.sh.x)*aspect,ny-js.sh.y)/swingEst.armLen;
+            if(ratio<0.62)pen+=(0.62-ratio)*45;
+            else if(ratio>1.45)pen+=(ratio-1.45)*30;
           }
           if(moving&&wrists.length){
             var dw=Infinity;
@@ -2190,30 +2367,35 @@ function liveLoop(gen){
           noAdapt:moving&&(!pred||!swingSign||swingSign*pred.theta<0.1)
         }):null;
         var theta=null,feedPos=null,estimated=false,staleSwing=false;
-        if(tpH&&tpH.conf>=(moving?0.38:0.28)&&hipOk){
-          theta=swingThetaOf(tpH,hip,aspect); /* 相對垂直擺角 rad */
-          feedPos=tpH;estimated=!!hip.estimated;
-          if(!hip.estimated)noteSwingVisible(theta,tpH,hip,aspect,nowH);
-          else{swingEst.active=false;swingEst.pos=null;swingEst.occlSince=0;
+        if(tpH&&tpH.conf>=(moving?0.38:0.28)&&js.shOk){
+          theta=swingPhiOf(tpH,js.sh,aspect); /* 肩軸擺角 rad */
+          feedPos=tpH;estimated=!!js.sh.estimated;
+          if(!js.sh.estimated)noteSwingVisible(theta,tpH,js,aspect,nowH);
+          else{swingEst.active=false;swingEst.pos=null;swingEst.pivot=null;
+            swingEst.occlSince=0;
             swingEst.lastTheta=theta;swingEst.lastT=nowH;}
-        }else if(equip.point&&hipOk){
-          /* 胯下遮擋：髖＋手腕／前臂方向推估，插值不中斷計數 */
-          var est=estimateSwing(pts,hip,aspect,nowH);
+        }else if(equip.point&&js.shOk){
+          /* 胯下遮擋：肩軸擺臂＋髖鉸鏈／膝角度融合推估，不中斷計數 */
+          var est=estimateSwing(pts,js,aspect,nowH);
           if(est){theta=est.theta;feedPos=est.pos;estimated=true;}
-        }else{swingEst.active=false;swingEst.pos=null;}
+        }else{swingEst.active=false;swingEst.pos=null;swingEst.pivot=null;}
         if(theta===null&&swingEst.occlSince&&nowH-swingEst.occlSince>1500){
           staleSwing=true; /* 遮擋過久：僅供參考、作廢當前段不假計數 */
           if(setState.armed&&!swingEst.staleHandled){
             swingEst.staleHandled=true;resetRepTrack();resetFilter();}
         }
-        drawOverlay(pts,hip.estimated?hip:(feedPos&&!estimated?feedPos:hip));
-        $("hudMeta").textContent="swing 角速度・"+
+        drawOverlay(pts,js.sh.estimated?js.sh:(feedPos&&!estimated?feedPos:js.sh));
+        $("hudMeta").textContent="swing 角速度（肩軸）・"+
           (live.person?"已偵測到人":"未偵測到人")+"・"+
-          (estimated?((hip.estimated&&tpH&&tpH.conf>=0.38)
-              ?"髖點被遮擋・推估中":"壺鈴胯下遮擋・推估中（軌跡預測）")
+          (estimated?((js.sh.estimated&&tpH&&tpH.conf>=0.38)
+              ?"肩點被遮擋・推估中":"壺鈴胯下遮擋・推估中（肩軸＋髖膝）")
             :(staleSwing?"遮擋超過1.5秒・數據僅供參考，已暫停計數"
             :(equip.point?(equip.lost>0?"壺鈴點位遺失，用圓圈重新圈選":"已抓到壺鈴"):"尚未圈選壺鈴")))+
           (theta!==null?"・擺角 "+Math.round(Math.abs(theta)*57.2958)+"°":"")+
+          (js.hinge!==null?"・髖鉸鏈 "+Math.round(js.hinge*57.2958)+"°":"")+
+          (js.kneeFlex!==null?"・膝 "+Math.round(js.kneeFlex*57.2958)+"°":"")+
+          (swingEst.learnN<40?"・肩軸模型學習中（先做2-3下全程可見）"
+            :"・肩軸模型已校準")+
           "・相機 "+(live.camFps||"—")+"fps・推論 "+(live.infFps||"—")+"fps"+
           ((live.infFps&&live.infFps<15)?"・⚠幀數低，峰值僅供參考":"・免校準");
         if(setState.active&&setState.armed&&(live.person||estimated)&&theta!==null&&feedPos){
@@ -2222,7 +2404,7 @@ function liveLoop(gen){
           /* 帶號擺角：後擺（負）→前擺（正）為一下上擺；面向相反時
              符號相反，以首次大擺幅方向判定前擺。餵 -sign*theta 沿用
              次數判定，disp＝擺角範圍 rad，mean＝平均角速度 rad/s。 */
-          if(!swingSign&&Math.abs(theta)>0.85)swingSign=theta>0?1:-1;
+          if(!swingSign&&Math.abs(theta)>0.75)swingSign=theta>0?1:-1;
           if(swingSign)feedFiltered(nowH/1000,-swingSign*theta,null,estimated);
         }
         requestAnimationFrame(step);
@@ -2546,7 +2728,7 @@ function armSet(){
   (function wait(){
     if(!setState.active)return;
     if(live.person||setState.demo){
-      setState.armed=true;resetRepTrack();resetFilter();swingSign=0;resetSwingEst();resetAllOccl();
+      setState.armed=true;resetRepTrack();resetFilter();swingSign=0;resetSwingEst(true);resetAllOccl();
       $("hudState").textContent="量測中："+curEx().name+(isAngular()?"（角速度 rad/s）":"");
       speak("請開始");
       return;
@@ -2770,7 +2952,7 @@ function renderReport(){
       '</td><td>'+rep.dur.toFixed(2)+'</td><td>'+Math.round(rep.loss)+'%'+(rep.sway?" ⚠擺盪":"")+(rep.estimated?" ⚠推估":"")+'</td></tr>';
   });
   h+='</table><p class="muted">全組平均'+(r.metric==="angular"?"角速度 ":"速度 ")+avg.toFixed(2)+" "+unitOfRec(r)+
-    (r.metric==="angular"?"（"+Math.round(avg*57.2958)+" deg/s），以壺鈴相對髖部擺角變化率計算，免長度校準。":"。由手機相機 2D 追蹤點位移換算，")+
+    (r.metric==="angular"?"（"+Math.round(avg*57.2958)+" deg/s），以壺鈴相對肩膀（肩軸）擺角變化率計算，免長度校準。":"。由手機相機 2D 追蹤點位移換算，")+
     '適合訓練監控與前後比較；峰值僅供參考，校準與拍攝角度會影響絕對值。</p>'+
     '<div class="row" style="justify-content:space-between;align-items:center">'+
     '<span class="muted">Hank運動訓練空間・MetricVBT</span>'+
