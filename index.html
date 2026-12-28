@@ -338,8 +338,9 @@ font-size:13px;line-height:1.45;color:var(--muted)}
     <p class="muted">限制：角速度仍是 2D 側面投影，手機要正側面、壺鈴與髖同平面；峰值角速度受推論幀數影響最大，所以以平均角速度與損失率為主，幀數低於 15fps 時畫面會提示僅供參考。</p>
   </section>
   <section class="card">
-    <h2>壺鈴 swing 胯下遮擋怎麼辦？</h2>
-    <p>壺鈴盪過胯下被腳擋住、單點追蹤抓不到時，app 會自動用骨架的<b>髖部＋手腕／前臂方向</b>推估壺鈴位置與擺角（畫面橘色虛線圈標「推估中」），遮擋段以推估／預測插值連續計算，<b>不中斷計數</b>；壺鈴一露出、重新抓到就自動接回實際追蹤。開始前用圓圈圈住壺鈴（大小可調）抓點，圈得越貼合、圓心對準鈴身／把手，追蹤越準、遮擋後也越容易接回。若遮擋超過約 1.5 秒仍抓不到，推估會停止餵入，避免假次數，請確認正側面、全身入鏡。</p>
+    <h2>遮擋推估（所有動作）</h2>
+    <p><b>壺鈴 swing 胯下遮擋</b>：壺鈴盪過胯下被腳擋住、單點追蹤抓不到時，app 會自動用骨架的<b>髖部＋手腕／前臂方向</b>推估壺鈴位置與擺角（畫面橘色虛線圈標「推估中」），遮擋段以推估／預測插值連續計算，<b>不中斷計數</b>；壺鈴一露出、重新抓到就自動接回實際追蹤。開始前用圓圈圈住壺鈴（大小可調）抓點，圈得越貼合、圓心對準鈴身／把手，追蹤越準、遮擋後也越容易接回。</p>
+    <p><b>其他動作也一樣有推估</b>：深蹲保護桿擋住髖／膝（骨架模式逐關節橘虛線推估；器材模式追槓片本來就不受髖膝遮擋影響）、槓片／啞鈴／壺鈴被擋或點位遺失、引體向上髖點遺失時，都會用<b>前一刻位置＋速度</b>推估插值連續計算，畫面標「推估中」，重新抓到自動接回實際追蹤；含推估段的次數會在結果標「推估」。若遮擋超過約 1.5 秒仍抓不到，推估會停止餵入、畫面標「數據僅供參考，已暫停計數」並作廢當前段，避免假次數，請確認正側面、全身／器材入鏡後再繼續。</p>
   </section>
   <section class="card">
     <h2>速度區間參考（槓鈴類平均線速度）</h2>
@@ -1130,7 +1131,7 @@ var CATS={
 };
 var EXERCISES=[
  {id:"squat",name:"槓鈴深蹲",cat:"barbell",track:"shoulder",autoTrack:"equipment",metric:"linear",unit:"m/s",minDisp:0.22,calibDefault:45,presets:[[45,"槓片 45"],[35,"槓片 35"],[25,"槓片 25"]],
-  guide:"<b>①槓鈴深蹲</b>：自動切器材單點追<b>槓片中心</b>（點槓片中心附近字樣／貼膠帶），以圓圈圈住槓片校準（直徑 45／35／25cm，大小可調、圓心＝槓片中心）。平均向心（站起）速度為主，峰值僅參考；位置經中值＋低通濾波。"},
+  guide:"<b>①槓鈴深蹲</b>：自動切器材單點追<b>槓片中心</b>（點槓片中心附近字樣／貼膠帶），以圓圈圈住槓片校準（直徑 45／35／25cm，大小可調、圓心＝槓片中心）。平均向心（站起）速度為主，峰值僅參考；位置經中值＋低通濾波。保護桿擋住髖／膝不影響追槓片；槓片被擋或點位遺失時自動以位置＋速度推估（畫面標「推估中」）不中斷，恢復自動接回。"},
  {id:"deadlift",name:"槓鈴硬舉",cat:"barbell",track:"wrist",autoTrack:"equipment",metric:"linear",unit:"m/s",minDisp:0.28,calibDefault:45,presets:[[45,"槓片 45"],[35,"槓片 35"],[25,"槓片 25"]],
   guide:"<b>①槓鈴硬舉</b>：自動追槓片中心、槓片直徑校準。從地面拉起到站直算一下，平均向心速度為主、峰值參考。"},
  {id:"bench",name:"槓鈴臥推",cat:"barbell",track:"wrist",autoTrack:"equipment",metric:"linear",unit:"m/s",minDisp:0.16,calibDefault:45,presets:[[45,"槓片 45"],[35,"槓片 35"],[25,"槓片 25"]],
@@ -1152,7 +1153,7 @@ var EXERCISES=[
  {id:"kb-swing",name:"壺鈴 swing",cat:"dumbbell",track:"hip",autoTrack:"hybrid",metric:"angular",unit:"rad/s",minDisp:0.7,calibDefault:20,presets:[],
   guide:"<b>②壺鈴 swing（角速度）</b>：自動切骨架＋器材混合追蹤——骨架抓髖中點、圓圈圈選壺鈴追蹤（大小可調），算壺鈴相對髖部的<b>擺角變化率</b>；盪過胯下被腳擋住時自動以髖＋手腕／前臂方向推估擺角（畫面標「推估中」），不中斷計數，露出後自動接回，以平均角速度 rad/s（同步顯示 deg/s）為主、峰值參考，損失率門檻沿用，語音報角速度數字。角度與距離無關，<b>免長度校準</b>；正側面拍攝、髖與壺鈴同平面。"},
  {id:"pullup",name:"引體向上",cat:"body",track:"hip",autoTrack:"skeleton",metric:"linear",unit:"m/s",minDisp:0.22,calibDefault:55,presets:[[50,"軀幹 50"],[55,"軀幹 55"],[60,"軀幹 60"]],
-  guide:"<b>③引體向上</b>：自動切骨架追<b>左右髖中點</b>（手腕握槓不動不能追）。先靜止懸吊，用髖—肩距離校準（輸入實際軀幹長 cm 後按懸吊校準），只算拉起向心平均速度；髖水平擺盪過大會提示僅供參考。"}
+  guide:"<b>③引體向上</b>：自動切骨架追<b>左右髖中點</b>（手腕握槓不動不能追）。先靜止懸吊，用髖—肩距離校準（輸入實際軀幹長 cm 後按懸吊校準），只算拉起向心平均速度；髖水平擺盪過大會提示僅供參考。髖點被擋／遺失時自動以位置＋速度推估（畫面標「推估中」）不中斷，恢復自動接回。"}
 ];
 var THRESHOLDS=[10,15,20,25,30,35,40];
 var settings={exercise:"squat",threshold:20,countdown:5,heightCm:"",calibCm:45,trackMode:"equipment",circleR:0};
@@ -1175,6 +1176,77 @@ var swingEst={active:false,pos:null,theta:null,lastTheta:null,lastT:0,
   omega:0,armLen:0,occlSince:0};
 function resetSwingEst(){swingEst={active:false,pos:null,theta:null,
   lastTheta:null,lastT:0,omega:0,armLen:0,occlSince:0};}
+/* ===== 通用遮擋推估（所有動作） =====
+   深蹲保護桿擋髖／膝、槓片／啞鈴／壺鈴被擋、引體髖點遺失時，
+   用前一刻位置＋速度（衰減外推）插值不中斷，畫面橘虛線標「推估中」；
+   遮擋超過 1.5 秒停止餵入、標僅供參考並作廢當前段，避免假計數；
+   重新抓到自動接回實際追蹤。swing 另有髖＋手腕專用推估。 */
+function makeOcclEst(){return{active:false,pos:null,vel:{x:0,y:0},
+  lastPos:null,lastT:0,estT:0,occlSince:0,stale:false,staleHandled:false};}
+var occlEquip=makeOcclEst(),occlSkel=makeOcclEst();
+var jointEst=[];for(var _ji=0;_ji<17;_ji++)jointEst.push(makeOcclEst());
+function resetOcclEst(e){e.active=false;e.pos=null;e.vel={x:0,y:0};
+  e.lastPos=null;e.lastT=0;e.estT=0;e.occlSince=0;e.stale=false;
+  e.staleHandled=false;}
+function resetAllOccl(){resetOcclEst(occlEquip);resetOcclEst(occlSkel);
+  jointEst.forEach(resetOcclEst);}
+function noteOcclVisible(e,pos,now){
+  var prev=e.active&&e.pos?e.pos:e.lastPos;
+  var prevT=e.active&&e.estT?e.estT:e.lastT;
+  if(prev){
+    var dt=(now-prevT)/1000;
+    if(dt>0.005&&dt<0.5){
+      var vx=Math.max(-2.5,Math.min(2.5,(pos.x-prev.x)/dt));
+      var vy=Math.max(-2.5,Math.min(2.5,(pos.y-prev.y)/dt));
+      e.vel.x=e.vel.x*0.55+vx*0.45;
+      e.vel.y=e.vel.y*0.55+vy*0.45;
+    }
+  }
+  e.lastPos={x:pos.x,y:pos.y};e.lastT=now;
+  e.active=false;e.pos=null;e.estT=0;e.occlSince=0;
+  e.stale=false;e.staleHandled=false;
+}
+function estimateOccl(e,now){
+  if(!e.lastPos)return null;
+  if(!e.occlSince)e.occlSince=now;
+  if(now-e.occlSince>1500){e.active=false;e.pos=null;e.stale=true;return null;}
+  var base=e.active&&e.pos?e.pos:e.lastPos;
+  var prevT=e.active&&e.estT?e.estT:(e.lastT||now);
+  var dt=Math.max(0,Math.min(0.1,(now-prevT)/1000));
+  var decay=Math.pow(0.92,dt*30); /* 速度衰減外推，避免轉向點衝過頭 */
+  e.vel.x*=decay;e.vel.y*=decay;
+  var pos={x:Math.max(-0.05,Math.min(1.05,base.x+e.vel.x*dt)),
+           y:Math.max(-0.05,Math.min(1.05,base.y+e.vel.y*dt))};
+  e.active=true;e.pos=pos;e.estT=now;
+  return{x:pos.x,y:pos.y,conf:0.24,estimated:true};
+}
+/* 追蹤點瞬間跳到不可能位置（黏到保護桿／背景紋理）視為遮擋遺失 */
+function occlJump(e,pos,now){
+  var prev=e.active&&e.pos?e.pos:e.lastPos;
+  var prevT=e.active&&e.estT?e.estT:e.lastT;
+  if(!prev)return false;
+  var dt=(now-prevT)/1000;
+  if(dt<=0||dt>0.25)return false;
+  var d=Math.hypot(pos.x-prev.x,pos.y-prev.y);
+  return d>0.07+2.2*dt;
+}
+/* 骨架逐關節推估：低信心關節（保護桿擋髖膝等）以位置＋速度補上，
+   標 est 供畫面橘虛線顯示；超過 1.5 秒不再補。 */
+function fillOccludedJoints(pts,now){
+  var d=pts._draw||pts,count=0,earliest=0;
+  for(var k=0;k<17;k++){
+    var pt=d[k];if(!pt)continue;
+    if(pt.conf>=0.25){noteOcclVisible(jointEst[k],pt,now);pt.est=false;}
+    else{
+      var est=estimateOccl(jointEst[k],now);
+      if(est){d[k]={x:est.x,y:est.y,conf:0.22,est:true};count++;
+        if(!earliest||jointEst[k].occlSince<earliest)
+          earliest=jointEst[k].occlSince;}
+    }
+  }
+  pts._estJoints=count;pts._estSince=earliest;
+  return count;
+}
 function isEquip(){return settings.trackMode==="equipment";}
 function isHybrid(){return settings.trackMode==="hybrid";}
 function curEx(){return exById(settings.exercise);}
@@ -1231,10 +1303,10 @@ function renderSettings(){
     b.className=b.dataset.v===settings.trackMode?"on":"";
   });
   $("trackModeGuide").innerHTML=isHybrid()
-    ?"<b>骨架＋器材混合</b>：swing 專用，骨架抓髖中點＋圓圈圈選壺鈴算擺角角速度（rad/s／deg/s），免長度校準；胯下遮擋自動推估不中斷，需載入 AI 模型。"
+    ?"<b>骨架＋器材混合</b>：swing 專用，骨架抓髖中點＋圓圈圈選壺鈴算擺角角速度（rad/s／deg/s），免長度校準；胯下／髖點遮擋自動推估不中斷，需載入 AI 模型。"
     :(isEquip()
-      ?"<b>器材單點</b>："+(ex.cat==="barbell"?"追槓片中心":"追器材本身")+"，按「開始量測」自動全螢幕，用圓圈圈住器材校準（大小可調、圓直徑＝校準長度、圓心＝追蹤點），黃圈跟住自動開始，不需 AI 模型。"
-      :"<b>人體骨架</b>："+(ex.cat==="body"?"追左右髖中點，懸吊髖—肩距校準":"手動覆寫：骨架關節量測，準度不如追槓片，僅供參考")+"，需先載入 AI 模型並全身入鏡。");
+      ?"<b>器材單點</b>："+(ex.cat==="barbell"?"追槓片中心":"追器材本身")+"，按「開始量測」自動全螢幕，用圓圈圈住器材校準（大小可調、圓直徑＝校準長度、圓心＝追蹤點），黃圈跟住自動開始，不需 AI 模型。器材被擋／點位遺失時自動推估（橘虛線「推估中」）不中斷，露出自動接回。"
+      :"<b>人體骨架</b>："+(ex.cat==="body"?"追左右髖中點，懸吊髖—肩距校準":"手動覆寫：骨架關節量測，準度不如追槓片，僅供參考")+"，需先載入 AI 模型並全身入鏡。關節被保護桿等擋住／遺失時逐點推估（橘虛線）不中斷，恢復自動接回。");
   $("equipModelNote").classList.toggle("hidden",!isEquip());
   updateHudBtns();
   $("stageHint").textContent=isHybrid()
@@ -1274,7 +1346,7 @@ function selectExercise(id){
     calib.scale=null;calib.points=[];heightScaleSamples=[];torsoSamples=[];
     settings.calibCm=ex.calibDefault;settings.circleR=0;
   }
-  trail=[];resetRepTrack();resetFilter();swingSign=0;resetSwingEst();hideCircle();clearCurrentSet();
+  trail=[];resetRepTrack();resetFilter();swingSign=0;resetSwingEst();resetAllOccl();hideCircle();clearCurrentSet();
   saveSettings();renderSettings();
   if(live.running){
     if(!isEquip()&&!sessions){
@@ -1292,7 +1364,7 @@ function setTrackMode(mode){
   else if(ex.cat==="body")mode="skeleton"; /* 引體必須骨架追髖 */
   else if(mode==="hybrid")mode=ex.autoTrack;
   settings.trackMode=mode;
-  saveSettings();trail=[];resetRepTrack();resetSwingEst();hideCircle();live.person=false;
+  saveSettings();trail=[];resetRepTrack();resetSwingEst();resetAllOccl();hideCircle();live.person=false;
   renderSettings();
   if(live.running){
     if(isHybrid()&&!sessions){
@@ -1308,7 +1380,7 @@ function setTrackMode(mode){
 }
 function clearEquipPoint(){
   equip.point=null;equip.smooth=null;equip.template=null;equip.score=null;
-  equip.lost=0;trail=[];resetRepTrack();resetSwingEst();
+  equip.lost=0;trail=[];resetRepTrack();resetSwingEst();resetAllOccl();
   if(live.running)activateCircle(calib.scale||isHybrid()?"equip":"calib");
 }
 function setCalibCm(v){settings.calibCm=v;$("calibCm").value=v;saveSettings();}
@@ -1331,6 +1403,8 @@ function trackPoint(pts,kind){
   var pairs={wrist:[9,10],shoulder:[5,6],hip:[11,12]}[kind]||[9,10];
   var a=pts[pairs[0]],b=pts[pairs[1]];
   if(a.conf>=0.25&&b.conf>=0.25)return{x:(a.x+b.x)/2,y:(a.y+b.y)/2,conf:Math.min(a.conf,b.conf)};
+  if(a.conf>=0.2&&b.conf>=0.2&&(a.est||b.est)) /* 一側被擋：推估關節補中點 */
+    return{x:(a.x+b.x)/2,y:(a.y+b.y)/2,conf:0.24,estimated:true};
   var p=a.conf>=b.conf?a:b;
   return{x:p.x,y:p.y,conf:p.conf};
 }
@@ -1364,21 +1438,22 @@ function currentScale(pts){
 var repTrack=null;
 function resetRepTrack(){
   repTrack={dir:0,extremeY:null,extremeT:0,segStartY:null,segStartT:0,peakV:0,
-    lastY:null,lastT:0,samples:[],hipMinX:null,hipMaxX:null};
+    lastY:null,lastT:0,samples:[],hipMinX:null,hipMaxX:null,estCount:0};
 }
 /* 位置濾波：中值（去骨架／樣板抖動尖峰）＋低通 EMA */
 var filt={buf:[],ema:null};
 function resetFilter(){filt={buf:[],ema:null};}
-function feedFiltered(t,y,hipX){
+function feedFiltered(t,y,hipX,estimated){
   filt.buf.push(y);if(filt.buf.length>3)filt.buf.shift();
   var sorted=filt.buf.slice().sort(function(a,b){return a-b;});
   var med=sorted[Math.floor(sorted.length/2)];
   filt.ema=filt.ema===null?med:filt.ema+(med-filt.ema)*0.65;
-  feedSample(t,filt.ema,hipX);
+  feedSample(t,filt.ema,hipX,estimated);
 }
 resetRepTrack();
-function feedSample(t,yM,hipX){
+function feedSample(t,yM,hipX,estimated){
   var rt=repTrack;
+  if(estimated)rt.estCount=(rt.estCount||0)+1;
   if(rt.lastT&&t-rt.lastT>0.6){if(rt.dir===1)finishSegment(rt,1);resetRepTrack();rt=repTrack;}
   rt.samples.push({t:t,y:yM});
   while(rt.samples.length&&t-rt.samples[0].t>0.35)rt.samples.shift();
@@ -1413,6 +1488,7 @@ function feedSample(t,yM,hipX){
   rt.lastY=yM;rt.lastT=t;
 }
 function finishSegment(rt,up){
+  var segEst=(rt.estCount||0)>0;rt.estCount=0;
   if(!up||!setState.active||!setState.armed)return;
   var disp=rt.segStartY-rt.extremeY; /* 向上位移（公尺） */
   var dur=rt.extremeT-rt.segStartT;
@@ -1424,7 +1500,7 @@ function finishSegment(rt,up){
   if(ex.cat==="body"&&rt.hipMinX!==null)
     sway=(rt.hipMaxX-rt.hipMinX)>0.09; /* 髖水平擺盪過大 */
   rt.hipMinX=null;rt.hipMaxX=null;
-  addRep({mean:mean,peak:Math.max(rt.peakV,mean),disp:disp,dur:dur,sway:sway});
+  addRep({mean:mean,peak:Math.max(rt.peakV,mean),disp:disp,dur:dur,sway:sway,estimated:segEst});
 }
 function addRep(r){
   setState.reps.push(r);
@@ -1436,7 +1512,7 @@ function addRep(r){
   $("hudUnit").textContent=curEx().unit;
   $("hudDeg").textContent=isAngular()
     ?"平均 "+Math.round(r.mean*57.2958)+" deg/s・峰值 "+Math.round(r.peak*57.2958)+" deg/s":"";
-  $("hudRep").textContent="第 "+n+" 下・峰值（參考）"+r.peak.toFixed(2)+(r.sway?"・⚠擺盪過大":"");
+  $("hudRep").textContent="第 "+n+" 下・峰值（參考）"+r.peak.toFixed(2)+(r.sway?"・⚠擺盪過大":"")+(r.estimated?"・推估":"");
   renderRepStrip();renderLiveTable();updateLossUI(loss);
   /* 語音只報平均速度／角速度數字（含小數），不報次數／單位／損失率 */
   speak(spokenNum(r.mean,2));
@@ -1464,7 +1540,7 @@ function renderRepStrip(){
   setState.reps.forEach(function(r,i){
     var d=document.createElement("span");
     d.className="rep"+(r.loss>=settings.threshold&&i>0?" over":"");
-    d.textContent=(i+1)+"："+r.mean.toFixed(2)+(isAngular()?" rad/s":"");
+    d.textContent=(i+1)+"："+r.mean.toFixed(2)+(isAngular()?" rad/s":"")+(r.estimated?"・推估":"");
     el.appendChild(d);
   });
 }
@@ -1479,7 +1555,7 @@ function renderLiveTable(){
     h+='<tr class="'+(r.loss>=settings.threshold&&i>0?"over":"")+'"><td>'+(i+1)+'</td><td><b>'+
       r.mean.toFixed(2)+'</b>'+(ang?' <span class="muted">('+Math.round(r.mean*57.2958)+'°/s)</span>':'')+
       '</td><td>'+r.peak.toFixed(2)+'</td><td>'+(ang?Math.round(r.disp*57.2958):r.disp.toFixed(2))+
-      '</td><td>'+r.dur.toFixed(2)+'</td><td>'+Math.round(r.loss)+'%'+(r.sway?" ⚠擺盪":"")+'</td></tr>';
+      '</td><td>'+r.dur.toFixed(2)+'</td><td>'+Math.round(r.loss)+'%'+(r.sway?" ⚠擺盪":"")+(r.estimated?" ⚠推估":"")+'</td></tr>';
   });
   el.innerHTML=h+"</table>";
 }
@@ -1527,7 +1603,7 @@ function captureEquipPoint(x,y,halfOpt){
   equip.point={x:cx/f.w,y:cy/f.h};
   equip.smooth={x:equip.point.x,y:equip.point.y};
   equip.score=0;equip.lost=0;equip.search=26;
-  trail=[];resetRepTrack();resetSwingEst();
+  trail=[];resetRepTrack();resetSwingEst();resetAllOccl();
   return true;
 }
 function equipMatchScore(f,cx,cy,bestScore){
@@ -1730,7 +1806,7 @@ function openCamera(fail){
       live.stream=stream;live.running=true;live.opening=false;live.gen++;
       live.person=false;live.personAnnounced=false;
       resetTracking();trail=[];heightScaleSamples=[];
-      equip.point=null;equip.smooth=null;equip.template=null;equip.score=null;equip.lost=0;resetSwingEst();hideCircle();
+      equip.point=null;equip.smooth=null;equip.template=null;equip.score=null;equip.lost=0;resetSwingEst();resetAllOccl();hideCircle();
       var v=$("cam");v.srcObject=stream;
       v.play().catch(function(){});
       renderSettings();updateHudBtns();
@@ -1749,7 +1825,7 @@ function openCamera(fail){
 }
 function stopCamera(){
   live.running=false;live.opening=false;pendingStart=false;live.gen++;
-  hideCircle();resetSwingEst();
+  hideCircle();resetSwingEst();resetAllOccl();
   cameraReadyCbs=[];
   if(live.stream){live.stream.getTracks().forEach(function(t){t.stop();});live.stream=null;}
   $("cam").srcObject=null;
@@ -1785,13 +1861,17 @@ function drawOverlay(pts,tp){
   function X(p){return m.ox+p.x*m.dw;}function Y(p){return m.oy+p.y*m.dh;}
   if(pts&&pts._draw){
     var d=pts._draw;
-    ctx.lineWidth=3;ctx.strokeStyle="rgba(105,240,174,.95)";
+    ctx.lineWidth=3;
     BONES.forEach(function(b){
       if(d[b[0]].conf<0.2||d[b[1]].conf<0.2)return;
+      var estB=d[b[0]].est||d[b[1]].est; /* 被擋關節：橘虛線 */
+      ctx.strokeStyle=estB?"rgba(255,152,0,.95)":"rgba(105,240,174,.95)";
+      ctx.setLineDash(estB?[6,5]:[]);
       ctx.beginPath();ctx.moveTo(X(d[b[0]]),Y(d[b[0]]));ctx.lineTo(X(d[b[1]]),Y(d[b[1]]));ctx.stroke();
     });
-    ctx.fillStyle="#fff";
+    ctx.setLineDash([]);
     for(var k=0;k<17;k++){if(d[k].conf<0.2)continue;
+      ctx.fillStyle=d[k].est?"#ff9800":"#fff";
       ctx.beginPath();ctx.arc(X(d[k]),Y(d[k]),4,0,7);ctx.fill();}
   }
   if(trail.length>1){
@@ -1802,10 +1882,25 @@ function drawOverlay(pts,tp){
   if((isEquip()||isHybrid())&&equip.point&&equip.w&&equip.h&&!circleSel.active){
     var bp=tp||equip.point;
     var br=(equip.half/equip.h)*m.dh;
-    ctx.strokeStyle=equip.lost>0?(swingEst.active?"#ff9800":"#ef5350"):"#ffd54f";
+    ctx.strokeStyle=equip.lost>0?((swingEst.active||occlEquip.active)?"#ff9800":"#ef5350"):"#ffd54f";
     ctx.lineWidth=3;
     if(swingEst.active&&swingEst.pos)bp=swingEst.pos;
+    else if(tp&&tp.estimated)bp=tp;
     ctx.beginPath();ctx.arc(X(bp),Y(bp),Math.max(14,br),0,7);ctx.stroke();
+  }
+  if(tp&&tp.estimated&&!swingEst.active){ /* 通用遮擋推估中：橘虛線圈＋標示 */
+    var gr=(isEquip()&&equip.h)?Math.max(20,(equip.half/equip.h)*m.dh):24;
+    ctx.save();
+    ctx.strokeStyle="#ff9800";ctx.lineWidth=3;ctx.setLineDash([7,6]);
+    ctx.beginPath();ctx.arc(X(tp),Y(tp),gr,0,7);ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle="#ff9800";ctx.beginPath();ctx.arc(X(tp),Y(tp),6,0,7);ctx.fill();
+    ctx.font="bold 15px sans-serif";ctx.textAlign="center";
+    ctx.fillStyle="rgba(10,26,13,.75)";
+    var gtw=ctx.measureText("推估中").width+16;
+    ctx.fillRect(X(tp)-gtw/2,Y(tp)-gr-30,gtw,24);
+    ctx.fillStyle="#ffb74d";ctx.fillText("推估中",X(tp),Y(tp)-gr-13);
+    ctx.restore();
   }
   if(swingEst.active&&swingEst.pos){ /* 胯下遮擋推估中：橘色虛線圈＋標示 */
     var ep=swingEst.pos,er=Math.max(20,(equip.half/Math.max(1,equip.h))*m.dh);
@@ -1842,7 +1937,7 @@ function drawOverlay(pts,tp){
       X(cp),Math.max(20,Y(cp)-cr-12));
     ctx.restore();
   }
-  if(tp&&tp.conf>=0.2){
+  if(tp&&tp.conf>=0.2&&!tp.estimated){
     ctx.fillStyle="#ffd54f";ctx.strokeStyle="#17301b";ctx.lineWidth=2;
     ctx.beginPath();ctx.arc(X(tp),Y(tp),9,0,7);ctx.fill();ctx.stroke();
   }
@@ -1876,11 +1971,12 @@ function noteSwingVisible(theta,pos,hip,aspect,now){
   var len=Math.sqrt(dx*dx+dy*dy);
   if(len>0.05)swingEst.armLen=swingEst.armLen?swingEst.armLen*0.85+len*0.15:len;
   swingEst.active=false;swingEst.pos=null;swingEst.theta=null;
-  swingEst.occlSince=0;swingEst.lastTheta=theta;swingEst.lastT=now;
+  swingEst.occlSince=0;swingEst.staleHandled=false;
+  swingEst.lastTheta=theta;swingEst.lastT=now;
   swingEst.lastEstT=0;
 }
 function estimateSwing(pts,hip,aspect,now){
-  if(swingEst.lastTheta===null||hip.conf<0.25)return null;
+  if(swingEst.lastTheta===null||hip.conf<0.2)return null;
   if(!swingEst.occlSince)swingEst.occlSince=now;
   if(now-swingEst.occlSince>1500){swingEst.active=false;swingEst.pos=null;return null;}
   var base=(swingEst.active&&swingEst.theta!==null)?swingEst.theta:swingEst.lastTheta;
@@ -1934,18 +2030,35 @@ function liveLoop(gen){
       frames++;
       var nowE=performance.now();
       if(nowE-lastFpsT>=1000){live.infFps=frames;frames=0;lastFpsT=nowE;}
-      var tpE=equip.point?trackEquipFrame():null;
+      var tpRawE=equip.point?trackEquipFrame():null;
+      var tpE=null,estE=false;
+      if(tpRawE&&tpRawE.conf>=0.25&&
+         !(setState.armed&&occlJump(occlEquip,tpRawE,nowE))){
+        if(occlEquip.stale&&setState.armed){resetRepTrack();resetFilter();}
+        noteOcclVisible(occlEquip,tpRawE,nowE);tpE=tpRawE;
+      }else if(equip.point){
+        /* 器材被擋／點位遺失：位置＋速度推估插值，搜尋中心跟著走，
+           露出即接回；超過 1.5 秒停餵、作廢當前段不假計數 */
+        var estPtE=estimateOccl(occlEquip,nowE);
+        if(estPtE){tpE=estPtE;estE=true;
+          equip.smooth={x:estPtE.x,y:estPtE.y};
+          equip.search=Math.max(equip.search,34);}
+        else if(occlEquip.stale&&setState.armed&&!occlEquip.staleHandled){
+          occlEquip.staleHandled=true;resetRepTrack();resetFilter();}
+      }
       drawOverlay(null,tpE);
       var scE=currentScale(null);
       $("hudMeta").textContent="器材單點・"+
-        (equip.point?(equip.lost>0?"點位遺失，用圓圈重新圈選":
-          "已抓到點位・信心 "+Math.round((tpE?tpE.conf:0)*100)+"%"):"尚未抓點")+
+        (equip.point?(estE?"器材被遮擋・推估中（位置＋速度推估）"
+          :(occlEquip.stale?"遮擋超過1.5秒・數據僅供參考，已暫停計數"
+          :(equip.lost>0?"點位遺失，用圓圈重新圈選":
+          "已抓到點位・信心 "+Math.round((tpE?tpE.conf:0)*100)+"%"))):"尚未抓點")+
         "・相機 "+(live.camFps||"—")+"fps・追蹤 "+(live.infFps||"—")+"fps・"+
         (scE?scE.src:"未校準（圓圈圈選校準）");
-      if(setState.active&&setState.armed&&tpE&&tpE.conf>=0.25&&scE){
+      if(setState.active&&setState.armed&&tpE&&scE){
         trail.push({x:tpE.x,y:tpE.y});
         if(trail.length>90)trail.shift();
-        feedFiltered(nowE/1000,tpE.y*scE.scale);
+        feedFiltered(nowE/1000,tpE.y*scE.scale,null,estE);
       }
       requestAnimationFrame(step);
       return;
@@ -1961,35 +2074,46 @@ function liveLoop(gen){
         if(nowH-lastFpsT>=1000){live.infFps=frames;frames=0;lastFpsT=nowH;}
         var metaH=pts._meta||{};
         live.person=!!metaH.person;
+        fillOccludedJoints(pts,nowH); /* 髖等關節被擋先逐點推估 */
         var hip=trackPoint(pts._draw||pts,"hip");
+        var hipOk=hip.conf>=0.25||hip.estimated;
         var tpH=equip.point?trackEquipFrame():null;
         var aspect=(v.videoWidth||16)/(v.videoHeight||9);
-        var theta=null,feedPos=null,estimated=false;
-        if(tpH&&tpH.conf>=0.25&&hip.conf>=0.25){
+        var theta=null,feedPos=null,estimated=false,staleSwing=false;
+        if(tpH&&tpH.conf>=0.25&&hipOk){
           theta=swingThetaOf(tpH,hip,aspect); /* 相對垂直擺角 rad */
-          feedPos=tpH;
-          noteSwingVisible(theta,tpH,hip,aspect,nowH);
-        }else if(equip.point&&hip.conf>=0.25){
+          feedPos=tpH;estimated=!!hip.estimated;
+          if(!hip.estimated)noteSwingVisible(theta,tpH,hip,aspect,nowH);
+          else{swingEst.active=false;swingEst.pos=null;swingEst.occlSince=0;
+            swingEst.lastTheta=theta;swingEst.lastT=nowH;}
+        }else if(equip.point&&hipOk){
           /* 胯下遮擋：髖＋手腕／前臂方向推估，插值不中斷計數 */
           var est=estimateSwing(pts,hip,aspect,nowH);
           if(est){theta=est.theta;feedPos=est.pos;estimated=true;}
         }else{swingEst.active=false;swingEst.pos=null;}
-        drawOverlay(pts,feedPos&&!estimated?feedPos:hip);
+        if(theta===null&&swingEst.occlSince&&nowH-swingEst.occlSince>1500){
+          staleSwing=true; /* 遮擋過久：僅供參考、作廢當前段不假計數 */
+          if(setState.armed&&!swingEst.staleHandled){
+            swingEst.staleHandled=true;resetRepTrack();resetFilter();}
+        }
+        drawOverlay(pts,hip.estimated?hip:(feedPos&&!estimated?feedPos:hip));
         $("hudMeta").textContent="swing 角速度・"+
           (live.person?"已偵測到人":"未偵測到人")+"・"+
-          (estimated?"壺鈴被遮擋・推估中（髖＋手腕推估）"
-            :(equip.point?(equip.lost>0?"壺鈴點位遺失，用圓圈重新圈選":"已抓到壺鈴"):"尚未圈選壺鈴"))+
+          (estimated?((hip.estimated&&tpH&&tpH.conf>=0.25)
+              ?"髖點被遮擋・推估中":"壺鈴被遮擋・推估中（髖＋手腕推估）")
+            :(staleSwing?"遮擋超過1.5秒・數據僅供參考，已暫停計數"
+            :(equip.point?(equip.lost>0?"壺鈴點位遺失，用圓圈重新圈選":"已抓到壺鈴"):"尚未圈選壺鈴")))+
           (theta!==null?"・擺角 "+Math.round(Math.abs(theta)*57.2958)+"°":"")+
           "・相機 "+(live.camFps||"—")+"fps・推論 "+(live.infFps||"—")+"fps"+
           ((live.infFps&&live.infFps<15)?"・⚠幀數低，峰值僅供參考":"・免校準");
-        if(setState.active&&setState.armed&&live.person&&theta!==null&&feedPos){
+        if(setState.active&&setState.armed&&(live.person||estimated)&&theta!==null&&feedPos){
           trail.push({x:feedPos.x,y:feedPos.y});
           if(trail.length>90)trail.shift();
           /* 帶號擺角：後擺（負）→前擺（正）為一下上擺；面向相反時
              符號相反，以首次大擺幅方向判定前擺。餵 -sign*theta 沿用
              次數判定，disp＝擺角範圍 rad，mean＝平均角速度 rad/s。 */
           if(!swingSign&&Math.abs(theta)>0.85)swingSign=theta>0?1:-1;
-          if(swingSign)feedFiltered(nowH/1000,-swingSign*theta);
+          if(swingSign)feedFiltered(nowH/1000,-swingSign*theta,null,estimated);
         }
         requestAnimationFrame(step);
         return;
@@ -2005,8 +2129,26 @@ function liveLoop(gen){
         $("hudState").textContent="偵測到人，可開始量測";
       if(!live.person&&wasPerson&&!setState.active)
         $("hudState").textContent="就定位中…（全身入鏡）";
-      var tp=trackPoint(pts._draw||pts,curEx().track);
-      drawOverlay(pts,tp);
+      fillOccludedJoints(pts,now); /* 保護桿擋髖膝等：逐關節推估補上 */
+      var tpRaw=trackPoint(pts._draw||pts,curEx().track);
+      var tp=null,estS=false;
+      if(tpRaw.conf>=0.25&&live.person&&
+         !(setState.armed&&occlJump(occlSkel,tpRaw,now))){
+        if(occlSkel.stale&&setState.armed){resetRepTrack();resetFilter();}
+        noteOcclVisible(occlSkel,tpRaw,now);tp=tpRaw;
+      }else if(tpRaw.estimated){ /* 一側關節被擋：推估中點餵入 */
+        tp=tpRaw;estS=true;
+        occlSkel.active=true;occlSkel.pos={x:tp.x,y:tp.y};occlSkel.estT=now;
+        if(pts._estSince)occlSkel.occlSince=pts._estSince;
+      }else{
+        /* 追蹤點遺失（引體髖點、深蹲肩點等）：位置＋速度推估插值，
+           超過 1.5 秒停餵、作廢當前段不假計數，恢復自動接回 */
+        var estPtS=estimateOccl(occlSkel,now);
+        if(estPtS){tp=estPtS;estS=true;}
+        else if(occlSkel.stale&&setState.armed&&!occlSkel.staleHandled){
+          occlSkel.staleHandled=true;resetRepTrack();resetFilter();}
+      }
+      drawOverlay(pts,tp||tpRaw);
       var sc=currentScale(pts);
       if(curEx().cat==="body"&&live.person){
         var sh=trackPoint(pts._draw||pts,"shoulder"),hp=trackPoint(pts._draw||pts,"hip");
@@ -2019,11 +2161,14 @@ function liveLoop(gen){
         (live.person?"已偵測到人":"未偵測到人")+"・信心 "+Math.round((meta.conf||0)*100)+
         "%・相機 "+(live.camFps||"—")+"fps・推論 "+(live.infFps||"—")+"fps・"+
         (sc?sc.src:"未校準（懸吊校準或填身高）")+
+        (estS?"・追蹤點被遮擋・推估中"
+          :(occlSkel.stale?"・遮擋超過1.5秒・數據僅供參考，已暫停計數"
+          :(pts._estJoints?"・部分關節被遮擋・推估中（保護桿）":"")))+
         ((live.infFps&&live.infFps<15)?"・⚠幀數低，峰值僅供參考，平均為主":"");
-      if(setState.active&&setState.armed&&live.person&&tp.conf>=0.25&&sc){
+      if(setState.active&&setState.armed&&tp&&sc&&(live.person||estS)){
         trail.push({x:tp.x,y:tp.y});
         if(trail.length>90)trail.shift();
-        feedFiltered(now/1000,tp.y*sc.scale,curEx().cat==="body"?tp.x:null);
+        feedFiltered(now/1000,tp.y*sc.scale,curEx().cat==="body"?tp.x:null,estS);
       }
       requestAnimationFrame(step);
     }).catch(function(){
@@ -2291,7 +2436,7 @@ function armSet(){
   (function wait(){
     if(!setState.active)return;
     if(live.person||setState.demo){
-      setState.armed=true;resetRepTrack();resetFilter();swingSign=0;resetSwingEst();
+      setState.armed=true;resetRepTrack();resetFilter();swingSign=0;resetSwingEst();resetAllOccl();
       $("hudState").textContent="量測中："+curEx().name+(isAngular()?"（角速度 rad/s）":"");
       speak("請開始");
       return;
@@ -2386,7 +2531,7 @@ function saveRecord(){
     trackMode:setState.trackMode||settings.trackMode,
     weight:isNaN(w)?null:w,threshold:settings.threshold,
     best:setState.best,
-    reps:setState.reps.map(function(r){return{mean:r.mean,peak:r.peak,disp:r.disp,dur:r.dur,loss:r.loss,sway:!!r.sway};})
+    reps:setState.reps.map(function(r){return{mean:r.mean,peak:r.peak,disp:r.disp,dur:r.dur,loss:r.loss,sway:!!r.sway,estimated:!!r.estimated};})
   });
   storeRecords(recs);
 }
@@ -2512,7 +2657,7 @@ function renderReport(){
     h+='<tr class="'+(rep.loss>=r.threshold&&i>0?"over":"")+'"><td>'+(i+1)+'</td><td><b>'+
       rep.mean.toFixed(2)+'</b></td><td>'+rep.peak.toFixed(2)+'</td><td>'+
       (r.metric==="angular"?Math.round(rep.disp*57.2958):rep.disp.toFixed(2))+
-      '</td><td>'+rep.dur.toFixed(2)+'</td><td>'+Math.round(rep.loss)+'%'+(rep.sway?" ⚠擺盪":"")+'</td></tr>';
+      '</td><td>'+rep.dur.toFixed(2)+'</td><td>'+Math.round(rep.loss)+'%'+(rep.sway?" ⚠擺盪":"")+(rep.estimated?" ⚠推估":"")+'</td></tr>';
   });
   h+='</table><p class="muted">全組平均'+(r.metric==="angular"?"角速度 ":"速度 ")+avg.toFixed(2)+" "+unitOfRec(r)+
     (r.metric==="angular"?"（"+Math.round(avg*57.2958)+" deg/s），以壺鈴相對髖部擺角變化率計算，免長度校準。":"。由手機相機 2D 追蹤點位移換算，")+
