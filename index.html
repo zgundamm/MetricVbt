@@ -186,6 +186,11 @@ font-size:13px;line-height:1.45;color:var(--muted)}
     <h2 style="margin-top:16px">動作</h2>
     <div class="chips" id="exChips"></div>
     <p class="muted" id="exGuide" style="margin:10px 0 0"></p>
+    <div id="squatVariantWrap" class="hidden" style="margin-top:12px">
+      <label class="f">深蹲子類型（Exercise-Specific Profile・各自獨立基準）</label>
+      <div class="chips small" id="squatVariantChips"></div>
+      <p class="muted" id="squatVariantGuide" style="margin:8px 0 0"></p>
+    </div>
     <div class="grid2" style="margin-top:12px">
       <div>
         <label class="f" for="weightKg">重量（kg，可留空）</label>
@@ -377,6 +382,19 @@ font-size:13px;line-height:1.45;color:var(--muted)}
     <p><b>Inter-Joint Coordination（關節間協調）</b>：深蹲／硬舉類逐下記錄髖／膝／踝<b>峰值角速度出現時間</b>（佔向心階段 %）、三關節<b>先後順序</b>（例如膝→髖→踝）與<b>同步差</b>（最早與最晚峰值的時間差 ms）。報告比較首下與末下（疲勞前後）、以及與前一組同動作不同負重的協調變化：峰值時機提前／延後、順序改變、同步差變大（協調變鬆散）或變小（更同步），都可作為負荷與疲勞下動作策略重新組織的觀察指標。</p>
     <p><b>雙層架構</b>：<b>第一層・外部表現</b>＝負荷 kg（量測前輸入重量）／平均槓速 m/s／<b>估算功率 W</b>（負荷×9.81×平均槓速，未含體重與加速度，不是測力板功率）／速度損失率 %，並與深蹲階段同步時間軸對齊；<b>第二層・內部運動學</b>＝髖／膝／踝／軀幹／骨盆角速度、分配比例、分階段與協調。整合分析看：負荷-角速度（加重後哪個關節先變慢）、槓速-關節速（槓速下降時髖膝角速度如何跟著變）、協調與疲勞策略（首末下分配／順序／同步差變化）、訓練前後個人變化（與前一組同動作比較速度、功率、關節與協調）。</p>
     <p class="muted"><b>角速度不等於關節力矩或肌肉出力</b>：力矩還受外部負荷、力臂、肢段慣性與肌肉長度／收縮速度影響。角速度與分配比例描述的是運動學（哪個關節、在哪個階段轉得快），適合觀察策略與重新分配，不可直接推論肌肉出力大小或受傷風險。</p>
+  </section>
+  <section class="card">
+    <h2>疲勞策略重新分配判讀（深蹲範例）</h2>
+    <p>本組結果與報告會自動判讀這個型態：<b>槓鈴速度下降（前段→後段 ≤ −5%）＋膝關節角速度下降（≤ −10%）＋髖關節角速度相對維持（≥ −8%，且髖膝變化差距 ≥ 10 個百分點）</b>。三者同時成立，提示疲勞時可能出現<b>關節運動策略重新分配</b>（例如站起逐漸轉由髖伸展主導、膝伸展貢獻相對減少）——這比單純看到槓速下降，多了一層動作控制資訊。</p>
+    <p><b>判讀前先排除混淆，任一項不過就標「無法判讀」</b>：①<b>蹲深改變</b>——前後段膝／髖最大屈曲角變化須在 ±5° 內、槓鈴位移變化 ±5% 內（蹲得變淺或變深，角速度自然不同）；②<b>動作時間（節奏）改變</b>——離心段時間變化須在 ±20% 內（刻意放慢節奏會讓角速度全面下降；向心時間隨槓速下降而拉長是結果、會一併顯示，不單獨作廢）；③<b>感測可靠度</b>——髖／膝樣本覆蓋率須 ≥ 70%、平均關節信心 ≥ 0.35、關節取樣 ≥ 8 fps，且前後段不可含槓片推估的次數。舊紀錄缺蹲深／感測資料、或次數少於 3 下，也標無法判讀並寫明原因。閘門全過但型態不成立時，標「未見重新分配跡象」（例如髖膝同步下降，比較像整體疲勞）。</p>
+    <p class="muted">這是「提示」不是診斷：角速度下降也可能來自疼痛迴避、技術改變或量測角度漂移；判讀成立時建議再看分配比例、協調順序與影片確認。</p>
+    <h2 style="margin-top:16px">角速度定位：動作執行特徵，不是強度計量</h2>
+    <p>關節角速度（rad/s、deg/s）是 <b>Movement Execution Characteristics（動作執行特徵）</b>：它描述動作「怎麼做」——哪個關節、在哪個階段、轉多快、峰值出現在什麼角度與時機，適合看策略、協調、疲勞下的重新分配與同動作前後變化。它<b>不是強度計量，不換算 %1RM</b>，也不能直接推論關節力矩、肌肉出力或受傷風險；%1RM 速度區間只適用槓鈴線速度 m/s（見下方參考表）。報告與 CSV 都會註明此定位。</p>
+    <h2 style="margin-top:16px">Exercise-Specific Profile：每動作獨立基準</h2>
+    <p>每個動作有自己的角速度／策略基準，<b>不跨動作套用</b>（例如壺鈴 swing 的肩角速度不能拿來跟啞鈴划船比）。槓鈴深蹲再分 <b>High Bar（高槓）／Low Bar（低槓）／Front Squat（前蹲）／Box Squat（箱式深蹲）</b>四個子類型，量測前先選，紀錄、報告、負荷比較、同負重前後比較與基準（Profile）都只跟<b>同一子類型</b>比——高槓常見膝參與較高、低槓常見髖參與較高、前蹲軀幹較直立、箱式有底部停頓，混在一起比會誤判策略改變。舊紀錄未標子類型者歸「未標子類型」獨立基準，不併入任何子類型。</p>
+    <h2 style="margin-top:16px">保存欄位與角速度濾波</h2>
+    <p>每下同時保存 <b>Joint Angle（關節角度：起始／結束／最小／最大／活動範圍 ROM）</b>、<b>Joint Angular Velocity（平均／峰值角速度）</b>、<b>Movement Phase（離心／轉換／向心前・中・後期各階段的平均與峰值）</b>與 <b>Peak Velocity Timing（峰值角速度出現時機 % 向心階段，及峰值發生當下的關節角度）</b>——不只看最高角速度多高，也看它在什麼角度、什麼時機出現。蹲深（髖／膝最大角）、離心／向心／總時間、感測覆蓋率與信心一併保存，CSV 完整匯出。</p>
+    <p class="muted">濾波：關節角度先經 <b>Savitzky-Golay</b> 平滑＋微分（二次多項式，保留峰值形狀），角速度再經一階<b>低通</b>；參數依動作頻率與設備實際取樣 fps 自動調整（深蹲／硬舉等慢動作 SG 窗約 0.21 秒、低通 5Hz；swing 快動作窗約 0.11 秒、低通 8Hz；取樣低時窗點數與截止頻率同步下修），實際參數顯示在本組結果／報告的感測欄。低 fps 時自動縮減 SG 點數（最少 3 點）避免窗長被拉長、不過度平滑；峰值仍受幀數影響，以平均與前後段趨勢為主。階段切割以<b>事件偵測</b>為準：底部事件＝膝（或髖）最大屈曲時刻，Transition 為底部 ±0.12 秒，向心其餘時間三等分為 Early／Mid／Late。</p>
   </section>
   <section class="card">
     <h2>遮擋推估（只有槓鈴單點／骨架覆寫）</h2>
@@ -1197,7 +1215,36 @@ var EXERCISES=[
   guide:"<b>③引體向上（肘肩角速度・主指標）</b>：肘屈曲＋肩伸展／內收角速度 rad/s（同步 deg/s），平均＋損失率為準，<b>免懸吊校準</b>；髖水平擺盪過大會提示僅供參考。單點追髖只作可選參考（點髖部＋填身高估算參考 m/s）。側面拍攝、肩肘腕與髖入鏡。"}
 ];
 var THRESHOLDS=[10,15,20,25,30,35,40];
-var settings={exercise:"squat",threshold:20,countdown:5,heightCm:"",calibCm:45,trackMode:"equipment",circleR:0};
+var settings={exercise:"squat",squatVariant:"high-bar",threshold:20,countdown:5,heightCm:"",calibCm:45,trackMode:"equipment",circleR:0};
+/* Exercise-Specific Profile：每動作獨立基準、不跨動作套用；
+   槓鈴深蹲分四個子類型各自基準，舊紀錄未標者獨立一類不併入 */
+var SQUAT_VARIANTS=[
+ {id:"high-bar",name:"High Bar 高槓",guide:"High Bar（高槓）：槓放斜方肌上，軀幹較直立、膝參與常見較高。以此子類型自己的歷史為基準，不與低槓／前蹲／箱式混比。"},
+ {id:"low-bar",name:"Low Bar 低槓",guide:"Low Bar（低槓）：槓放後三角肌、軀幹前傾較多，髖參與常見較高。以此子類型自己的歷史為基準，不與高槓／前蹲／箱式混比。"},
+ {id:"front",name:"Front Squat 前蹲",guide:"Front Squat（前蹲）：槓在鎖骨前、軀幹最直立，膝與踝活動度需求高。以此子類型自己的歷史為基準，不與背蹲／箱式混比。"},
+ {id:"box",name:"Box Squat 箱式",guide:"Box Squat（箱式深蹲）：坐箱停頓後站起，底部轉換與一般深蹲不同（Transition 較長）。以此子類型自己的歷史為基準，不與一般深蹲混比。"}
+];
+function variantById(id){for(var i=0;i<SQUAT_VARIANTS.length;i++)if(SQUAT_VARIANTS[i].id===id)return SQUAT_VARIANTS[i];return null;}
+function curVariant(){return variantById(settings.squatVariant)||SQUAT_VARIANTS[0];}
+function profileKeyOfRec(r){
+  if(r.profileKey)return r.profileKey;
+  return r.exercise==="squat"?"squat:"+(r.variant||"unspecified"):r.exercise;
+}
+function profileNameOfRec(r){
+  if(r.exercise!=="squat")return r.exerciseName||r.exercise;
+  var v=variantById(r.variant);
+  return "槓鈴深蹲・"+(v?v.name:"未標子類型");
+}
+function currentProfileKey(){
+  return settings.exercise==="squat"?"squat:"+curVariant().id:settings.exercise;
+}
+function sameProfileRec(r,cur){
+  return profileKeyOfRec(r)===profileKeyOfRec(cur);
+}
+function setSquatVariant(id){
+  if(setState.active||!variantById(id))return;
+  settings.squatVariant=id;saveSettings();clearCurrentSet();renderSettings();
+}
 var calib={scale:null,points:[]}; /* scale: 公尺 / 正規化Y單位 */
 var live={stream:null,running:false,gen:0,facing:"environment",camFps:0,infFps:0,person:false,personAnnounced:false};
 var setState={active:false,armed:false,reps:[],best:0,alerted:false,demo:false,startedAt:null,trackMode:"skeleton"};
@@ -1384,6 +1431,17 @@ function renderSettings(){
   });
   var ex=curEx();
   $("exGuide").innerHTML=ex.guide;
+  $("squatVariantWrap").classList.toggle("hidden",ex.id!=="squat");
+  if(ex.id==="squat"){
+    var vc=$("squatVariantChips");vc.innerHTML="";
+    SQUAT_VARIANTS.forEach(function(v){
+      var b=document.createElement("button");b.textContent=v.name;
+      b.className=v.id===curVariant().id?"on":"";
+      b.onclick=function(){setSquatVariant(v.id);};
+      vc.appendChild(b);
+    });
+    $("squatVariantGuide").textContent=curVariant().guide;
+  }
   var tc=$("threshChips");tc.innerHTML="";
   THRESHOLDS.forEach(function(v){
     var b=document.createElement("button");b.textContent=v+"%";
@@ -1565,11 +1623,27 @@ function repPower(rep,weight,metric){
   if(!weight||metric!=="linear"||!rep)return null;
   return weight*9.81*rep.mean; /* 估算功率 W，未含體重與加速度 */
 }
+var lastPhaseEvents=null;
+/* 事件偵測階段切割：底部事件＝concStart 附近膝（或髖）最大屈曲時刻，
+   Transition＝底部 ±0.12s，向心其餘三等分；找不到樣本退回 concStart */
+function detectBottomT(concStart){
+  var best=null,bestV=-Infinity;
+  jointLive.samples.forEach(function(x){
+    if(x.t<concStart-0.4||x.t>concStart+0.2)return;
+    var v=(x.a.knee!==null&&x.a.knee!==undefined)?x.a.knee:
+      ((x.a.hip!==null&&x.a.hip!==undefined)?x.a.hip:null);
+    if(v!==null&&v>bestV){bestV=v;best=x.t;}
+  });
+  return best===null?concStart:best;
+}
 function phaseWindows(ecc,concStart,concEnd){
-  var transStart=concStart-0.15,transEnd=concStart+0.15;
+  var bottomT=detectBottomT(concStart);
+  lastPhaseEvents={bottomT:bottomT,bottomOffset:bottomT-concStart,
+    transitionDur:0.24};
+  var transStart=bottomT-0.12,transEnd=bottomT+0.12;
   var rest=Math.max(0.06,concEnd-transEnd),third=rest/3;
   return{
-    eccentric:(ecc&&ecc.endT-ecc.startT>0.25&&transStart-ecc.startT>0.15)
+    eccentric:(ecc&&transStart-ecc.startT>0.2)
       ?[ecc.startT,transStart]:null,
     transition:[transStart,transEnd],
     early:[transEnd,transEnd+third],
@@ -1636,40 +1710,135 @@ function jointAngles(js,pts,aspect){
     if(pelvis>Math.PI/2)pelvis-=Math.PI;
     if(pelvis<-Math.PI/2)pelvis+=Math.PI;
   }
-  return{
+  var out={
     hip:(js.hinge!==null&&js.sh.conf>=0.25&&js.hip.conf>=0.25&&js.knee.conf>=0.25)?js.hinge:null,
     knee:(js.kneeFlex!==null&&js.hip.conf>=0.25&&js.knee.conf>=0.25&&js.ankle.conf>=0.25)?js.kneeFlex:null,
     ankle:(js.knee.conf>=0.25&&js.ankle.conf>=0.25)?face*shank:null,
     trunk:(js.sh.conf>=0.25&&js.hip.conf>=0.25&&js.torsoLen>0.08)?face*js.alpha:null,
     pelvis:pelvis
   };
+  /* 感測可靠度：每關節信心＝組成點位最低信心，隨樣本保存供判讀閘門 */
+  out._conf={
+    hip:Math.min(js.sh.conf,js.hip.conf,js.knee.conf),
+    knee:Math.min(js.hip.conf,js.knee.conf,js.ankle.conf),
+    ankle:Math.min(js.knee.conf,js.ankle.conf),
+    trunk:Math.min(js.sh.conf,js.hip.conf),
+    pelvis:(d[11]&&d[12])?Math.min(d[11].conf,d[12].conf):0
+  };
+  return out;
+}
+/* ===== 角速度濾波：Savitzky-Golay 平滑＋微分 → 一階低通 =====
+   參數依動作頻率（慢：深蹲/硬舉；中：推/拉/引體；快：swing）與
+   設備實際取樣 fps 調整；窗長上限 0.25s 不過度平滑，峰值保留形狀。
+   SG 二次多項式係數（平滑／微分），微分再除以取樣間隔。 */
+var SG_SMOOTH={3:[0,1,0],5:[-3,12,17,12,-3],7:[-2,3,6,7,6,3,-2],
+  9:[-21,14,39,54,59,54,39,14,-21],11:[-36,9,44,69,84,89,84,69,44,9,-36]};
+var SG_SMOOTH_DEN={3:1,5:35,7:21,9:231,11:429};
+var SG_DERIV={3:[-1,0,1],5:[-2,-1,0,1,2],7:[-3,-2,-1,0,1,2,3],
+  9:[-4,-3,-2,-1,0,1,2,3,4],11:[-5,-4,-3,-2,-1,0,1,2,3,4,5]};
+var SG_DERIV_DEN={3:2,5:10,7:28,9:60,11:110};
+function filterParamsFor(exId,fps){
+  var fast=(exId==="kb-swing");
+  var slow=(exId==="squat"||exId==="kb-squat"||exId==="deadlift"||
+            exId==="kb-deadlift");
+  var winSec=fast?0.11:(slow?0.21:0.17);
+  var fc=fast?8:(slow?5:6);
+  var f=(fps&&fps>2)?fps:15;
+  var n=Math.round(winSec*f);
+  if(n%2===0)n+=1;
+  /* 低 fps 自動縮點數（最少 3 點），避免窗長被拉長過度平滑 */
+  n=Math.max(3,Math.min(11,n));
+  var actualWin=(n-1)/f;
+  var fcEff=Math.min(fc,Math.max(2,f*0.35));
+  return{n:n,winSec:actualWin,fc:fcEff,fps:f,
+    label:"SG"+n+"點/"+actualWin.toFixed(2)+"s+低通"+fcEff.toFixed(1)+
+      "Hz@"+Math.round(f)+"fps"};
+}
+function estimateSampleFps(samples){
+  if(!samples||samples.length<3)return null;
+  var dts=[];
+  for(var i=1;i<samples.length;i++){
+    var dt=samples[i].t-samples[i-1].t;
+    if(dt>0.005&&dt<0.5)dts.push(dt);
+  }
+  if(dts.length<2)return null;
+  dts.sort(function(a,b){return a-b;});
+  return 1/dts[Math.floor(dts.length/2)];
+}
+/* 一關節有效樣本 → [{t,angle(SG平滑),omega(dir已套,低通後)}]；
+   間隔 >0.4s 視為遮擋斷段，分段處理不跨段微分（不推估） */
+function filteredJointSeries(pts,key,dir,params){
+  var out=[],seg=[];
+  function flush(){
+    if(seg.length>=3){
+      var fps=estimateSampleFps(seg)||params.fps;
+      var dt=1/fps,n=Math.min(params.n,seg.length%2?seg.length:seg.length-1);
+      if(n<3)n=3;
+      var half=Math.floor(n/2);
+      var alpha=1-Math.exp(-2*Math.PI*params.fc*dt);
+      var prevOm=null;
+      for(var i=0;i<seg.length;i++){
+        var sm=0,om=0;
+        if(seg.length>=3){
+          for(var k=-half;k<=half;k++){
+            var idx=Math.max(0,Math.min(seg.length-1,i+k));
+            sm+=SG_SMOOTH[n][k+half]*seg[idx].a[key];
+            om+=SG_DERIV[n][k+half]*seg[idx].a[key];
+          }
+          sm/=SG_SMOOTH_DEN[n];
+          om=dir*(om/SG_DERIV_DEN[n])/dt;
+        }else{
+          sm=seg[i].a[key];
+          var a=seg[Math.max(0,i-1)],b=seg[Math.min(seg.length-1,i+1)];
+          om=(b.t>a.t)?dir*(b.a[key]-a.a[key])/(b.t-a.t):0;
+        }
+        om=Math.max(-12,Math.min(12,om));
+        prevOm=(prevOm===null)?om:prevOm+(om-prevOm)*alpha;
+        out.push({t:seg[i].t,angle:sm,omega:prevOm});
+      }
+    }
+    seg=[];
+  }
+  pts.forEach(function(x){
+    if(seg.length&&x.t-seg[seg.length-1].t>0.4)flush();
+    seg.push(x);
+  });
+  flush();
+  return out;
 }
 function feedJointAngles(t,angles){
-  jointLive.samples.push({t:t,a:angles});
+  jointLive.samples.push({t:t,a:angles,c:angles._conf||{}});
   while(jointLive.samples.length&&t-jointLive.samples[0].t>15)
     jointLive.samples.shift();
   var any=false;
   JOINT_DEFS.forEach(function(j){
     if(angles[j.key]===null||angles[j.key]===undefined)return;
     any=true;
-    /* 與約 0.15 秒前樣本差分，EMA 平滑，避免逐幀抖動 */
-    var prev=null;
-    for(var i=jointLive.samples.length-2;i>=0;i--){
-      var sm=jointLive.samples[i];
-      if(t-sm.t>0.3)break;
-      if(sm.a[j.key]!==null&&sm.a[j.key]!==undefined&&t-sm.t>=0.1){prev=sm;break;}
+    /* 即時角速度：近窗 SG 微分＋低通（同離線參數），樣本不足退回差分 */
+    var recent=jointLive.samples.filter(function(x){
+      return t-x.t<=0.4&&x.a[j.key]!==null&&x.a[j.key]!==undefined;});
+    var om=null;
+    if(recent.length>=5){
+      var prm=filterParamsFor(settings.exercise,
+        estimateSampleFps(recent));
+      var ser=filteredJointSeries(recent,j.key,j.dir,prm);
+      if(ser.length)om=ser[ser.length-1].omega;
+    }else if(recent.length>=2){
+      var f0=recent[0],l0=recent[recent.length-1];
+      if(l0.t-f0.t>=0.08)om=j.dir*(l0.a[j.key]-f0.a[j.key])/(l0.t-f0.t);
     }
-    if(prev){
-      var om=j.dir*(angles[j.key]-prev.a[j.key])/(t-prev.t);
+    if(om!==null){
       om=Math.max(-10,Math.min(10,om));
       var old=jointLive.omega[j.key];
-      jointLive.omega[j.key]=(old===undefined)?om:old*0.55+om*0.45;
+      jointLive.omega[j.key]=(old===undefined)?om:old*0.35+om*0.65;
     }
   });
   if(any&&!jointLive.seen){
     jointLive.seen=true;
     var note=$("jointPanelNote");
-    if(note)note.textContent="即時 rad/s（deg/s）・伸展／蹠屈／回正為正・骨盆帶號";
+    if(note)note.textContent="即時 rad/s（deg/s）・伸展／蹠屈／回正為正・骨盆帶號・濾波 "+
+      filterParamsFor(settings.exercise,
+        estimateSampleFps(jointLive.samples.slice(-20))).label;
   }
   var nowMs=performance.now();
   if(nowMs-jointLive.panelT<100)return;
@@ -1681,33 +1850,55 @@ function feedJointAngles(t,angles){
     else{v.textContent=om.toFixed(2);d.textContent=Math.round(om*57.2958)+" deg/s";}
   });
 }
-/* 某時間窗內每關節平均／峰值角速度（向心方向為正）；
-   樣本覆蓋不足的關節回 null（遮擋缺席，不推估） */
+/* 某時間窗內每關節：Joint Angle（起始/結束/最小/最大/ROM deg）+
+   Joint Angular Velocity（平均/峰值 rad/s）+ Peak Velocity Timing
+   （峰值時機 % 窗口、峰值當下關節角度 deg）+ 覆蓋率/平均信心。
+   角速度經 SG+低通濾波；樣本覆蓋不足的關節回 null（遮擋缺席，不推估） */
 function jointStatsForWindow(startT,endT){
   var dur=endT-startT;
   if(!(dur>0.05))return null;
   var seg=jointLive.samples.filter(function(x){
     return x.t>=startT-0.03&&x.t<=endT+0.03;});
   if(seg.length<3)return null;
-  var out={},any=false;
+  var fps=estimateSampleFps(seg);
+  var params=filterParamsFor(settings.exercise,fps);
+  var out={_filter:params.label,_fps:fps?Math.round(fps*10)/10:null},any=false;
   JOINT_DEFS.forEach(function(j){
     var pts=seg.filter(function(x){
       return x.a[j.key]!==null&&x.a[j.key]!==undefined;});
     if(pts.length<3){out[j.key]=null;return;}
     var first=pts[0],last=pts[pts.length-1],span=last.t-first.t;
     if(span<Math.min(0.12,dur*0.4)){out[j.key]=null;return;}
-    var mean=j.dir*(last.a[j.key]-first.a[j.key])/span;
-    var peak=mean,peakT=(first.t+last.t)/2;
-    for(var i=0;i<pts.length;i++)for(var k=i+1;k<pts.length;k++){
-      var dt=pts[k].t-pts[i].t;
-      if(dt>=0.08&&dt<=0.35){
-        var v=j.dir*(pts[k].a[j.key]-pts[i].a[j.key])/dt;
-        /* 峰值取向心方向最大值（骨盆取絕對值），並記錄出現時間 */
-        var better=(j.key==="pelvis")?Math.abs(v)>Math.abs(peak):v>peak;
-        if(better&&Math.abs(v)<12){peak=v;peakT=(pts[i].t+pts[k].t)/2;}
-      }
-    }
-    out[j.key]={mean:mean,peak:peak,peakT:peakT};any=true;
+    var ser=filteredJointSeries(pts,j.key,j.dir,params);
+    if(ser.length<3){out[j.key]=null;return;}
+    /* 平均角速度＝濾波後 omega 時間加權平均（梯形） */
+    var area=0,peak=ser[0].omega,peakIdx=0;
+    var aMin=ser[0].angle,aMax=ser[0].angle;
+    ser.forEach(function(x,i){
+      if(x.angle<aMin)aMin=x.angle;
+      if(x.angle>aMax)aMax=x.angle;
+      var better=(j.key==="pelvis")?Math.abs(x.omega)>Math.abs(peak)
+        :x.omega>peak;
+      if(better){peak=x.omega;peakIdx=i;}
+      if(i>0)area+=(x.omega+ser[i-1].omega)/2*(x.t-ser[i-1].t);
+    });
+    var serSpan=ser[ser.length-1].t-ser[0].t;
+    var mean=serSpan>0.03?area/serSpan:peak;
+    var confVals=pts.map(function(x){
+      return x.c&&x.c[j.key]!==undefined?x.c[j.key]:null;})
+      .filter(function(v){return v!==null;});
+    var D=57.2958;
+    out[j.key]={mean:mean,peak:peak,peakT:ser[peakIdx].t,
+      peakPct:Math.max(0,Math.min(100,(ser[peakIdx].t-startT)/dur*100)),
+      peakAngleDeg:ser[peakIdx].angle*D,
+      angleStartDeg:ser[0].angle*D,
+      angleEndDeg:ser[ser.length-1].angle*D,
+      angleMinDeg:aMin*D,angleMaxDeg:aMax*D,romDeg:(aMax-aMin)*D,
+      coverage:pts.length/seg.length,
+      meanConf:confVals.length
+        ?confVals.reduce(function(a,b){return a+b;},0)/confVals.length:null,
+      samples:pts.length};
+    any=true;
   });
   return any?out:null;
 }
@@ -1813,7 +2004,7 @@ function coordinationHTML(reps,exId,curRec){
   /* 負重比較：與前一組同動作紀錄（優先不同重量）比較 */
   if(curRec){
     var others=loadRecords().filter(function(r){
-      return r.id!==curRec.id&&r.exercise===curRec.exercise&&avgCoord(r.reps);});
+      return r.id!==curRec.id&&sameProfileRec(r,curRec)&&avgCoord(r.reps);});
     var prev=others.filter(function(r){
       return r.weight!==curRec.weight;})[0]||others[0];
     if(prev){
@@ -1846,26 +2037,27 @@ function phaseStatsForRep(ecc,concStart,concEnd){
   });
   return any?out:null;
 }
-/* 角速度曲線：向心階段 0-100% 每 10% 取樣各關節角速度 */
+/* 角速度曲線：向心階段 0-100% 每 10% 取樣濾波後各關節角速度 */
 function jointCurveForSegment(concStart,concEnd){
   var dur=concEnd-concStart;
   if(!(dur>0.1))return null;
+  var seg=jointLive.samples.filter(function(x){
+    return x.t>=concStart-0.25&&x.t<=concEnd+0.25;});
+  var params=filterParamsFor(settings.exercise,estimateSampleFps(seg));
   var out={},any=false;
   JOINT_DEFS.forEach(function(j){
-    var pts=jointLive.samples.filter(function(x){
+    var pts=seg.filter(function(x){
       return x.a[j.key]!==null&&x.a[j.key]!==undefined;});
     if(pts.length<4){out[j.key]=null;return;}
+    var ser=filteredJointSeries(pts,j.key,j.dir,params);
     var curve=[];
     for(var pct=0;pct<=100;pct+=10){
-      var t=concStart+dur*pct/100;
-      var before=null,after=null;
-      pts.forEach(function(x){
-        if(x.t<=t&&(!before||x.t>before.t))before=x;
-        if(x.t>=t&&(!after||x.t<after.t))after=x;
+      var t=concStart+dur*pct/100,best=null,bestDt=Infinity;
+      ser.forEach(function(x){
+        var d=Math.abs(x.t-t);
+        if(d<bestDt){bestDt=d;best=x;}
       });
-      if(before&&after&&after.t-before.t>=0.04&&after.t-before.t<=0.4)
-        curve.push(j.dir*(after.a[j.key]-before.a[j.key])/(after.t-before.t));
-      else curve.push(null);
+      curve.push(best&&bestDt<=Math.max(0.12,dur*0.15)?best.omega:null);
     }
     if(curve.some(function(v){return v!==null;})){out[j.key]=curve;any=true;}
     else out[j.key]=null;
@@ -1886,14 +2078,32 @@ function demoCurve(coord,joints){
   });
   return out;
 }
-function demoJoints(mean,ang,repIdx){
+function demoJoints(mean,ang,repIdx,exId){
+  var mk=function(m,peakPct,peakAngleDeg,angleMaxDeg){
+    return{mean:m,peak:m*1.45,peakPct:peakPct,peakAngleDeg:peakAngleDeg,
+      angleStartDeg:angleMaxDeg,angleEndDeg:Math.max(0,angleMaxDeg-88),
+      angleMinDeg:Math.max(0,angleMaxDeg-92),angleMaxDeg:angleMaxDeg,
+      romDeg:88,coverage:0.95,meanConf:0.82,samples:14};};
+  if(exId==="squat"){
+    /* 示範疲勞重新分配：槓速與膝角速度下降、髖相對維持 */
+    return{hip:mk(1.52-repIdx*0.015,55,68,96),
+      knee:mk(1.68-repIdx*0.17,42,74,106),
+      ankle:mk(0.42-repIdx*0.02,70,16,24),
+      trunk:mk(0.55,50,26,38),
+      pelvis:{mean:0.12,peak:0.3,peakPct:50,peakAngleDeg:3,
+        angleStartDeg:2,angleEndDeg:1,angleMinDeg:-2,angleMaxDeg:4,
+        romDeg:6,coverage:0.95,meanConf:0.8,samples:14},
+      _filter:filterParamsFor("squat",15).label,_fps:15};
+  }
   var total=ang?mean*2.6:mean*6.4;
   var hipShare=0.42+repIdx*0.02,kneeShare=0.43-repIdx*0.015;
   var ankleShare=Math.max(0.08,1-hipShare-kneeShare);
-  var mk=function(m){return{mean:m,peak:m*1.45};};
-  return{hip:mk(total*hipShare),knee:mk(total*kneeShare),
-    ankle:mk(total*ankleShare),trunk:mk(total*0.18),
-    pelvis:{mean:0.12,peak:0.3}};
+  return{hip:mk(total*hipShare,55,68,96),knee:mk(total*kneeShare,42,74,106),
+    ankle:mk(total*ankleShare,70,16,24),trunk:mk(total*0.18,50,26,38),
+    pelvis:{mean:0.12,peak:0.3,peakPct:50,peakAngleDeg:3,
+      angleStartDeg:2,angleEndDeg:1,angleMinDeg:-2,angleMaxDeg:4,
+      romDeg:6,coverage:0.95,meanConf:0.8,samples:14},
+    _filter:filterParamsFor(exId,15).label,_fps:15};
 }
 function demoPhases(joints){
   var scale={eccentric:-0.55,transition:0.15,early:0.75,mid:1.15,late:0.9};
@@ -1903,7 +2113,11 @@ function demoPhases(joints){
     JOINT_DEFS.forEach(function(j){
       var base=joints[j.key]?joints[j.key].mean:0;
       var m=base*scale[ph.key];
-      out[ph.key][j.key]={mean:m,peak:m*1.4};
+      var src=joints[j.key]||{};
+      out[ph.key][j.key]={mean:m,peak:m*1.4,
+        peakPct:src.peakPct,peakAngleDeg:src.peakAngleDeg,
+        angleMaxDeg:src.angleMaxDeg,romDeg:src.romDeg,
+        coverage:src.coverage,meanConf:src.meanConf};
     });
   });
   return out;
@@ -1919,7 +2133,10 @@ function allocBarHTML(alloc){
 function jointCell(j){
   if(!j)return"—";
   return "<b>"+j.mean.toFixed(2)+"</b> ("+Math.round(j.mean*57.2958)+"°/s)<br>"+
-    '<span class="muted">峰 '+j.peak.toFixed(2)+"</span>";
+    '<span class="muted">峰 '+j.peak.toFixed(2)+
+    (j.peakPct!==undefined&&j.peakPct!==null
+      ?" @"+Math.round(j.peakPct)+"%・"+Math.round(j.peakAngleDeg)+"°":"")+
+    "</span>";
 }
 /* 逐下關節表（本組結果與報告共用） */
 function jointTableHTML(reps,exId){
@@ -1986,6 +2203,209 @@ function strategySummaryHTML(reps,exId){
     trend+"。<b>注意：角速度不等於關節力矩或肌肉出力</b>——力矩還受負荷、力臂、慣性與肌肉長度影響，分配比例只描述「哪個關節轉得快」，不能直接推論哪塊肌肉出最多力。</span></div>";
 }
 
+/* ===== 疲勞策略重新分配判讀（深蹲範例） =====
+   型態：槓速降 + 膝角速度降 + 髖角速度相對維持。
+   先過三道閘門（蹲深／動作時間節奏／感測可靠度），任一不過或
+   資料缺席 → 無法判讀；閘門全過才分「提示重新分配／未見跡象」。
+   角速度是動作執行特徵（Movement Execution Characteristics），
+   不是強度計量、不換算 %1RM，也不等於力矩或肌肉出力。 */
+function avgField(reps,fn){
+  var vals=reps.map(fn).filter(function(v){
+    return v!==null&&v!==undefined&&isFinite(v);});
+  return vals.length?vals.reduce(function(a,b){return a+b;},0)/vals.length:null;
+}
+function pctChg(a,b){ /* a 前段 → b 後段，% */
+  return (a===null||b===null||Math.abs(a)<1e-6)?null:(b-a)/Math.abs(a)*100;
+}
+function fatigueVerdict(reps,exId,metric){
+  if(exId!=="squat"||metric!=="linear")return null;
+  var usable=reps.filter(function(r){
+    return r.joints&&r.joints.hip&&r.joints.knee;});
+  var base={status:"unreadable",label:"無法判讀",reasons:[],rows:null};
+  if(reps.length<3){base.reasons.push("次數少於 3 下，前後段無法比較");return base;}
+  if(usable.length<3){
+    base.reasons.push("髖／膝關節角速度缺席的次數太多（遮擋或模型未載入，不推估）");
+    return base;
+  }
+  var g=usable.length>=4?2:1;
+  var early=usable.slice(0,g),late=usable.slice(-g);
+  var E={
+    bar:avgField(early,function(r){return r.mean;}),
+    hip:avgField(early,function(r){return r.joints.hip.mean;}),
+    knee:avgField(early,function(r){return r.joints.knee.mean;}),
+    allocHip:avgField(early,function(r){return r.alloc?r.alloc.hip:null;}),
+    kneeDepth:avgField(early,function(r){
+      return r.depth?r.depth.kneeMaxDeg:null;}),
+    hipDepth:avgField(early,function(r){
+      return r.depth?r.depth.hipMaxDeg:null;}),
+    disp:avgField(early,function(r){return r.disp;}),
+    ecc:avgField(early,function(r){return r.timing?r.timing.eccDur:null;}),
+    conc:avgField(early,function(r){return r.timing?r.timing.concDur:r.dur;})
+  };
+  var L={
+    bar:avgField(late,function(r){return r.mean;}),
+    hip:avgField(late,function(r){return r.joints.hip.mean;}),
+    knee:avgField(late,function(r){return r.joints.knee.mean;}),
+    allocHip:avgField(late,function(r){return r.alloc?r.alloc.hip:null;}),
+    kneeDepth:avgField(late,function(r){
+      return r.depth?r.depth.kneeMaxDeg:null;}),
+    hipDepth:avgField(late,function(r){
+      return r.depth?r.depth.hipMaxDeg:null;}),
+    disp:avgField(late,function(r){return r.disp;}),
+    ecc:avgField(late,function(r){return r.timing?r.timing.eccDur:null;}),
+    conc:avgField(late,function(r){return r.timing?r.timing.concDur:r.dur;})
+  };
+  var dBar=pctChg(E.bar,L.bar),dHip=pctChg(E.hip,L.hip),
+      dKnee=pctChg(E.knee,L.knee);
+  base.rows={early:E,late:L,dBar:dBar,dHip:dHip,dKnee:dKnee,g:g};
+  var pattern=(dBar!==null&&dBar<=-5&&dKnee!==null&&dKnee<=-10&&
+    dHip!==null&&dHip>=-8&&(dHip-dKnee)>=10);
+  base.pattern=pattern;
+  /* 閘門一：蹲深 */
+  if(E.kneeDepth===null||L.kneeDepth===null||
+     E.hipDepth===null||L.hipDepth===null)
+    base.reasons.push("缺蹲深資料（舊紀錄或髖膝被遮擋），無法排除蹲深改變");
+  else{
+    if(Math.abs(L.kneeDepth-E.kneeDepth)>5)
+      base.reasons.push("膝最大屈曲角改變 "+
+        Math.round(L.kneeDepth-E.kneeDepth)+"°（超過 ±5°），蹲深改變未排除");
+    if(Math.abs(L.hipDepth-E.hipDepth)>5)
+      base.reasons.push("髖最大屈曲角改變 "+
+        Math.round(L.hipDepth-E.hipDepth)+"°（超過 ±5°），蹲深改變未排除");
+    var dDisp=pctChg(E.disp,L.disp);
+    if(dDisp!==null&&Math.abs(dDisp)>5)
+      base.reasons.push("槓鈴位移改變 "+Math.round(dDisp)+
+        "%（超過 ±5%），蹲深改變未排除");
+  }
+  /* 閘門二：動作時間（離心節奏；向心拉長是槓速下降的結果） */
+  if(E.ecc===null||L.ecc===null)
+    base.reasons.push("缺離心段時間資料，無法排除動作節奏改變");
+  else{
+    var dEcc=pctChg(E.ecc,L.ecc);
+    if(dEcc!==null&&Math.abs(dEcc)>20)
+      base.reasons.push("離心段時間改變 "+Math.round(dEcc)+
+        "%（超過 ±20%），動作節奏改變未排除");
+  }
+  /* 閘門三：感測可靠度 */
+  var both=early.concat(late);
+  if(both.some(function(r){return !r.sensing;}))
+    base.reasons.push("缺感測可靠度資料（舊紀錄），無法確認資料可靠");
+  else{
+    var minCov=Math.min.apply(null,both.map(function(r){
+      return Math.min(r.sensing.hipCoverage||0,r.sensing.kneeCoverage||0);}));
+    var confs=both.map(function(r){
+      return Math.min(r.sensing.hipConf===null?0:r.sensing.hipConf,
+                      r.sensing.kneeConf===null?0:r.sensing.kneeConf);});
+    var minConf=Math.min.apply(null,confs);
+    var fpsVals=both.map(function(r){return r.sensing.fps;})
+      .filter(function(v){return v!==null&&v!==undefined;});
+    if(minCov<0.7)
+      base.reasons.push("髖／膝樣本覆蓋率最低 "+Math.round(minCov*100)+
+        "%（需 ≥70%，遮擋太多）");
+    if(minConf<0.35)
+      base.reasons.push("髖／膝平均信心最低 "+minConf.toFixed(2)+"（需 ≥0.35）");
+    if(fpsVals.length&&Math.min.apply(null,fpsVals)<8)
+      base.reasons.push("關節取樣最低 "+
+        Math.min.apply(null,fpsVals).toFixed(1)+" fps（需 ≥8 fps）");
+    if(both.some(function(r){return r.estimated||r.sensing.estimated;}))
+      base.reasons.push("前後段含槓片推估的次數，槓速不可靠");
+  }
+  if(base.reasons.length){base.status="unreadable";base.label="無法判讀";}
+  else if(pattern){
+    base.status="redistribution";
+    base.label="提示疲勞策略重新分配";
+  }else{
+    base.status="none";base.label="未見重新分配跡象";
+  }
+  return base;
+}
+function fatigueHTML(reps,exId,metric){
+  var v=fatigueVerdict(reps,exId,metric);
+  if(!v)return"";
+  var h='<div class="notice'+(v.status==="unreadable"?" warn":"")+
+    '" style="margin-top:10px"><b>疲勞策略重新分配判讀：'+v.label+"</b>";
+  if(v.rows){
+    var E=v.rows.early,L=v.rows.late;
+    var f2=function(x){return x===null?"—":x.toFixed(2);};
+    var f0=function(x){return x===null?"—":Math.round(x);};
+    var pc=function(x){return x===null?"—":
+      (x>=0?"+":"")+Math.round(x)+"%";};
+    h+="<br>前段（前 "+v.rows.g+" 下）→ 後段（後 "+v.rows.g+" 下）："+
+      "槓速 "+f2(E.bar)+"→"+f2(L.bar)+" m/s（"+pc(v.rows.dBar)+"）・"+
+      "膝角速度 "+f2(E.knee)+"→"+f2(L.knee)+" rad/s（"+pc(v.rows.dKnee)+"）・"+
+      "髖角速度 "+f2(E.hip)+"→"+f2(L.hip)+" rad/s（"+pc(v.rows.dHip)+"）"+
+      (E.allocHip!==null&&L.allocHip!==null
+        ?"・分配髖占比 "+f0(E.allocHip)+"%→"+f0(L.allocHip)+"%":"")+
+      "<br>排除檢查：蹲深 膝最大角 "+f0(E.kneeDepth)+"°→"+f0(L.kneeDepth)+
+      "°、髖最大角 "+f0(E.hipDepth)+"°→"+f0(L.hipDepth)+"°、槓位移 "+
+      f2(E.disp)+"→"+f2(L.disp)+" m；時間 離心 "+f2(E.ecc)+"→"+f2(L.ecc)+
+      " s、向心 "+f2(E.conc)+"→"+f2(L.conc)+" s";
+  }
+  if(v.status==="redistribution")
+    h+="<br>槓速下降的同時膝角速度下降、髖角速度相對維持，且蹲深與離心節奏穩定、感測可靠——提示疲勞時關節運動策略重新分配（站起轉由髖主導），比單看速度下降多一層動作控制資訊。建議對照分配比例與影片確認。";
+  else if(v.status==="none")
+    h+="<br>蹲深、節奏與感測檢查通過，但未同時出現「槓速降＋膝降＋髖維持」型態"+
+      (v.rows&&v.rows.dHip!==null&&v.rows.dHip<-5&&
+       v.rows.dKnee!==null&&v.rows.dKnee<-5
+        ?"（髖膝同步下降，比較像整體疲勞）":"")+"。";
+  else
+    h+="<br>"+v.reasons.map(esc).join("；")+
+      (v.pattern?"。表面型態雖符合，但在排除上述因素前不能判讀為策略重新分配。":"。");
+  h+='<br><span class="muted">角速度是動作執行特徵（Movement Execution Characteristics），不是強度計量、不換算 %1RM，也不等於關節力矩或肌肉出力；此判讀只適用同一深蹲子類型內的組內前後段比較。</span></div>';
+  return h;
+}
+/* 每下蹲深／時間／感測表（深蹲） */
+function qualityTableHTML(reps,exId){
+  if(exId!=="squat")return"";
+  if(!reps.some(function(r){return r.depth||r.sensing;}))return"";
+  var h='<h3 style="margin:14px 0 4px;font-size:15px">蹲深／動作時間／感測可靠度（逐下）</h3>'+
+    '<table class="jointTable"><tr><th>下</th><th>膝最大角</th><th>髖最大角</th>'+
+    '<th>離心 s</th><th>向心 s</th><th>總 s</th><th>髖/膝覆蓋</th>'+
+    '<th>髖/膝信心</th><th>取樣</th></tr>';
+  reps.forEach(function(r,i){
+    var d=r.depth||{},t=r.timing||{},sn=r.sensing||{};
+    var f0=function(x){return x===null||x===undefined?"—":Math.round(x)+"°";};
+    var f2=function(x){return x===null||x===undefined?"—":x.toFixed(2);};
+    var pc=function(x){return x===null||x===undefined?"—":Math.round(x*100)+"%";};
+    h+="<tr><td>"+(i+1)+"</td><td>"+f0(d.kneeMaxDeg)+"</td><td>"+
+      f0(d.hipMaxDeg)+"</td><td>"+f2(t.eccDur)+"</td><td>"+
+      f2(t.concDur!==undefined?t.concDur:r.dur)+"</td><td>"+f2(t.totalDur)+
+      "</td><td>"+pc(sn.hipCoverage)+"/"+pc(sn.kneeCoverage)+"</td><td>"+
+      f2(sn.hipConf)+"/"+f2(sn.kneeConf)+"</td><td>"+
+      (sn.fps?sn.fps+"fps":"—")+(r.estimated?"・推估":"")+"</td></tr>";
+  });
+  var filt=reps.map(function(r){return r.sensing?r.sensing.filter:null;})
+    .filter(Boolean)[0];
+  return h+"</table>"+(filt?'<p class="muted">角速度濾波：'+esc(filt)+
+    "（Savitzky-Golay 平滑＋微分 → 低通，依動作頻率與取樣 fps 調整，不過度平滑）。</p>":"");
+}
+/* Exercise-Specific Profile 基準：只跟同基準歷史比 */
+function profileBaselineHTML(r){
+  var others=loadRecords().filter(function(x){
+    return x.id!==r.id&&sameProfileRec(x,r);});
+  var name=profileNameOfRec(r);
+  if(!others.length)
+    return '<div class="notice" style="margin-top:10px"><b>基準 Profile：'+
+      esc(name)+"</b><br>這是此基準的第一組紀錄，作為之後同動作"+
+      (r.exercise==="squat"?"同子類型":"")+
+      "比較的基準；不跨動作／子類型套用。</div>";
+  function med(vals){
+    vals=vals.filter(function(v){return v!==null&&v!==undefined;})
+      .sort(function(a,b){return a-b;});
+    return vals.length?vals[Math.floor(vals.length/2)]:null;
+  }
+  var baseBest=med(others.map(function(x){return x.best;}));
+  var baseHip=med(others.map(function(x){return jointAvgOf(x.reps,"hip");}));
+  var baseKnee=med(others.map(function(x){return jointAvgOf(x.reps,"knee");}));
+  var curHip=jointAvgOf(r.reps,"hip"),curKnee=jointAvgOf(r.reps,"knee");
+  var f2=function(x){return x===null?"—":x.toFixed(2);};
+  return '<div class="notice" style="margin-top:10px"><b>基準 Profile：'+
+    esc(name)+"</b>（同基準歷史 "+others.length+" 組）<br>"+
+    "最佳主指標 基準中位數 "+f2(baseBest)+" → 本組 "+f2(r.best)+" "+
+    unitOfRec(r)+"；平均髖角速度 "+f2(baseHip)+"→"+f2(curHip)+
+    " rad/s、膝 "+f2(baseKnee)+"→"+f2(curKnee)+
+    ' rad/s<br><span class="muted">只與同基準比較（每動作獨立基準，深蹲分 High Bar／Low Bar／Front／Box 子類型）；角速度為動作執行特徵，不換算 %1RM。</span></div>';
+}
 function layer1HTML(reps,weight,metric,unit){
   if(!reps.length)return"";
   var best=Math.max.apply(null,reps.map(function(r){return r.mean;}));
@@ -2032,8 +2452,9 @@ function integratedHTML(r){
         "，同步差 "+f.coord.syncMs+"→"+l.coord.syncMs+" ms":""));
   }
   /* 負荷-角速度 + 訓練前後個人變化：同動作其他紀錄 */
+  /* Exercise-Specific Profile：只跟同動作（深蹲同子類型）比較 */
   var others=loadRecords().filter(function(x){
-    return x.id!==r.id&&x.exercise===r.exercise;});
+    return x.id!==r.id&&sameProfileRec(x,r);});
   var prevDiffLoad=others.filter(function(x){
     return x.weight&&r.weight&&x.weight!==r.weight&&jointAvgOf(x.reps,"hip")!==null;})[0];
   if(prevDiffLoad){
@@ -2048,7 +2469,7 @@ function integratedHTML(r){
       "；加重後下降最多的關節，通常是該負荷下的限制環節");
   }else if(r.weight){
     notes.push("負荷-角速度：目前只有 "+r.weight+
-      "kg 一個負荷點；再量一組不同負荷同動作，報告會自動比較各關節角速度變化");
+      "kg 一個負荷點；再量一組不同負荷、同基準（同動作，深蹲須同子類型），報告會自動比較各關節角速度變化");
   }
   var prevSameLoad=others.filter(function(x){
     return x.weight&&r.weight&&x.weight===r.weight;})[0];
@@ -2156,6 +2577,52 @@ function feedSample(t,yM,hipX,estimated){
   if(rt.dir===1&&v>rt.peakV)rt.peakV=v;
   rt.lastY=yM;rt.lastT=t;
 }
+/* 每下蹲深／動作時間／感測可靠度（疲勞判讀閘門用）：
+   蹲深＝離心+向心窗內髖/膝最大屈曲角；時間＝離心/向心/總；
+   感測＝髖膝覆蓋率、平均信心、取樣 fps、濾波參數、是否含推估 */
+function repQuality(ecc,concStart,concEnd,estimated){
+  var startT=ecc?ecc.startT:concStart;
+  var seg=jointLive.samples.filter(function(x){
+    return x.t>=startT-0.03&&x.t<=concEnd+0.03;});
+  var concSeg=jointLive.samples.filter(function(x){
+    return x.t>=concStart-0.03&&x.t<=concEnd+0.03;});
+  function jointQ(key){
+    var pts=seg.filter(function(x){
+      return x.a[key]!==null&&x.a[key]!==undefined;});
+    if(!pts.length||!seg.length)return{maxDeg:null,coverage:0,meanConf:null};
+    var conf=pts.map(function(x){
+      return x.c&&x.c[key]!==undefined?x.c[key]:null;})
+      .filter(function(v){return v!==null;});
+    return{maxDeg:Math.max.apply(null,pts.map(function(x){
+        return x.a[key];}))*57.2958,
+      coverage:pts.length/seg.length,
+      meanConf:conf.length
+        ?conf.reduce(function(a,b){return a+b;},0)/conf.length:null};
+  }
+  var hipQ=jointQ("hip"),kneeQ=jointQ("knee");
+  var fps=estimateSampleFps(concSeg.length>=3?concSeg:seg);
+  return{
+    depth:{hipMaxDeg:hipQ.maxDeg,kneeMaxDeg:kneeQ.maxDeg},
+    timing:{eccDur:ecc?Math.max(0,concStart-ecc.startT):null,
+      concDur:concEnd-concStart,
+      totalDur:concEnd-startT,
+      transitionDur:lastPhaseEvents?lastPhaseEvents.transitionDur:0.24,
+      bottomOffset:lastPhaseEvents?lastPhaseEvents.bottomOffset:0},
+    sensing:{hipCoverage:hipQ.coverage,kneeCoverage:kneeQ.coverage,
+      hipConf:hipQ.meanConf,kneeConf:kneeQ.meanConf,
+      fps:fps?Math.round(fps*10)/10:null,
+      estimated:!!estimated,
+      filter:filterParamsFor(settings.exercise,fps).label}
+  };
+}
+function demoQuality(dur){
+  return{depth:{hipMaxDeg:96,kneeMaxDeg:106},
+    timing:{eccDur:1.25,concDur:dur,totalDur:1.25+dur,
+      transitionDur:0.24,bottomOffset:0},
+    sensing:{hipCoverage:0.95,kneeCoverage:0.95,hipConf:0.82,
+      kneeConf:0.82,fps:15,estimated:false,
+      filter:filterParamsFor(settings.exercise,15).label}};
+}
 function finishSegment(rt,up){
   var segEst=(rt.estCount||0)>0;rt.estCount=0;
   if(!up||!setState.active||!setState.armed)return;
@@ -2172,7 +2639,7 @@ function finishSegment(rt,up){
   var ecc=rt.lastEcc;rt.lastEcc=null;
   var joints,phases=null;
   if(setState.demo){
-    joints=demoJoints(mean,ang,setState.reps.length);
+    joints=demoJoints(mean,ang,setState.reps.length,ex.id);
     if(isSquatEx(ex.id))phases=demoPhases(joints);
   }else{
     joints=jointStatsForWindow(rt.segStartT,rt.extremeT);
@@ -2199,7 +2666,10 @@ function finishSegment(rt,up){
     :coordinationFromJoints(joints,rt.segStartT,rt.extremeT,ex.id);
   var kb=(ang&&ex.angType==="swing")?kbRefForSegment(rt.segStartT,rt.extremeT):null;
   var eq=(ang&&ex.angType!=="swing")?eqRefForSegment(rt.segStartT,rt.extremeT):null;
+  var quality=setState.demo?demoQuality(dur)
+    :repQuality(ecc,rt.segStartT,rt.extremeT,segEst);
   addRep({mean:mean,peak:Math.max(rt.peakV,mean),disp:disp,dur:dur,sway:sway,estimated:segEst,
+    depth:quality.depth,timing:quality.timing,sensing:quality.sensing,
     kbMean:kb?kb.mean:null,kbPeak:kb?kb.peak:null,
     refMean:kb?kb.mean:(eq?eq.mean:null),refPeak:kb?kb.peak:(eq?eq.peak:null),
     refUnit:kb?"rad/s":(eq?"m/s":null),
@@ -2274,7 +2744,9 @@ function renderLiveTable(){
     h+"</table>"+jointTableHTML(setState.reps,curEx().id)+
     phaseTableHTML(setState.reps)+
     coordinationHTML(setState.reps,curEx().id,null)+
-    strategySummaryHTML(setState.reps,curEx().id);
+    strategySummaryHTML(setState.reps,curEx().id)+
+    fatigueHTML(setState.reps,curEx().id,curEx().metric)+
+    qualityTableHTML(setState.reps,curEx().id);
 }
 function clearCurrentSet(){
   setState.reps=[];setState.best=0;setState.alerted=false;
@@ -3419,6 +3891,9 @@ function saveRecord(){
   recs.unshift({
     id:Date.now(),date:new Date().toISOString(),
     exercise:settings.exercise,exerciseName:curEx().name,
+    variant:settings.exercise==="squat"?curVariant().id:null,
+    variantName:settings.exercise==="squat"?curVariant().name:null,
+    profileKey:currentProfileKey(),
     cat:curEx().cat,metric:curEx().metric,unit:curEx().unit,
     mainMetric:isAngular()?"angular":"linear",angLabel:isAngular()?angLabel():null,
     trackMode:setState.trackMode||settings.trackMode,
@@ -3427,7 +3902,8 @@ function saveRecord(){
     reps:setState.reps.map(function(r){return{mean:r.mean,peak:r.peak,disp:r.disp,dur:r.dur,loss:r.loss,sway:!!r.sway,estimated:!!r.estimated,kbMean:r.kbMean||null,kbPeak:r.kbPeak||null,refMean:r.refMean||null,refPeak:r.refPeak||null,refUnit:r.refUnit||null,
       joints:r.joints||null,phases:r.phases||null,alloc:r.alloc||null,
       strategy:r.strategy||null,coord:r.coord||null,
-      power:r.power||null,extPhases:r.extPhases||null,curve:r.curve||null};})
+      power:r.power||null,extPhases:r.extPhases||null,curve:r.curve||null,
+      depth:r.depth||null,timing:r.timing||null,sensing:r.sensing||null};})
   });
   storeRecords(recs);
 }
@@ -3443,7 +3919,7 @@ function renderRecords(){
   recs.forEach(function(r){
     var lastLoss=r.reps.length?Math.round(r.reps[r.reps.length-1].loss):0;
     var div=document.createElement("div");div.className="rec";
-    div.innerHTML='<div class="head"><span class="title">'+esc(r.exerciseName)+
+    div.innerHTML='<div class="head"><span class="title">'+esc(profileNameOfRec(r))+
       (r.weight?"・"+r.weight+"kg":"")+'・'+r.reps.length+' 下</span>'+
       '<span class="muted">'+fmtDate(r.date)+'</span></div>'+
       '<p class="muted" style="margin:6px 0">'+(r.trackMode?trackModeName(r.trackMode)+'・':'')+
@@ -3483,8 +3959,22 @@ function exportCSV(){
   header+=",髖峰值時機%向心,膝峰值時機%向心,踝峰值時機%向心,峰值先後順序,同步差ms,估算功率W";
   PHASE_DEFS.forEach(function(ph){
     header+=","+ph.name+" 外部速度m/s";});
+  /* Exercise-Specific Profile＋疲勞判讀＋蹲深/時間/感測＋
+     Joint Angle / Peak Velocity Timing / Movement Phase 峰值 */
+  header+=",深蹲子類型,基準Profile,疲勞策略重新分配判讀(組),角速度定位"+
+    ",蹲深膝最大角deg,蹲深髖最大角deg,離心時間s,向心時間s,總時間s"+
+    ",感測覆蓋髖%,感測覆蓋膝%,感測信心髖,感測信心膝,關節取樣fps,角速度濾波";
+  JOINT_DEFS.forEach(function(j){
+    header+=","+j.name+"角度起始deg,"+j.name+"角度結束deg,"+
+      j.name+"角度最小deg,"+j.name+"角度最大deg,"+j.name+"ROMdeg,"+
+      j.name+"峰值時機%向心,"+j.name+"峰值時關節角度deg,"+
+      j.name+"覆蓋率%,"+j.name+"平均信心";});
+  PHASE_DEFS.forEach(function(ph){JOINT_DEFS.forEach(function(j){
+    header+=","+ph.name+" "+j.name+"峰值角速度rad/s,"+
+      ph.name+" "+j.name+"峰值時關節角度deg";});});
   var lines=[header];
   recs.forEach(function(r){
+    var fv=fatigueVerdict(r.reps,r.exercise,r.metric);
     r.reps.forEach(function(rep,i){
       lines.push([fmtDate(r.date),r.exerciseName,
         r.metric==="angular"?(r.angLabel||(r.mainMetric==="shoulderAngular"?"肩角速度":"角速度")):"線速度 m/s",
@@ -3517,7 +4007,38 @@ function exportCSV(){
         .concat(PHASE_DEFS.map(function(ph){
           var ev=rep.extPhases?rep.extPhases[ph.key]:null;
           return ev===null||ev===undefined?"":ev.toFixed(3);
-        })).join(","));
+        }))
+        .concat((function(){
+          var d=rep.depth||{},t=rep.timing||{},sn=rep.sensing||{};
+          var n1=function(x){return x===null||x===undefined?"":Number(x).toFixed(1);};
+          var n2=function(x){return x===null||x===undefined?"":Number(x).toFixed(2);};
+          var pc=function(x){return x===null||x===undefined?"":Math.round(x*100);};
+          return [r.variantName||"",profileKeyOfRec(r),
+            fv?fv.label:"","Movement Execution Characteristics 不換算%1RM",
+            n1(d.kneeMaxDeg),n1(d.hipMaxDeg),
+            n2(t.eccDur),n2(t.concDur!==undefined?t.concDur:rep.dur),
+            n2(t.totalDur),pc(sn.hipCoverage),pc(sn.kneeCoverage),
+            n2(sn.hipConf),n2(sn.kneeConf),
+            sn.fps===null||sn.fps===undefined?"":sn.fps,sn.filter||""];
+        })())
+        .concat(JOINT_DEFS.reduce(function(acc,j){
+          var jj=rep.joints?rep.joints[j.key]:null;
+          var n1=function(x){return x===null||x===undefined?"":Number(x).toFixed(1);};
+          return acc.concat(jj?[n1(jj.angleStartDeg),n1(jj.angleEndDeg),
+            n1(jj.angleMinDeg),n1(jj.angleMaxDeg),n1(jj.romDeg),
+            n1(jj.peakPct),n1(jj.peakAngleDeg),
+            jj.coverage===undefined?"":Math.round(jj.coverage*100),
+            jj.meanConf===null||jj.meanConf===undefined?"":jj.meanConf.toFixed(2)]
+            :["","","","","","","","",""]);
+        },[]))
+        .concat(PHASE_DEFS.reduce(function(acc,ph){
+          return acc.concat(JOINT_DEFS.reduce(function(a2,j){
+            var pj=rep.phases&&rep.phases[ph.key]?rep.phases[ph.key][j.key]:null;
+            return a2.concat(pj?[pj.peak.toFixed(3),
+              pj.peakAngleDeg===null||pj.peakAngleDeg===undefined?""
+                :Number(pj.peakAngleDeg).toFixed(1)]:["",""]);
+          },[]));
+        },[])).join(","));
     });
   });
   downloadBlob(new Blob(["\ufeff"+lines.join("\n")],{type:"text/csv;charset=utf-8"}),
@@ -3564,7 +4085,7 @@ function fillReportSel(){
   }
   recs.forEach(function(r){
     var o=document.createElement("option");o.value=String(r.id);
-    o.textContent=fmtDate(r.date)+"・"+r.exerciseName+(r.weight?"・"+r.weight+"kg":"")+"・"+r.reps.length+" 下";
+    o.textContent=fmtDate(r.date)+"・"+profileNameOfRec(r)+(r.weight?"・"+r.weight+"kg":"")+"・"+r.reps.length+" 下";
     sel.appendChild(o);
   });
   if(cur)sel.value=cur;
@@ -3585,7 +4106,7 @@ function renderReport(){
     '<div><h2>MetricVBT 訓練報告</h2><p class="muted" style="margin:0">Hank運動訓練空間・'+
     fmtDate(r.date)+(r.trackMode?'・'+trackModeName(r.trackMode):'')+'</p></div></div>'+
     '<div class="kpis">'+
-    '<div class="kpi"><div class="v">'+esc(r.exerciseName)+'</div><div class="k">動作'+
+    '<div class="kpi"><div class="v" style="font-size:17px">'+esc(profileNameOfRec(r))+'</div><div class="k">動作・基準 Profile'+
       (r.weight?"・"+r.weight+"kg":"")+'</div></div>'+
     '<div class="kpi"><div class="v">'+r.reps.length+'</div><div class="k">次數</div></div>'+
     '<div class="kpi"><div class="v">'+r.best.toFixed(2)+'</div><div class="k">最佳平均'+(shoulder?rAngLabel:"速度")+" "+unitOfRec(r)+'</div></div>'+
@@ -3626,11 +4147,13 @@ function renderReport(){
   });
   h+='</table>'+jointTableHTML(r.reps,r.exercise)+phaseTableHTML(r.reps)+
     coordinationHTML(r.reps,r.exercise,r)+strategySummaryHTML(r.reps,r.exercise)+
-    integratedHTML(r)+
+    fatigueHTML(r.reps,r.exercise,r.metric)+qualityTableHTML(r.reps,r.exercise)+
+    integratedHTML(r)+profileBaselineHTML(r)+
     '<p class="muted">全組平均'+(shoulder?rAngLabel+" ":"速度 ")+avg.toFixed(2)+" "+unitOfRec(r)+
     (shoulder?"（"+Math.round(avg*57.2958)+" deg/s），以骨架關節角度變化率計算，不推估、免長度校準；單點追蹤僅作參考，遮擋時缺席。角速度不可與槓鈴線速度 m/s 直接比較。"
       :"。由手機相機 2D 追蹤槓片位移換算，")+
-    '適合訓練監控與前後比較；峰值僅供參考，校準與拍攝角度會影響絕對值。</p>'+
+    '適合訓練監控與前後比較；峰值僅供參考，校準與拍攝角度會影響絕對值。'+
+    '<b>角速度定位：Movement Execution Characteristics（動作執行特徵），不是強度計量，不換算 %1RM</b>；每動作（深蹲每子類型）獨立基準，不跨動作套用。</p>'+
     '<div class="row" style="justify-content:space-between;align-items:center">'+
     '<span class="muted">Hank運動訓練空間・MetricVBT</span>'+
     '<span class="qr-row" style="margin:0">'+
@@ -3964,7 +4487,7 @@ function drawBarJointChart(r){
 }
 function drawLoadJointChart(r){
   var recs=loadRecords().filter(function(x){
-    return x.exercise===r.exercise&&x.weight&&jointAvgOf(x.reps,"hip")!==null;});
+    return sameProfileRec(x,r)&&x.weight&&jointAvgOf(x.reps,"hip")!==null;});
   if(!recs.some(function(x){return x.id===r.id;})&&r.weight&&
      jointAvgOf(r.reps,"hip")!==null)recs.push(r);
   scatterChart("loadJointChart",["hip","knee","ankle"].map(function(k){
@@ -4028,7 +4551,7 @@ function drawCurveChart(r){
 }
 function reportCanvas(r){
   var hasJoint=r.reps.some(function(x){return x.joints;});
-  var W=1080,H=hasJoint?1660:1350,c=document.createElement("canvas");c.width=W;c.height=H;
+  var W=1080,H=hasJoint?1780:1350,c=document.createElement("canvas");c.width=W;c.height=H;
   var ctx=c.getContext("2d");
   ctx.fillStyle="#e9f5e9";ctx.fillRect(0,0,W,H);
   ctx.fillStyle="#ffffff";ctx.fillRect(40,40,W-80,H-80);
@@ -4044,14 +4567,14 @@ function reportCanvas(r){
       ctx.font="28px 'Noto Sans TC',sans-serif";ctx.fillStyle="#5a7260";
       ctx.fillText("Hank運動訓練空間・"+fmtDate(r.date),205,176);
       var lastLoss=r.reps.length?Math.round(r.reps[r.reps.length-1].loss):0;
-      var kpis=[[r.exerciseName+(r.weight?" "+r.weight+"kg":""),"動作"],
+      var kpis=[[profileNameOfRec(r)+(r.weight?" "+r.weight+"kg":""),"動作・基準"],
         [String(r.reps.length),"次數"],[r.best.toFixed(2),"最佳 "+unitOfRec(r)],
         [lastLoss+"%","末下損失率"]];
       kpis.forEach(function(k,i){
         var x=70+i*245;
         ctx.fillStyle="#e3f2e4";ctx.fillRect(x,225,225,120);
         ctx.fillStyle="#17301b";ctx.textAlign="center";
-        ctx.font="900 40px 'Noto Sans TC',sans-serif";
+        ctx.font="900 "+(k[0].length>10?25:40)+"px 'Noto Sans TC',sans-serif";
         ctx.fillText(k[0],x+112,282);
         ctx.font="24px 'Noto Sans TC',sans-serif";ctx.fillStyle="#5a7260";
         ctx.fillText(k[1],x+112,322);
@@ -4118,7 +4641,10 @@ function reportCanvas(r){
             Math.round(ac.knee)+"%・踝 "+Math.round(ac.ankle)+
             "%（向心階段）",90,y);y+=42;}
         ctx.font="23px 'Noto Sans TC',sans-serif";ctx.fillStyle="#5a7260";
-        ctx.fillText("角速度不等於關節力矩或肌肉出力，僅描述運動學策略",90,y);y+=42;
+        var fv=fatigueVerdict(r.reps,r.exercise,r.metric);
+        if(fv){ctx.fillText("疲勞策略重新分配判讀："+fv.label,90,y);y+=42;}
+        ctx.fillText("角速度＝動作執行特徵 Movement Execution Characteristics",90,y);y+=42;
+        ctx.fillText("不是強度計量、不換算 %1RM、不等於力矩或肌肉出力",90,y);y+=42;
       }
       /* Logo 放大版浮水印：與跳躍／ROM 版一致，置於 PNG 報告中央、低透明度；
          畫在內容之上、頁尾 QR 之前，讓 QR 與頁尾文字保持清晰。 */
