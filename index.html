@@ -248,7 +248,7 @@ font-family:inherit;font-weight:700;cursor:pointer;font-size:14px;color:var(--in
   <p class="muted" id="stageHint" style="margin:8px 2px">手機側面固定、距離約 3–4 公尺、全身與槓鈴入鏡；鏡頭與槓鈴路徑垂直，量測最準。</p>
   <div class="notice hidden" id="setSummary"></div>
 
-  <section class="card">
+  <section class="card" id="setResultCard" style="scroll-margin-top:12px">
     <h2>本組結果</h2>
     <div id="liveTable"><p class="muted" style="margin:0">尚無數據。按「開始量測」自動開啟相機全螢幕、就定位後開始。</p></div>
     <div class="row" style="margin-top:12px">
@@ -295,9 +295,9 @@ font-family:inherit;font-weight:700;cursor:pointer;font-size:14px;color:var(--in
     <h2>怎麼量最準</h2>
     <p>1. 手機側面固定（腳架），距離約 3–4 公尺，鏡頭高度約腰部，全身與槓鈴完整入鏡，鏡頭正對動作平面（與槓鈴路徑垂直）。</p>
     <p>2. 先校準：按「開始校準」會自動開啟相機全螢幕，在畫面上點已知長度的兩端（例如槓片直徑 45cm 的上緣與下緣）。沒校準時用身高估算，誤差較大，只適合看相對變化。</p>
-    <p>3. 按「開始量測」會自動開啟相機並全螢幕，語音倒數就定位，偵測到人會說「請開始」。每完成一下，語音只報平均速度數字（含小數，例如「零點七二」），不報次數與單位；速度損失率超過設定門檻時，語音改用英文說「stop」。量完按「結束」儲存本組並退出全螢幕；未量測時按「結束」關閉相機。</p>
+    <p>3. 按「開始量測」會自動開啟相機並全螢幕，語音倒數就定位，偵測到人會說「請開始」。每完成一下，語音只報平均速度數字（含小數，例如「零點七二」），不報次數與單位；速度損失率超過設定門檻時，語音改用英文說「stop」。量完按「結束」儲存本組、直接關閉相機並退出全螢幕，帶到本組結果畫面。</p>
     <p>4. 人體骨架追蹤點：深蹲用肩膀（槓鈴位置）、硬舉／臥推／肩推／划船用手腕、引體向上用髖部。穿著與背景對比明顯、光線充足，骨架追蹤較穩。</p>
-    <p>5. 器材單點：選「器材單點」後按「開始量測」，相機自動全螢幕開啟；未校準會先提示點已知長度兩端校準，接著直接點畫面上的槓片、啞鈴或壺鈴，抓到點位（黃框）後自動倒數開始，不需載入 AI 模型、也不等偵測到人。請點有特徵的位置（槓片邊緣或字樣、啞鈴端面、壺鈴把手），不要點全黑／全白的均勻面；貼一小塊亮色膠帶當標記最穩。點位遺失或換器材時，再點一次畫面重新抓點。器材模式需先用已知長度校準一次（例如槓片直徑 45cm 點上下緣），手機位置或距離改變後重新校準。量完按「結束」儲存本組。</p>
+    <p>5. 器材單點：選「器材單點」後按「開始量測」，相機自動全螢幕開啟；未校準會先提示點已知長度兩端校準，接著直接點畫面上的槓片、啞鈴或壺鈴，抓到點位（黃框）後自動倒數開始，不需載入 AI 模型、也不等偵測到人。請點有特徵的位置（槓片邊緣或字樣、啞鈴端面、壺鈴把手），不要點全黑／全白的均勻面；貼一小塊亮色膠帶當標記最穩。點位遺失或換器材時，再點一次畫面重新抓點。器材模式需先用已知長度校準一次（例如槓片直徑 45cm 點上下緣），手機位置或距離改變後重新校準。量完按「結束」儲存本組、直接關閉相機並退出全螢幕，帶到本組結果畫面。</p>
     <p class="muted">準度說明：速度由 2D 追蹤點位移換算，受幀數、角度與校準影響，適合訓練監控與前後比較，不是實驗室等級量測。幀數越高越準，畫面會顯示實際相機／推論 fps。</p>
   </section>
   <section class="card">
@@ -1430,7 +1430,37 @@ function enterFullscreen(){
   else if(st.webkitRequestFullscreen)st.webkitRequestFullscreen();
 }
 function exitFullscreen(){
-  if(document.fullscreenElement)document.exitFullscreen().catch(function(){});
+  if(document.fullscreenElement&&document.exitFullscreen)
+    document.exitFullscreen().catch(function(){});
+  else if(document.webkitFullscreenElement&&document.webkitExitFullscreen)
+    document.webkitExitFullscreen();
+}
+/* 帶到本組數據畫面：切回量測頁、捲到「本組結果」。
+   退出全螢幕是非同步的，等 fullscreenchange 後再捲，
+   否則全螢幕中捲動會被忽略；逾時未觸發也照捲。 */
+function goToSetResult(){
+  showTab("measure");
+  renderLiveTable();
+  var el=$("setResultCard");
+  if(!el)return;
+  var scroll=function(){
+    el.scrollIntoView({behavior:"smooth",block:"start"});
+  };
+  if(document.fullscreenElement||document.webkitFullscreenElement){
+    var done=false;
+    var finish=function(){
+      if(done)return;done=true;
+      document.removeEventListener("fullscreenchange",onChange);
+      document.removeEventListener("webkitfullscreenchange",onChange);
+      setTimeout(scroll,60);
+    };
+    var onChange=function(){
+      if(!document.fullscreenElement&&!document.webkitFullscreenElement)finish();
+    };
+    document.addEventListener("fullscreenchange",onChange);
+    document.addEventListener("webkitfullscreenchange",onChange);
+    setTimeout(finish,600);
+  }else setTimeout(scroll,60);
 }
 function updateHudBtns(){
   $("startBtn").classList.toggle("hidden",setState.active);
@@ -1467,16 +1497,19 @@ function proceedStart(){
   pendingStart=false;
   startSet();
 }
-/* 結束：量測中按＝結束本組、儲存、退出全螢幕（相機保持開啟，
-   可直接開始下一組）；未量測時按＝關閉相機並退出全螢幕。 */
+/* 結束：一律直接關相機、退出全螢幕，帶到本組數據畫面。
+   量測中按先結束本組並儲存；相機開啟中／倒數中按也一樣，
+   stopCamera 會讓尚未完成的開啟流程失效，不會又自己打開。 */
 function endMeasurement(){
   pendingStart=false;
   if(calibMode){calibMode=false;calib.points=[];
     $("calibBtn").textContent="開始校準（在畫面點兩點）";}
-  if(setState.active){stopSet(true);exitFullscreen();return;}
+  if(setState.active)stopSet(true);
   exitFullscreen();
-  if(live.running)stopCamera();
+  stopCamera();
+  if(setState.reps.length)$("hudState").textContent="本組完成";
   updateHudBtns();
+  goToSetResult();
 }
 var cameraReadyCbs=[];
 function flushCameraReady(){
@@ -1496,6 +1529,7 @@ function startCamera(onReady){
   if(!sessions){
     $("hudState").textContent="模型載入中，載入完成後自動開啟相機…";
     loadModels(false).then(function(){
+      if(!live.opening)return; /* 載入中已按「結束」關閉，不要再開相機 */
       if(!live.running)openCamera(fail);
       else{live.opening=false;flushCameraReady();}
     }).catch(function(){fail("模型載入失敗，請看上方模型區重試");});
@@ -1514,8 +1548,10 @@ function openCamera(fail){
     {video:{facingMode:live.facing},audio:false},
     {video:true,audio:false}
   ];
+  var gen=live.gen; /* 開啟途中按「結束」會讓 gen 失效，串流直接丟棄 */
   (function attempt(i){
     navigator.mediaDevices.getUserMedia(tries[i]).then(function(stream){
+      if(gen!==live.gen){stream.getTracks().forEach(function(t){t.stop();});return;}
       live.stream=stream;live.running=true;live.opening=false;live.gen++;
       live.person=false;live.personAnnounced=false;
       resetTracking();trail=[];heightScaleSamples=[];
@@ -1529,6 +1565,7 @@ function openCamera(fail){
       liveLoop(live.gen);
       flushCameraReady();
     }).catch(function(err){
+      if(gen!==live.gen)return;
       if(i<tries.length-1)attempt(i+1);
       else if(fail)fail("相機開啟失敗："+errText(err)+"（請允許相機權限）");
       else $("hudState").textContent="相機開啟失敗："+errText(err)+"（請允許相機權限）";
@@ -1537,6 +1574,7 @@ function openCamera(fail){
 }
 function stopCamera(){
   live.running=false;live.opening=false;pendingStart=false;live.gen++;
+  cameraReadyCbs=[];
   if(live.stream){live.stream.getTracks().forEach(function(t){t.stop();});live.stream=null;}
   $("cam").srcObject=null;
   var c=$("overlay");c.getContext("2d").clearRect(0,0,c.width,c.height);
