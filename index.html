@@ -71,6 +71,13 @@ progress{width:100%;height:14px;accent-color:var(--accent)}
 #stage:fullscreen{aspect-ratio:auto;width:100%;height:100%;border-radius:0}
 #stage video,#stage canvas{position:absolute;inset:0;width:100%;height:100%}
 #stage video{object-fit:cover}
+#overlay{touch-action:none}
+#circleCtl{pointer-events:auto;background:rgba(10,26,13,.72);border-radius:12px;padding:8px 10px;color:#fff}
+#circleCtl .crow{display:flex;gap:8px;align-items:center}
+#circleCtl button{min-height:44px;min-width:44px;border:none;border-radius:10px;font-size:17px;font-weight:900;font-family:inherit;cursor:pointer;background:rgba(255,255,255,.92);color:var(--ink);padding:6px 12px}
+#circleCtl button.ok{background:var(--accent2);color:#fff;flex:1}
+#circleCtl input[type=range]{flex:1;min-width:60px;height:36px;accent-color:#ffd54f}
+#circleSizeTxt{font-size:13px;font-weight:700;white-space:nowrap}
 #hud{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;
 padding:10px;padding-bottom:max(10px,env(safe-area-inset-bottom,0px))}
 .hud-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
@@ -219,7 +226,7 @@ font-size:13px;line-height:1.45;color:var(--muted)}
       </div>
     </div>
     <div class="row" style="margin-top:12px">
-      <button class="btn ghost" id="calibBtn" onclick="toggleCalib()">開始校準（在畫面點兩點）</button>
+      <button class="btn ghost" id="calibBtn" onclick="toggleCalib()">開始校準（圓圈圈選器材）</button>
       <button class="btn ghost hidden" id="pullupCalibBtn" onclick="capturePullupCalib()">懸吊校準（靜止懸吊後點此）</button>
       <button class="btn ghost" onclick="clearCalib()">清除校準</button>
     </div>
@@ -249,10 +256,22 @@ font-size:13px;line-height:1.45;color:var(--muted)}
           </div>
           <div id="lossBar"><div id="lossFill"></div></div>
         </div>
+        <div id="circleCtl" class="hidden">
+          <div class="crow">
+            <button type="button" onclick="adjustCircle(0.85)" aria-label="圓圈縮小">－</button>
+            <input type="range" id="circleRange" min="4" max="90" step="1" value="32" oninput="setCircleFromSlider(this.value)" aria-label="圓圈大小">
+            <button type="button" onclick="adjustCircle(1.18)" aria-label="圓圈放大">＋</button>
+            <span id="circleSizeTxt">圓直徑 32%</span>
+          </div>
+          <div class="crow" style="margin-top:6px">
+            <button type="button" class="ok" id="circleOkBtn" onclick="confirmCircle()">確認圈選</button>
+            <button type="button" onclick="cancelCircle()">取消</button>
+          </div>
+        </div>
         <div class="hud-btns">
           <button id="startBtn" onclick="startMeasurement()">開始量測</button>
           <button id="endBtn" class="danger hidden" onclick="endMeasurement()">結束</button>
-          <button class="ghost hidden" id="equipBtn" onclick="clearEquipPoint()">重新抓點</button>
+          <button class="ghost hidden" id="equipBtn" onclick="clearEquipPoint()">圓圈重新圈選</button>
         </div>
       </div>
     </div>
@@ -306,10 +325,10 @@ font-size:13px;line-height:1.45;color:var(--muted)}
   <section class="card">
     <h2>怎麼量最準</h2>
     <p>1. 手機側面固定（腳架），距離約 3–4 公尺，鏡頭高度約腰部，全身與槓鈴完整入鏡，鏡頭正對動作平面（與槓鈴路徑垂直）。</p>
-    <p>2. 先校準：按「開始校準」會自動開啟相機全螢幕，在畫面上點已知長度的兩端（例如槓片直徑 45cm 的上緣與下緣）。沒校準時用身高估算，誤差較大，只適合看相對變化。</p>
+    <p>2. 先校準：按「開始校準」會自動開啟相機全螢幕，畫面上會出現圓圈：拖移圓圈圈住槓片／器材，用滑桿、雙指捏合或＋－調整大小，讓圓圈剛好貼合器材外緣（圓直徑＝校準長度，例如槓片 45cm，圓心就是追蹤點），按「確認圈選」完成。沒校準時用身高估算，誤差較大，只適合看相對變化。</p>
     <p>3. 按「開始量測」會自動開啟相機並全螢幕，語音倒數就定位，偵測到人會說「請開始」。每完成一下，語音只報平均速度數字（含小數，例如「零點七二」），不報次數與單位；速度損失率超過設定門檻時，語音改用英文說「stop」。量完按「結束」儲存本組、直接關閉相機並退出全螢幕，帶到本組結果畫面。</p>
     <p>4. <b>三類自動切換</b>（選動作就自動切追蹤與校準，不用自己配）：<b>①槓鈴類</b>（深蹲／硬舉／臥推／肩推／划船）自動用器材單點追<b>槓片中心</b>、以槓片直徑 45／35／25cm 校準，平均向心速度為主、峰值僅供參考，位置先經中值＋低通濾波去抖動；骨架手腕不等於槓心，只當輔助。 <b>②啞鈴／壺鈴類</b>自動單點追器材本身、先以器材尺寸（啞鈴端面直徑／壺鈴直徑，實際量測後輸入）校準，看平均速度與損失率，絕對值不與槓鈴直接比較。 <b>③引體向上</b>自動用骨架追左右髖中點、以懸吊時髖—肩距離校準，只算拉起（向心）平均速度，髖部水平擺盪過大會提示數據僅供參考。</p>
-    <p>5. 器材單點操作：按「開始量測」相機自動全螢幕開啟；未校準會先提示點已知長度兩端校準，接著直接點畫面上的槓片、啞鈴或壺鈴，抓到點位（黃框）後自動倒數開始，不需載入 AI 模型。請點有特徵的位置（槓片中心附近的字樣／邊緣、啞鈴端面、壺鈴把手），不要點全黑／全白的均勻面；貼一小塊亮色膠帶當標記最穩。手機位置或距離改變後重新校準。量完按「結束」儲存本組、關閉相機並退出全螢幕。</p>
+    <p>5. 器材單點操作：按「開始量測」相機自動全螢幕開啟；未校準會先出現圓圈圈選校準（拖移＋滑桿／捏合／＋－調大小，圈住槓片／器材，圓直徑＝校準長度、圓心＝追蹤點）；已校準則用圓圈圈住器材抓點（也可直接點畫面快速抓點），黃圈跟住後自動倒數開始，不需載入 AI 模型。圓心請對準有特徵的位置（槓片中心附近的字樣／邊緣、啞鈴端面、壺鈴把手），不要對準全黑／全白的均勻面；貼一小塊亮色膠帶當標記最穩。手機位置或距離改變後重新校準。量完按「結束」儲存本組、關閉相機並退出全螢幕。</p>
     <p class="muted">準度說明：速度由 2D 追蹤點位移換算，受幀數、角度與校準影響，適合訓練監控與前後比較，不是實驗室等級量測。幀數越高越準，畫面會顯示實際相機／推論 fps。</p>
   </section>
   <section class="card">
@@ -317,6 +336,10 @@ font-size:13px;line-height:1.45;color:var(--muted)}
     <p><b>是，swing 用角速度更準、也更合理。</b>壺鈴走的是以髖部為支點的弧線，線速度（m/s）＝角速度 × 擺長（髖到壺鈴距離），手臂長、站距不同，線速度就不同，跨人／跨重量不好比；而且只算垂直分量會低估弧線速度。角速度（rad/s，同時顯示 deg/s）只看「髖→壺鈴擺角」變化快慢，<b>不需要長度校準</b>（角度與距離無關），少一個誤差來源，也直接反映髖部爆發出力與擺盪節奏。本 app 追蹤壺鈴點位相對骨架髖中點的擺角，報每下平均角速度、峰值角速度（參考）與角速度損失率，語音只報平均角速度數字。</p>
     <p>角速度還適合：<b>壺鈴 clean／snatch</b>（同樣是髖驅動弧線）、<b>深蹲／硬舉的髖膝伸展角速度</b>（看關節出力時機）、<b>啞鈴側平舉／肩推</b>等繞肩關節的動作、<b>引體向上擺盪</b>（kipping 擺角）、以及揮棒／投擲類的旋轉爆發。反之槓鈴深蹲硬舉臥推是近垂直直線，維持線速度 m/s 才能對照 %1RM 速度區間；兩者不要混比。</p>
     <p class="muted">限制：角速度仍是 2D 側面投影，手機要正側面、壺鈴與髖同平面；峰值角速度受推論幀數影響最大，所以以平均角速度與損失率為主，幀數低於 15fps 時畫面會提示僅供參考。</p>
+  </section>
+  <section class="card">
+    <h2>壺鈴 swing 胯下遮擋怎麼辦？</h2>
+    <p>壺鈴盪過胯下被腳擋住、單點追蹤抓不到時，app 會自動用骨架的<b>髖部＋手腕／前臂方向</b>推估壺鈴位置與擺角（畫面橘色虛線圈標「推估中」），遮擋段以推估／預測插值連續計算，<b>不中斷計數</b>；壺鈴一露出、重新抓到就自動接回實際追蹤。開始前用圓圈圈住壺鈴（大小可調）抓點，圈得越貼合、圓心對準鈴身／把手，追蹤越準、遮擋後也越容易接回。若遮擋超過約 1.5 秒仍抓不到，推估會停止餵入，避免假次數，請確認正側面、全身入鏡。</p>
   </section>
   <section class="card">
     <h2>速度區間參考（槓鈴類平均線速度）</h2>
@@ -1107,7 +1130,7 @@ var CATS={
 };
 var EXERCISES=[
  {id:"squat",name:"槓鈴深蹲",cat:"barbell",track:"shoulder",autoTrack:"equipment",metric:"linear",unit:"m/s",minDisp:0.22,calibDefault:45,presets:[[45,"槓片 45"],[35,"槓片 35"],[25,"槓片 25"]],
-  guide:"<b>①槓鈴深蹲</b>：自動切器材單點追<b>槓片中心</b>（點槓片中心附近字樣／貼膠帶），以槓片直徑 45／35／25cm 點上下緣校準。平均向心（站起）速度為主，峰值僅參考；位置經中值＋低通濾波。"},
+  guide:"<b>①槓鈴深蹲</b>：自動切器材單點追<b>槓片中心</b>（點槓片中心附近字樣／貼膠帶），以圓圈圈住槓片校準（直徑 45／35／25cm，大小可調、圓心＝槓片中心）。平均向心（站起）速度為主，峰值僅參考；位置經中值＋低通濾波。"},
  {id:"deadlift",name:"槓鈴硬舉",cat:"barbell",track:"wrist",autoTrack:"equipment",metric:"linear",unit:"m/s",minDisp:0.28,calibDefault:45,presets:[[45,"槓片 45"],[35,"槓片 35"],[25,"槓片 25"]],
   guide:"<b>①槓鈴硬舉</b>：自動追槓片中心、槓片直徑校準。從地面拉起到站直算一下，平均向心速度為主、峰值參考。"},
  {id:"bench",name:"槓鈴臥推",cat:"barbell",track:"wrist",autoTrack:"equipment",metric:"linear",unit:"m/s",minDisp:0.16,calibDefault:45,presets:[[45,"槓片 45"],[35,"槓片 35"],[25,"槓片 25"]],
@@ -1117,22 +1140,22 @@ var EXERCISES=[
  {id:"row",name:"槓鈴划船",cat:"barbell",track:"wrist",autoTrack:"equipment",metric:"linear",unit:"m/s",minDisp:0.16,calibDefault:45,presets:[[45,"槓片 45"],[35,"槓片 35"],[25,"槓片 25"]],
   guide:"<b>①槓鈴划船</b>：自動追槓片中心、槓片直徑校準。拉起平均速度為主、峰值參考。"},
  {id:"db-bench",name:"啞鈴臥推",cat:"dumbbell",track:"wrist",autoTrack:"equipment",metric:"linear",unit:"m/s",minDisp:0.16,calibDefault:15,presets:[[10,"10cm"],[15,"15cm"],[20,"20cm"],[25,"25cm"]],
-  guide:"<b>②啞鈴臥推</b>：自動單點追啞鈴端面，先量啞鈴端面直徑（cm）輸入後點其上下緣校準。看平均速度＋損失率，絕對值不與槓鈴臥推直接比。"},
+  guide:"<b>②啞鈴臥推</b>：自動單點追啞鈴端面，先量啞鈴端面直徑（cm）輸入後用圓圈圈住端面校準（大小可調）。看平均速度＋損失率，絕對值不與槓鈴臥推直接比。"},
  {id:"db-press",name:"啞鈴肩推",cat:"dumbbell",track:"wrist",autoTrack:"equipment",metric:"linear",unit:"m/s",minDisp:0.2,calibDefault:15,presets:[[10,"10cm"],[15,"15cm"],[20,"20cm"],[25,"25cm"]],
   guide:"<b>②啞鈴肩推</b>：自動單點追啞鈴、先以啞鈴尺寸校準。看平均速度＋損失率。"},
  {id:"db-row",name:"啞鈴划船",cat:"dumbbell",track:"wrist",autoTrack:"equipment",metric:"linear",unit:"m/s",minDisp:0.16,calibDefault:15,presets:[[10,"10cm"],[15,"15cm"],[20,"20cm"],[25,"25cm"]],
   guide:"<b>②啞鈴划船</b>：自動單點追啞鈴、先以啞鈴尺寸校準。路徑為斜向弧線，垂直速度為主指標，配合損失率看疲勞。"},
  {id:"kb-deadlift",name:"壺鈴硬舉",cat:"dumbbell",track:"wrist",autoTrack:"equipment",metric:"linear",unit:"m/s",minDisp:0.25,calibDefault:20,presets:[[15,"15cm"],[20,"20cm"],[25,"25cm"],[30,"30cm"]],
-  guide:"<b>②壺鈴硬舉</b>：自動單點追壺鈴（把手／鈴身標記），先量壺鈴直徑輸入後點上下緣校準。看平均速度＋損失率。"},
+  guide:"<b>②壺鈴硬舉</b>：自動單點追壺鈴（把手／鈴身標記），先量壺鈴直徑輸入後用圓圈圈住壺鈴校準（大小可調）。看平均速度＋損失率。"},
  {id:"kb-squat",name:"壺鈴深蹲",cat:"dumbbell",track:"wrist",autoTrack:"equipment",metric:"linear",unit:"m/s",minDisp:0.2,calibDefault:20,presets:[[15,"15cm"],[20,"20cm"],[25,"25cm"],[30,"30cm"]],
   guide:"<b>②壺鈴深蹲（高腳杯）</b>：自動單點追壺鈴、先以壺鈴尺寸校準。看站起平均速度＋損失率。"},
  {id:"kb-swing",name:"壺鈴 swing",cat:"dumbbell",track:"hip",autoTrack:"hybrid",metric:"angular",unit:"rad/s",minDisp:0.7,calibDefault:20,presets:[],
-  guide:"<b>②壺鈴 swing（角速度）</b>：自動切骨架＋器材混合追蹤——骨架抓髖中點、單點追壺鈴，算壺鈴相對髖部的<b>擺角變化率</b>，以平均角速度 rad/s（同步顯示 deg/s）為主、峰值參考，損失率門檻沿用，語音報角速度數字。角度與距離無關，<b>免長度校準</b>；正側面拍攝、髖與壺鈴同平面。"},
+  guide:"<b>②壺鈴 swing（角速度）</b>：自動切骨架＋器材混合追蹤——骨架抓髖中點、圓圈圈選壺鈴追蹤（大小可調），算壺鈴相對髖部的<b>擺角變化率</b>；盪過胯下被腳擋住時自動以髖＋手腕／前臂方向推估擺角（畫面標「推估中」），不中斷計數，露出後自動接回，以平均角速度 rad/s（同步顯示 deg/s）為主、峰值參考，損失率門檻沿用，語音報角速度數字。角度與距離無關，<b>免長度校準</b>；正側面拍攝、髖與壺鈴同平面。"},
  {id:"pullup",name:"引體向上",cat:"body",track:"hip",autoTrack:"skeleton",metric:"linear",unit:"m/s",minDisp:0.22,calibDefault:55,presets:[[50,"軀幹 50"],[55,"軀幹 55"],[60,"軀幹 60"]],
   guide:"<b>③引體向上</b>：自動切骨架追<b>左右髖中點</b>（手腕握槓不動不能追）。先靜止懸吊，用髖—肩距離校準（輸入實際軀幹長 cm 後按懸吊校準），只算拉起向心平均速度；髖水平擺盪過大會提示僅供參考。"}
 ];
 var THRESHOLDS=[10,15,20,25,30,35,40];
-var settings={exercise:"squat",threshold:20,countdown:5,heightCm:"",calibCm:45,trackMode:"equipment"};
+var settings={exercise:"squat",threshold:20,countdown:5,heightCm:"",calibCm:45,trackMode:"equipment",circleR:0};
 var calib={scale:null,points:[]}; /* scale: 公尺 / 正規化Y單位 */
 var live={stream:null,running:false,gen:0,facing:"environment",camFps:0,infFps:0,person:false,personAnnounced:false};
 var setState={active:false,armed:false,reps:[],best:0,alerted:false,demo:false,startedAt:null,trackMode:"skeleton"};
@@ -1143,6 +1166,15 @@ var trail=[];
    做樣板比對（SAD）跟隨該點位移，不需 AI 模型。 */
 var equip={point:null,smooth:null,template:null,offX:null,offY:null,
   half:11,score:null,lost:0,search:26,canvas:null,w:0,h:0};
+/* 圓圈圈選：拖移圓圈圈住槓片／器材，滑桿／捏合／＋－調大小。
+   r 為半徑（正規化Y單位），圓直徑 2r＝校準長度，圓心＝追蹤點。 */
+var circleSel={active:false,purpose:"calib",cx:0.5,cy:0.5,r:0.16};
+/* swing 胯下遮擋推估：壺鈴被腳擋住抓不到時，以骨架髖＋手腕／
+   前臂方向推估壺鈴位置與擺角，遮擋段插值不中斷計數。 */
+var swingEst={active:false,pos:null,theta:null,lastTheta:null,lastT:0,
+  omega:0,armLen:0,occlSince:0};
+function resetSwingEst(){swingEst={active:false,pos:null,theta:null,
+  lastTheta:null,lastT:0,omega:0,armLen:0,occlSince:0};}
 function isEquip(){return settings.trackMode==="equipment";}
 function isHybrid(){return settings.trackMode==="hybrid";}
 function curEx(){return exById(settings.exercise);}
@@ -1199,16 +1231,16 @@ function renderSettings(){
     b.className=b.dataset.v===settings.trackMode?"on":"";
   });
   $("trackModeGuide").innerHTML=isHybrid()
-    ?"<b>骨架＋器材混合</b>：swing 專用，骨架抓髖中點＋單點追壺鈴算擺角角速度（rad/s／deg/s），免長度校準，需載入 AI 模型。"
+    ?"<b>骨架＋器材混合</b>：swing 專用，骨架抓髖中點＋圓圈圈選壺鈴算擺角角速度（rad/s／deg/s），免長度校準；胯下遮擋自動推估不中斷，需載入 AI 模型。"
     :(isEquip()
-      ?"<b>器材單點</b>："+(ex.cat==="barbell"?"追槓片中心":"追器材本身")+"，按「開始量測」自動全螢幕，先校準再點器材點位（黃框）自動開始，不需 AI 模型。"
+      ?"<b>器材單點</b>："+(ex.cat==="barbell"?"追槓片中心":"追器材本身")+"，按「開始量測」自動全螢幕，用圓圈圈住器材校準（大小可調、圓直徑＝校準長度、圓心＝追蹤點），黃圈跟住自動開始，不需 AI 模型。"
       :"<b>人體骨架</b>："+(ex.cat==="body"?"追左右髖中點，懸吊髖—肩距校準":"手動覆寫：骨架關節量測，準度不如追槓片，僅供參考")+"，需先載入 AI 模型並全身入鏡。");
   $("equipModelNote").classList.toggle("hidden",!isEquip());
   updateHudBtns();
   $("stageHint").textContent=isHybrid()
-    ?"手機正側面固定、全身入鏡；點畫面抓壺鈴點位（把手／鈴身標記），骨架同時抓髖部，擺角角速度即時計算。"
+    ?"手機正側面固定、全身入鏡；用圓圈圈住壺鈴（拖移＋滑桿／捏合／＋－調大小），骨架同時抓髖部；盪過胯下被擋住會自動推估（橘虛線圈），不中斷計數。"
     :(isEquip()
-      ?"手機側面固定、鏡頭與器材路徑垂直；點畫面抓"+(ex.cat==="barbell"?"槓片中心":"器材")+"點位，黃框跟住即可開始。"
+      ?"手機側面固定、鏡頭與器材路徑垂直；用圓圈圈住"+(ex.cat==="barbell"?"槓片（圓心對槓片中心）":"器材")+"，大小可調，黃圈跟住即可開始。"
       :"手機側面固定、距離約 3–4 公尺、全身入鏡；引體向上先靜止懸吊校準髖—肩距。");
   /* 校準區依類別自動切換 */
   $("calibTitle").textContent=isAngular()?"校準（swing 角速度免長度校準）"
@@ -1240,16 +1272,16 @@ function selectExercise(id){
   settings.trackMode=ex.autoTrack; /* 選動作自動切追蹤方式 */
   if(old.cat!==ex.cat){ /* 校準方式不同，舊比例作廢 */
     calib.scale=null;calib.points=[];heightScaleSamples=[];torsoSamples=[];
-    settings.calibCm=ex.calibDefault;
+    settings.calibCm=ex.calibDefault;settings.circleR=0;
   }
-  trail=[];resetRepTrack();resetFilter();swingSign=0;clearCurrentSet();
+  trail=[];resetRepTrack();resetFilter();swingSign=0;resetSwingEst();hideCircle();clearCurrentSet();
   saveSettings();renderSettings();
   if(live.running){
     if(!isEquip()&&!sessions){
       $("hudState").textContent="模型載入中…";
       loadModels(false).catch(function(){$("hudState").textContent="模型載入失敗，請看上方模型區重試";});
     }else $("hudState").textContent=isHybrid()||isEquip()
-      ?"點畫面抓器材點位":"就定位中…（全身入鏡）";
+      ?"用圓圈圈選器材":"就定位中…（全身入鏡）";
   }
 }
 function setCountdown(v){settings.countdown=v;saveSettings();renderSettings();}
@@ -1260,14 +1292,14 @@ function setTrackMode(mode){
   else if(ex.cat==="body")mode="skeleton"; /* 引體必須骨架追髖 */
   else if(mode==="hybrid")mode=ex.autoTrack;
   settings.trackMode=mode;
-  saveSettings();trail=[];resetRepTrack();live.person=false;
+  saveSettings();trail=[];resetRepTrack();resetSwingEst();hideCircle();live.person=false;
   renderSettings();
   if(live.running){
     if(isHybrid()&&!sessions){
       $("hudState").textContent="模型載入中…";
       loadModels(false).catch(function(){$("hudState").textContent="模型載入失敗，請看上方模型區重試";});
     }else if(isEquip()||isHybrid())
-      $("hudState").textContent=equip.point?"已抓到器材點位，可開始檢測":"點畫面抓器材點位（槓片中心／啞鈴／壺鈴）";
+      $("hudState").textContent=equip.point?"已抓到器材點位，可開始檢測":"用圓圈圈選器材（槓片／啞鈴／壺鈴）";
     else if(!sessions){
       $("hudState").textContent="骨架模式需載入 AI 模型，載入中…";
       loadModels(false).catch(function(){$("hudState").textContent="模型載入失敗，請看上方模型區重試";});
@@ -1276,23 +1308,23 @@ function setTrackMode(mode){
 }
 function clearEquipPoint(){
   equip.point=null;equip.smooth=null;equip.template=null;equip.score=null;
-  equip.lost=0;trail=[];resetRepTrack();
-  if(live.running)$("hudState").textContent="點畫面抓器材點位（槓片中心／啞鈴／壺鈴）";
+  equip.lost=0;trail=[];resetRepTrack();resetSwingEst();
+  if(live.running)activateCircle(calib.scale||isHybrid()?"equip":"calib");
 }
 function setCalibCm(v){settings.calibCm=v;$("calibCm").value=v;saveSettings();}
 function updateCalibStatus(){
   var ex=curEx();
   $("calibStatus").textContent=isAngular()
-    ?"角速度以擺角變化率計算，與距離無關，免長度校準 ✓ 只需正側面拍攝、點壺鈴點位，骨架同時抓髖部。"
+    ?"角速度以擺角變化率計算，與距離無關，免長度校準 ✓ 只需正側面拍攝、用圓圈圈住壺鈴（大小可調），骨架同時抓髖部；胯下遮擋自動推估。"
     :(calib.scale
       ?"已校準 ✓（比例已儲存，換手機位置或距離後請重新校準）"
       :(ex.cat==="body"
         ?"尚未校準：靜止懸吊在槓上，輸入實際肩到髖長度後按「懸吊校準」；或填身高估算（誤差較大）。"
         :(ex.cat==="barbell"
-          ?"尚未校準：以槓片直徑（45／35／25cm）點上下緣校準；按「開始量測」後會依提示校準，再點槓片中心自動開始。"
-          :"尚未校準：量器材直徑輸入後點其上下緣校準；按「開始量測」後會依提示校準，再點器材自動開始。")));
+          ?"尚未校準：用圓圈圈住槓片校準（直徑 45／35／25cm，拖移＋滑桿／捏合／＋－調大小，圓心＝槓片中心）；按「開始量測」後依提示圈選，確認後自動開始。"
+          :"尚未校準：量器材直徑輸入後用圓圈圈住器材校準（大小可調，圓心＝追蹤點）；按「開始量測」後依提示圈選，確認後自動開始。")));
 }
-function clearCalib(){calib.scale=null;calib.points=[];saveSettings();updateCalibStatus();}
+function clearCalib(){calib.scale=null;calib.points=[];hideCircle();saveSettings();updateCalibStatus();}
 
 /* ===== 追蹤點與速度換算 ===== */
 function trackPoint(pts,kind){
@@ -1474,9 +1506,12 @@ function equipGrayFrame(){
   equip.w=w;equip.h=h;
   return{gray:gray,w:w,h:h};
 }
-function captureEquipPoint(x,y){
+function captureEquipPoint(x,y,halfOpt){
   var f=equipGrayFrame();
   if(!f)return false;
+  /* 圓圈大小決定樣板大小：圈得越大樣板越大（上限避免運算過重），
+     圈選器材貼合時抓得比較準。 */
+  if(halfOpt)equip.half=Math.max(8,Math.min(16,Math.round(halfOpt)));
   var half=equip.half;
   var cx=Math.round(Math.min(Math.max(x*f.w,half),f.w-1-half));
   var cy=Math.round(Math.min(Math.max(y*f.h,half),f.h-1-half));
@@ -1492,7 +1527,7 @@ function captureEquipPoint(x,y){
   equip.point={x:cx/f.w,y:cy/f.h};
   equip.smooth={x:equip.point.x,y:equip.point.y};
   equip.score=0;equip.lost=0;equip.search=26;
-  trail=[];resetRepTrack();
+  trail=[];resetRepTrack();resetSwingEst();
   return true;
 }
 function equipMatchScore(f,cx,cy,bestScore){
@@ -1615,20 +1650,16 @@ function proceedStart(){
   if(!pendingStart||setState.active)return;
   if(isEquip()){
     if(!calib.scale){
-      if(!calibMode)toggleCalib();
-      $("hudState").textContent=curEx().cat==="barbell"
-        ?"校準：點槓片直徑上下緣":"校準：點器材直徑上下緣";
+      if(!circleSel.active)activateCircle("calib");
       return;
     }
     if(!equip.point){
-      $("hudState").textContent="點畫面抓器材點位（槓片中心／啞鈴／壺鈴），抓到自動開始";
-      speak("請點器材");
+      if(!circleSel.active)activateCircle("equip");
       return;
     }
   }
-  if(isHybrid()&&!equip.point){ /* swing 免校準，只需點壺鈴 */
-    $("hudState").textContent="點畫面抓壺鈴點位，抓到自動開始（角速度免校準）";
-    speak("請點壺鈴");
+  if(isHybrid()&&!equip.point){ /* swing 免校準，圓圈圈選壺鈴 */
+    if(!circleSel.active)activateCircle("equip");
     return;
   }
   if(curEx().cat==="body"&&!calib.scale&&!parseFloat($("heightCm").value)){
@@ -1645,8 +1676,9 @@ function proceedStart(){
    stopCamera 會讓尚未完成的開啟流程失效，不會又自己打開。 */
 function endMeasurement(){
   pendingStart=false;
+  hideCircle();
   if(calibMode){calibMode=false;calib.points=[];
-    $("calibBtn").textContent="開始校準（在畫面點兩點）";}
+    $("calibBtn").textContent="開始校準（圓圈圈選器材）";}
   if(setState.active)stopSet(true);
   exitFullscreen();
   stopCamera();
@@ -1698,12 +1730,12 @@ function openCamera(fail){
       live.stream=stream;live.running=true;live.opening=false;live.gen++;
       live.person=false;live.personAnnounced=false;
       resetTracking();trail=[];heightScaleSamples=[];
-      equip.point=null;equip.smooth=null;equip.template=null;equip.score=null;equip.lost=0;
+      equip.point=null;equip.smooth=null;equip.template=null;equip.score=null;equip.lost=0;resetSwingEst();hideCircle();
       var v=$("cam");v.srcObject=stream;
       v.play().catch(function(){});
       renderSettings();updateHudBtns();
       $("hudState").textContent=(isEquip()||isHybrid())
-        ?"點畫面抓器材點位（槓片中心／啞鈴／壺鈴）":"就定位中…";
+        ?"用圓圈圈選器材（槓片／啞鈴／壺鈴）":"就定位中…";
       countCamFps(live.gen);
       liveLoop(live.gen);
       flushCameraReady();
@@ -1717,6 +1749,7 @@ function openCamera(fail){
 }
 function stopCamera(){
   live.running=false;live.opening=false;pendingStart=false;live.gen++;
+  hideCircle();resetSwingEst();
   cameraReadyCbs=[];
   if(live.stream){live.stream.getTracks().forEach(function(t){t.stop();});live.stream=null;}
   $("cam").srcObject=null;
@@ -1766,11 +1799,48 @@ function drawOverlay(pts,tp){
     trail.forEach(function(p,i){i?ctx.lineTo(X(p),Y(p)):ctx.moveTo(X(p),Y(p));});
     ctx.stroke();
   }
-  if((isEquip()||isHybrid())&&equip.point&&equip.w&&equip.h){
+  if((isEquip()||isHybrid())&&equip.point&&equip.w&&equip.h&&!circleSel.active){
     var bp=tp||equip.point;
-    var bw=(equip.half*2/equip.w)*m.dw,bh=(equip.half*2/equip.h)*m.dh;
-    ctx.strokeStyle=equip.lost>0?"#ef5350":"#ffd54f";ctx.lineWidth=3;
-    ctx.strokeRect(X(bp)-bw/2,Y(bp)-bh/2,bw,bh);
+    var br=(equip.half/equip.h)*m.dh;
+    ctx.strokeStyle=equip.lost>0?(swingEst.active?"#ff9800":"#ef5350"):"#ffd54f";
+    ctx.lineWidth=3;
+    if(swingEst.active&&swingEst.pos)bp=swingEst.pos;
+    ctx.beginPath();ctx.arc(X(bp),Y(bp),Math.max(14,br),0,7);ctx.stroke();
+  }
+  if(swingEst.active&&swingEst.pos){ /* 胯下遮擋推估中：橘色虛線圈＋標示 */
+    var ep=swingEst.pos,er=Math.max(20,(equip.half/Math.max(1,equip.h))*m.dh);
+    ctx.save();
+    ctx.strokeStyle="#ff9800";ctx.lineWidth=3;ctx.setLineDash([7,6]);
+    ctx.beginPath();ctx.arc(X(ep),Y(ep),er,0,7);ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle="#ff9800";ctx.beginPath();ctx.arc(X(ep),Y(ep),6,0,7);ctx.fill();
+    ctx.font="bold 15px sans-serif";ctx.textAlign="center";
+    ctx.fillStyle="rgba(10,26,13,.75)";
+    var tw=ctx.measureText("推估中").width+16;
+    ctx.fillRect(X(ep)-tw/2,Y(ep)-er-30,tw,24);
+    ctx.fillStyle="#ffb74d";ctx.fillText("推估中",X(ep),Y(ep)-er-13);
+    ctx.restore();
+  }
+  if(circleSel.active){ /* 圓圈圈選：拖移移動、拖邊／捏合／滑桿調大小 */
+    var cp={x:circleSel.cx,y:circleSel.cy},cr=circleSel.r*m.dh;
+    ctx.save();
+    ctx.strokeStyle="#ffd54f";ctx.lineWidth=3.5;
+    ctx.beginPath();ctx.arc(X(cp),Y(cp),cr,0,7);ctx.stroke();
+    ctx.strokeStyle="rgba(255,213,79,.55)";ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(X(cp)-cr,Y(cp));ctx.lineTo(X(cp)+cr,Y(cp));
+    ctx.moveTo(X(cp),Y(cp)-cr);ctx.lineTo(X(cp),Y(cp)+cr);ctx.stroke();
+    ctx.fillStyle="#ffd54f";
+    [[cr,0],[-cr,0],[0,cr],[0,-cr]].forEach(function(o){
+      ctx.beginPath();ctx.arc(X(cp)+o[0],Y(cp)+o[1],8,0,7);ctx.fill();
+      ctx.strokeStyle="#17301b";ctx.lineWidth=2;ctx.stroke();});
+    ctx.beginPath();ctx.arc(X(cp),Y(cp),7,0,7);ctx.fillStyle="#ef5350";ctx.fill();
+    ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.stroke();
+    ctx.font="bold 14px sans-serif";ctx.textAlign="center";ctx.fillStyle="#fff";
+    ctx.shadowColor="rgba(0,0,0,.7)";ctx.shadowBlur=4;
+    ctx.fillText(circleSel.purpose==="calib"
+      ?"圓直徑＝校準長度・圓心＝追蹤點":"圈住器材・圓心＝追蹤點",
+      X(cp),Math.max(20,Y(cp)-cr-12));
+    ctx.restore();
   }
   if(tp&&tp.conf>=0.2){
     ctx.fillStyle="#ffd54f";ctx.strokeStyle="#17301b";ctx.lineWidth=2;
@@ -1787,6 +1857,74 @@ function drawOverlay(pts,tp){
     ctx.lineTo(X(calib.points[1]),Y(calib.points[1]));ctx.stroke();
   }
 }
+/* ===== swing 胯下遮擋推估 =====
+   壺鈴盪過胯下被腳擋住、樣板追蹤遺失時，不中斷：以骨架髖中點為
+   支點，用手腕位置＋前臂（肘→腕）方向往外延伸推估壺鈴位置與擺角；
+   手腕也抓不到時用上一刻擺角＋角速度預測（插值）。遮擋超過 1.5 秒
+   停止推估避免假次數；壺鈴露出重新抓到即自動接回實際追蹤。 */
+function swingThetaOf(pos,hip,aspect){
+  return Math.atan2((pos.x-hip.x)*aspect,pos.y-hip.y);
+}
+function noteSwingVisible(theta,pos,hip,aspect,now){
+  var prevT=swingEst.active&&swingEst.lastEstT?swingEst.lastEstT:swingEst.lastT;
+  var prevTheta=swingEst.active&&swingEst.theta!==null?swingEst.theta:swingEst.lastTheta;
+  if(prevTheta!==null&&prevT&&now>prevT){
+    var om=(theta-prevTheta)/((now-prevT)/1000);
+    if(Math.abs(om)<12)swingEst.omega=swingEst.omega*0.6+om*0.4;
+  }
+  var dx=(pos.x-hip.x)*aspect,dy=pos.y-hip.y;
+  var len=Math.sqrt(dx*dx+dy*dy);
+  if(len>0.05)swingEst.armLen=swingEst.armLen?swingEst.armLen*0.85+len*0.15:len;
+  swingEst.active=false;swingEst.pos=null;swingEst.theta=null;
+  swingEst.occlSince=0;swingEst.lastTheta=theta;swingEst.lastT=now;
+  swingEst.lastEstT=0;
+}
+function estimateSwing(pts,hip,aspect,now){
+  if(swingEst.lastTheta===null||hip.conf<0.25)return null;
+  if(!swingEst.occlSince)swingEst.occlSince=now;
+  if(now-swingEst.occlSince>1500){swingEst.active=false;swingEst.pos=null;return null;}
+  var base=(swingEst.active&&swingEst.theta!==null)?swingEst.theta:swingEst.lastTheta;
+  var prevT=swingEst.lastEstT||swingEst.lastT||now;
+  var dtF=Math.max(0,Math.min(0.1,(now-prevT)/1000));
+  var thetaPred=base+swingEst.omega*dtF;
+  var theta=thetaPred,wristPos=null;
+  /* 手腕＋前臂方向：壺鈴在手握處外側，沿肘→腕方向延伸 */
+  var d=pts._draw||pts,bestSide=null;
+  [[7,9],[8,10]].forEach(function(pr){
+    var e=d[pr[0]],w=d[pr[1]];
+    if(!e||!w)return;
+    var sc=Math.min(e.conf,w.conf);
+    if(w.conf>=0.2&&e.conf>=0.15&&(!bestSide||sc>bestSide.sc))
+      bestSide={e:e,w:w,sc:sc};
+  });
+  if(bestSide){
+    var fdx=(bestSide.w.x-bestSide.e.x)*aspect,fdy=bestSide.w.y-bestSide.e.y;
+    var flen=Math.sqrt(fdx*fdx+fdy*fdy);
+    if(flen>0.03){
+      var ext=flen*0.35+0.02;
+      wristPos={x:bestSide.w.x+(fdx/flen*ext)/aspect,
+                y:bestSide.w.y+fdy/flen*ext};
+      var thetaW=swingThetaOf(wristPos,hip,aspect);
+      if(Math.abs(thetaW-thetaPred)<0.65)theta=thetaW*0.7+thetaPred*0.3;
+    }
+  }else swingEst.omega*=0.97; /* 純預測時角速度緩衰減，避免衝過頭 */
+  var maxDelta=9*dtF+0.06;
+  if(theta>base+maxDelta)theta=base+maxDelta;
+  if(theta<base-maxDelta)theta=base-maxDelta;
+  theta=Math.max(-1.7,Math.min(1.7,theta));
+  var pos;
+  if(swingEst.armLen>0.05)
+    pos={x:hip.x+Math.sin(theta)*swingEst.armLen/aspect,
+         y:hip.y+Math.cos(theta)*swingEst.armLen};
+  else if(wristPos)pos=wristPos;
+  else return null;
+  swingEst.active=true;swingEst.pos=pos;swingEst.theta=theta;
+  swingEst.lastEstT=now;
+  /* 搜尋中心跟著推估位置走，壺鈴一露出就容易重新抓到接回 */
+  if(equip.template){equip.smooth={x:pos.x,y:pos.y};
+    equip.search=Math.max(equip.search,34);}
+  return{theta:theta,pos:pos};
+}
 function liveLoop(gen){
   var v=$("cam"),frames=0,lastFpsT=performance.now();
   function step(){
@@ -1800,10 +1938,10 @@ function liveLoop(gen){
       drawOverlay(null,tpE);
       var scE=currentScale(null);
       $("hudMeta").textContent="器材單點・"+
-        (equip.point?(equip.lost>0?"點位遺失，點畫面重新抓點":
+        (equip.point?(equip.lost>0?"點位遺失，用圓圈重新圈選":
           "已抓到點位・信心 "+Math.round((tpE?tpE.conf:0)*100)+"%"):"尚未抓點")+
         "・相機 "+(live.camFps||"—")+"fps・追蹤 "+(live.infFps||"—")+"fps・"+
-        (scE?scE.src:"未校準（先點已知長度兩端）");
+        (scE?scE.src:"未校準（圓圈圈選校準）");
       if(setState.active&&setState.armed&&tpE&&tpE.conf>=0.25&&scE){
         trail.push({x:tpE.x,y:tpE.y});
         if(trail.length>90)trail.shift();
@@ -1825,21 +1963,27 @@ function liveLoop(gen){
         live.person=!!metaH.person;
         var hip=trackPoint(pts._draw||pts,"hip");
         var tpH=equip.point?trackEquipFrame():null;
-        drawOverlay(pts,tpH&&tpH.conf>=0.2?tpH:hip);
-        var theta=null;
-        if(tpH&&hip.conf>=0.25){
-          var aspect=(v.videoWidth||16)/(v.videoHeight||9);
-          var dx=(tpH.x-hip.x)*aspect,dy=(tpH.y-hip.y);
-          theta=Math.atan2(dx,dy); /* 相對垂直的擺角 rad，向前為正（依面向） */
-        }
+        var aspect=(v.videoWidth||16)/(v.videoHeight||9);
+        var theta=null,feedPos=null,estimated=false;
+        if(tpH&&tpH.conf>=0.25&&hip.conf>=0.25){
+          theta=swingThetaOf(tpH,hip,aspect); /* 相對垂直擺角 rad */
+          feedPos=tpH;
+          noteSwingVisible(theta,tpH,hip,aspect,nowH);
+        }else if(equip.point&&hip.conf>=0.25){
+          /* 胯下遮擋：髖＋手腕／前臂方向推估，插值不中斷計數 */
+          var est=estimateSwing(pts,hip,aspect,nowH);
+          if(est){theta=est.theta;feedPos=est.pos;estimated=true;}
+        }else{swingEst.active=false;swingEst.pos=null;}
+        drawOverlay(pts,feedPos&&!estimated?feedPos:hip);
         $("hudMeta").textContent="swing 角速度・"+
           (live.person?"已偵測到人":"未偵測到人")+"・"+
-          (equip.point?(equip.lost>0?"壺鈴點位遺失，點畫面重新抓點":"已抓到壺鈴"):"尚未點壺鈴")+
+          (estimated?"壺鈴被遮擋・推估中（髖＋手腕推估）"
+            :(equip.point?(equip.lost>0?"壺鈴點位遺失，用圓圈重新圈選":"已抓到壺鈴"):"尚未圈選壺鈴"))+
           (theta!==null?"・擺角 "+Math.round(Math.abs(theta)*57.2958)+"°":"")+
           "・相機 "+(live.camFps||"—")+"fps・推論 "+(live.infFps||"—")+"fps"+
           ((live.infFps&&live.infFps<15)?"・⚠幀數低，峰值僅供參考":"・免校準");
-        if(setState.active&&setState.armed&&live.person&&theta!==null&&tpH.conf>=0.25){
-          trail.push({x:tpH.x,y:tpH.y});
+        if(setState.active&&setState.armed&&live.person&&theta!==null&&feedPos){
+          trail.push({x:feedPos.x,y:feedPos.y});
           if(trail.length>90)trail.shift();
           /* 帶號擺角：後擺（負）→前擺（正）為一下上擺；面向相反時
              符號相反，以首次大擺幅方向判定前擺。餵 -sign*theta 沿用
@@ -1910,67 +2054,190 @@ function capturePullupCalib(){
   $("hudState").textContent="懸吊校準完成 ✓（髖—肩 "+cm+"cm）";
   speak("校準完成");
 }
-function toggleCalib(){
-  if(isAngular()){
-    $("hudState").textContent="swing 角速度免長度校準，點壺鈴點位即可開始";
-    return;
-  }
-  if(curEx().cat==="body"){capturePullupCalib();return;}
+/* ===== 圓圈圈選校準／抓點 =====
+   拖移圓圈圈住槓片或器材，滑桿／雙指捏合／＋－／拖圓邊調整大小；
+   圓直徑＝校準長度，圓心＝追蹤點，圈選大小同時決定樣板大小。 */
+function clampCircle(){
+  circleSel.cx=Math.max(0.02,Math.min(0.98,circleSel.cx));
+  circleSel.cy=Math.max(0.02,Math.min(0.98,circleSel.cy));
+  circleSel.r=Math.max(0.02,Math.min(0.45,circleSel.r));
+}
+function syncCircleUI(){
+  clampCircle();
+  var pct=Math.round(circleSel.r*200);
+  var range=$("circleRange");if(range)range.value=pct;
+  var cm=parseFloat($("calibCm").value)||settings.calibCm||45;
+  $("circleSizeTxt").textContent=circleSel.purpose==="calib"
+    ?"圓直徑 "+pct+"%・="+cm+"cm":"圓直徑 "+pct+"%";
+  $("circleOkBtn").textContent=circleSel.purpose==="calib"
+    ?"確認圈選（完成校準）":"確認圈選（抓器材）";
+}
+function activateCircle(purpose){
   if(!live.running){
     enterFullscreen();
     $("hudState").textContent="開啟相機中…";
-    startCamera(function(){if(!calibMode)toggleCalib();});
+    startCamera(function(){activateCircle(purpose);});
     return;
   }
-  calibMode=!calibMode;calib.points=[];
-  $("calibBtn").textContent=calibMode?"校準中…點已知長度兩端（再按取消）":"開始校準（在畫面點兩點）";
-  if(calibMode){$("hudState").textContent="校準：點已知長度的兩端";
-    speak("校準，請點已知長度的兩端");}
+  circleSel.active=true;circleSel.purpose=purpose;
+  calibMode=(purpose==="calib");calib.points=[];
+  if(equip.point){circleSel.cx=equip.point.x;circleSel.cy=equip.point.y;}
+  else{circleSel.cx=0.5;circleSel.cy=0.5;}
+  var ex=curEx();
+  circleSel.r=settings.circleR>0?settings.circleR
+    :(ex.cat==="barbell"?0.18:0.09);
+  clampCircle();
+  $("circleCtl").classList.remove("hidden");
+  $("calibBtn").textContent=purpose==="calib"
+    ?"校準中…圓圈圈選（再按取消）":"開始校準（圓圈圈選器材）";
+  syncCircleUI();
+  $("hudState").textContent=purpose==="calib"
+    ?"圓圈校準：拖移圓圈圈住"+(ex.cat==="barbell"?"槓片":"器材")+
+      "，滑桿／捏合／＋－調大小，圓直徑＝校準長度，按確認"
+    :"圓圈圈選：拖移圓圈圈住"+(isHybrid()?"壺鈴":"器材")+
+      "，滑桿／捏合／＋－調大小，圓心對準追蹤點，按確認";
+  speak(purpose==="calib"?"校準，請圈選器材":"請圈選器材");
+  drawOverlay(null,equip.point?{x:equip.point.x,y:equip.point.y,conf:1}:null);
 }
-$("overlay").addEventListener("click",function(ev){
-  if(!calibMode&&!isEquip()&&!isHybrid())return;
-  if(!live.running)return;
+function hideCircle(){
+  circleSel.active=false;calibMode=false;
+  var ctl=$("circleCtl");if(ctl)ctl.classList.add("hidden");
+  var btn=$("calibBtn");
+  if(btn)btn.textContent="開始校準（圓圈圈選器材）";
+}
+function cancelCircle(){
+  hideCircle();
+  pendingStart=false;updateHudBtns();
+  $("hudState").textContent="已取消圈選";
+}
+function adjustCircle(f){
+  if(!circleSel.active)return;
+  circleSel.r*=f;syncCircleUI();
+  drawOverlay(null,null);
+}
+function setCircleFromSlider(v){
+  if(!circleSel.active)return;
+  circleSel.r=Number(v)/200;syncCircleUI();
+  drawOverlay(null,null);
+}
+function confirmCircle(){
+  if(!circleSel.active)return;
+  clampCircle();
+  settings.circleR=circleSel.r;
+  var v=$("cam"),vh=v.videoHeight||720;
+  /* 樣板半寬依圓圈大小（灰階幀高約 320*vh/vw），圈越大樣板越大 */
+  var grayH=Math.max(60,Math.round(320*vh/(v.videoWidth||1280)));
+  var halfOpt=circleSel.r*grayH*0.55;
+  if(circleSel.purpose==="calib"){
+    var cm=parseFloat($("calibCm").value)||45;
+    settings.calibCm=cm;
+    calib.scale=(cm/100)/(circleSel.r*2); /* 圓直徑＝校準長度 */
+    saveSettings();updateCalibStatus();
+    /* 圓心＝追蹤點：直接以圓心抓樣板 */
+    var grabbed=captureEquipPoint(circleSel.cx,circleSel.cy,halfOpt);
+    hideCircle();
+    $("hudState").textContent=grabbed
+      ?"校準完成 ✓ 圓心已抓到追蹤點，可開始檢測"
+      :"校準完成 ✓ 圓心太均勻抓不住，請用圓圈重新圈選，圓心對準字樣／把手";
+    speak("校準完成");
+    if(pendingStart&&grabbed)setTimeout(proceedStart,500);
+    else if(pendingStart)setTimeout(function(){activateCircle("equip");},600);
+    return;
+  }
+  if(captureEquipPoint(circleSel.cx,circleSel.cy,halfOpt)){
+    saveSettings();hideCircle();
+    $("hudState").textContent=(calib.scale||isHybrid())
+      ?"已圈選抓到器材，可開始檢測":"已圈選抓到器材，請先校準";
+    if(pendingStart)setTimeout(proceedStart,400);
+  }else{
+    $("hudState").textContent="圓心太均勻追不住：把圓心移到字樣／把手／邊緣，或調小圓圈再確認";
+  }
+}
+function toggleCalib(){
+  if(isAngular()){
+    $("hudState").textContent="swing 角速度免長度校準，用圓圈圈選壺鈴即可開始";
+    if(live.running&&!equip.point)activateCircle("equip");
+    return;
+  }
+  if(curEx().cat==="body"){capturePullupCalib();return;}
+  if(circleSel.active&&circleSel.purpose==="calib"){cancelCircle();return;}
+  activateCircle("calib");
+}
+/* 圓圈拖移／捏合：拖圓內移動、拖圓邊調大小、雙指捏合調大小 */
+var circlePtrs={},circleDrag=null,suppressClickUntil=0;
+function stageNorm(ev){
   var stage=$("stage"),r=stage.getBoundingClientRect();
   var v=$("cam"),vw=v.videoWidth||1280,vh=v.videoHeight||720;
   var m=coverMap(vw,vh,r.width,r.height);
-  var x=((ev.clientX-r.left)-m.ox)/m.dw,y=((ev.clientY-r.top)-m.oy)/m.dh;
-  if(x<0||x>1||y<0||y>1)return;
-  if(!calibMode){ /* 器材單點：點到哪就抓哪，抓到即可開始 */
-    if(captureEquipPoint(x,y)){
-      drawOverlay(null,{x:equip.point.x,y:equip.point.y,conf:1});
-      $("hudState").textContent=(calib.scale||isHybrid())
-        ?"已抓到器材點位，可開始檢測"
-        :"已抓到器材點位，請先校準（點器材直徑上下緣）";
-      if(pendingStart)setTimeout(proceedStart,400);
-    }else{
-      $("hudState").textContent="該點太均勻追不住，請點槓片中心字樣／壺鈴把手，或貼亮色膠帶再點";
-    }
+  return{x:((ev.clientX-r.left)-m.ox)/m.dw,
+         y:((ev.clientY-r.top)-m.oy)/m.dh,
+         px:ev.clientX-r.left,py:ev.clientY-r.top,m:m,r:r};
+}
+$("overlay").addEventListener("pointerdown",function(ev){
+  if(!circleSel.active||!live.running)return;
+  ev.preventDefault();
+  try{$("overlay").setPointerCapture(ev.pointerId);}catch(e){}
+  var n=stageNorm(ev);
+  circlePtrs[ev.pointerId]={px:n.px,py:n.py};
+  var ids=Object.keys(circlePtrs);
+  if(ids.length===2){
+    var a=circlePtrs[ids[0]],b=circlePtrs[ids[1]];
+    circleDrag={mode:"pinch",
+      dist:Math.max(10,Math.hypot(a.px-b.px,a.py-b.py)),r0:circleSel.r};
     return;
   }
-  calib.points.push({x:x,y:y});
-  if(calib.points.length===2){
-    var cm=parseFloat($("calibCm").value)||45;
-    settings.calibCm=cm;
-    var dx=(calib.points[1].x-calib.points[0].x)*(vw/vh);
-    var dy=calib.points[1].y-calib.points[0].y;
-    var dist=Math.sqrt(dx*dx+dy*dy);
-    if(dist>0.02){
-      calib.scale=(cm/100)/dist;
-      saveSettings();updateCalibStatus();
-      $("hudState").textContent=((isEquip()||isHybrid())&&equip.point)
-        ?"校準完成 ✓ 已抓到點位，可開始檢測":"校準完成 ✓";
-      speak("校準完成");
-    }else{$("hudState").textContent="兩點太近，請重新校準";}
-    var calibOk=dist>0.02;
-    calibMode=false;
-    $("calibBtn").textContent="開始校準（在畫面點兩點）";
-    if(calibOk){
-      setTimeout(function(){calib.points=[];},2500);
-      if(pendingStart)setTimeout(proceedStart,600);
-    }else if(pendingStart){
-      calib.points=[];calibMode=true;
-      $("hudState").textContent="兩點太近，請重新點已知長度的兩端";
-    }else setTimeout(function(){calib.points=[];},2500);
+  var cxPx=n.m.ox+circleSel.cx*n.m.dw,cyPx=n.m.oy+circleSel.cy*n.m.dh;
+  var dPx=Math.hypot(n.px-cxPx,n.py-cyPx),rPx=circleSel.r*n.m.dh;
+  if(Math.abs(dPx-rPx)<30)circleDrag={mode:"resize"};
+  else{
+    if(dPx>rPx+30){circleSel.cx=n.x;circleSel.cy=n.y;clampCircle();}
+    circleDrag={mode:"move",dx:circleSel.cx-n.x,dy:circleSel.cy-n.y};
+  }
+  syncCircleUI();drawOverlay(null,null);
+});
+$("overlay").addEventListener("pointermove",function(ev){
+  if(!circleSel.active||!circleDrag||!circlePtrs[ev.pointerId])return;
+  ev.preventDefault();
+  var n=stageNorm(ev);
+  circlePtrs[ev.pointerId]={px:n.px,py:n.py};
+  if(circleDrag.mode==="pinch"){
+    var ids=Object.keys(circlePtrs);
+    if(ids.length<2)return;
+    var a=circlePtrs[ids[0]],b=circlePtrs[ids[1]];
+    var dist=Math.max(10,Math.hypot(a.px-b.px,a.py-b.py));
+    circleSel.r=circleDrag.r0*dist/circleDrag.dist;
+  }else if(circleDrag.mode==="resize"){
+    var cxPx=n.m.ox+circleSel.cx*n.m.dw,cyPx=n.m.oy+circleSel.cy*n.m.dh;
+    circleSel.r=Math.hypot(n.px-cxPx,n.py-cyPx)/n.m.dh;
+  }else{
+    circleSel.cx=n.x+circleDrag.dx;circleSel.cy=n.y+circleDrag.dy;
+  }
+  clampCircle();syncCircleUI();drawOverlay(null,null);
+});
+function endCirclePtr(ev){
+  if(circlePtrs[ev.pointerId])delete circlePtrs[ev.pointerId];
+  if(!Object.keys(circlePtrs).length&&circleDrag){
+    circleDrag=null;suppressClickUntil=Date.now()+400;
+    settings.circleR=circleSel.r;saveSettings();
+  }
+}
+$("overlay").addEventListener("pointerup",endCirclePtr);
+$("overlay").addEventListener("pointercancel",endCirclePtr);
+$("overlay").addEventListener("click",function(ev){
+  if(circleSel.active||Date.now()<suppressClickUntil)return;
+  if(!isEquip()&&!isHybrid())return;
+  if(!live.running)return;
+  var n=stageNorm(ev),x=n.x,y=n.y;
+  if(x<0||x>1||y<0||y>1)return;
+  /* 快速抓點：直接點畫面也可抓（圓圈圈選更準，見「重新抓點」） */
+  if(captureEquipPoint(x,y)){
+    drawOverlay(null,{x:equip.point.x,y:equip.point.y,conf:1});
+    $("hudState").textContent=(calib.scale||isHybrid())
+      ?"已抓到器材點位，可開始檢測"
+      :"已抓到器材點位，請先用圓圈校準";
+    if(pendingStart)setTimeout(proceedStart,400);
+  }else{
+    $("hudState").textContent="該點太均勻追不住，請用圓圈圈選，圓心對準字樣／把手，或貼亮色膠帶";
   }
 });
 
@@ -1980,15 +2247,15 @@ function startSet(){
   if(setState.active)return;
   if(isEquip()||isHybrid()){
     if(!live.running){$("hudState").textContent="相機未開啟，請按「開始量測」";return;}
-    if(!equip.point){
-      $("hudState").textContent="請先點畫面抓器材點位（槓片中心／啞鈴／壺鈴）";
-      speak("請點器材");
-      $("stage").scrollIntoView({behavior:"smooth",block:"center"});
+    if(isEquip()&&!calib.scale){
+      pendingStart=true;updateHudBtns();
+      activateCircle("calib");
       return;
     }
-    if(isEquip()&&!calib.scale){
-      $("hudState").textContent="請先校準：點器材直徑上下緣";
-      if(!calibMode)toggleCalib();
+    if(!equip.point){
+      pendingStart=true;updateHudBtns();
+      activateCircle("equip");
+      $("stage").scrollIntoView({behavior:"smooth",block:"center"});
       return;
     }
   }
@@ -2024,7 +2291,7 @@ function armSet(){
   (function wait(){
     if(!setState.active)return;
     if(live.person||setState.demo){
-      setState.armed=true;resetRepTrack();resetFilter();swingSign=0;
+      setState.armed=true;resetRepTrack();resetFilter();swingSign=0;resetSwingEst();
       $("hudState").textContent="量測中："+curEx().name+(isAngular()?"（角速度 rad/s）":"");
       speak("請開始");
       return;
@@ -2061,9 +2328,9 @@ function stopSet(save){
     if(save&&!setState.demo)saveRecord();
   }else{
     $("hudState").textContent=isHybrid()
-      ?"未量到次數（確認黃框跟住壺鈴、全身入鏡、正側面擺幅夠大）"
+      ?"未量到次數（確認黃圈跟住壺鈴、全身入鏡、正側面擺幅夠大）"
       :(isEquip()
-        ?"未量到次數（確認黃框跟住器材、已校準、位移夠大）"
+        ?"未量到次數（確認黃圈跟住器材、已校準、位移夠大）"
         :"未量到次數（確認全身入鏡、已懸吊校準或填身高）");
   }
   setState.demo=false;
@@ -2401,7 +2668,7 @@ $("heightCm").addEventListener("change",function(){
   settings.heightCm=this.value;saveSettings();heightScaleSamples=[];
 });
 $("calibCm").addEventListener("change",function(){
-  settings.calibCm=parseFloat(this.value)||45;saveSettings();
+  settings.calibCm=parseFloat(this.value)||45;saveSettings();if(circleSel.active)syncCircleUI();
 });
 if("speechSynthesis" in window)pickTwVoice();
 </script>
