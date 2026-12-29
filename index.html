@@ -126,6 +126,11 @@ padding:10px;padding-bottom:max(10px,env(safe-area-inset-bottom,0px))}
 font-family:inherit;cursor:pointer;background:var(--accent);color:#fff}
 .hud-btns button.ghost{background:rgba(255,255,255,.92);color:var(--ink)}
 .hud-btns button.danger{background:var(--warn)}
+.hud-btns button.recording{background:rgba(198,40,40,.92)}
+.hud-btns button.videoready{background:#ffd54f;color:var(--ink)}
+#videoRow{align-items:center}
+#resultVideoBtn.videoready{background:#ffd54f;color:var(--ink);border-color:#ffd54f}
+#resultVideoBtn.recording{background:var(--warn);color:#fff;border-color:var(--warn)}
 #countOverlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
 font-size:120px;font-weight:900;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.6);pointer-events:none}
 table{width:100%;border-collapse:collapse;font-size:15px}
@@ -319,6 +324,7 @@ font-size:13px;line-height:1.45;color:var(--muted)}
         <div class="hud-btns">
           <button id="startBtn" onclick="startMeasurement()">開始量測</button>
           <button id="endBtn" class="danger hidden" onclick="endMeasurement()">結束</button>
+          <button id="hudVideoBtn" class="ghost hidden" onclick="onVideoBtn()">下載影片</button>
           <button class="ghost hidden" id="equipBtn" onclick="clearEquipPoint()">圓圈重新圈選（單點參考）</button>
         </div>
       </div>
@@ -329,6 +335,10 @@ font-size:13px;line-height:1.45;color:var(--muted)}
 
   <section class="card" id="setResultCard" style="scroll-margin-top:12px">
     <h2>本組結果</h2>
+    <div class="row hidden" id="videoRow" style="margin-bottom:12px">
+      <button class="btn ghost" id="resultVideoBtn" onclick="onVideoBtn()">下載影片</button>
+      <span class="muted" id="videoNote"></span>
+    </div>
     <div id="liveTable"><p class="muted" style="margin:0">尚無數據。按「開始量測」自動開啟相機全螢幕、就定位後開始。</p></div>
     <div class="row" style="margin-top:12px">
       <button class="btn ghost" onclick="startDemo()">示範模式（無相機試流程）</button>
@@ -374,7 +384,7 @@ font-size:13px;line-height:1.45;color:var(--muted)}
     <h2>怎麼量最準</h2>
     <p>1. 手機側面固定（腳架），距離約 3–4 公尺，鏡頭高度約腰部，全身與器材完整入鏡，鏡頭正對動作平面。</p>
     <p>2. <b>槓鈴類先校準</b>：圓圈圈住槓片（拖移＋滑桿／捏合／＋－調大小，圓直徑＝槓片直徑 45／35／25cm、圓心＝槓片中心），按「確認圈選」完成。<b>非槓鈴（啞鈴／壺鈴／引體向上）主指標是骨架角速度，免長度校準</b>，直接開始即可；單點參考才需要圈選器材校準（可選，見下）。</p>
-    <p>3. 按「開始量測」會自動開啟相機並全螢幕，語音倒數就定位，偵測到人會說「請開始」。每完成一下，語音只報平均數字（槓鈴報 m/s、非槓鈴報平均角速度 rad/s，含小數，例如「零點七二」），不報次數與單位；損失率超過設定門檻時，語音改用英文說「stop」。量完按「結束」儲存本組、直接關閉相機並退出全螢幕，帶到本組結果畫面。</p>
+    <p>3. 按「開始量測」會自動開啟相機並全螢幕，語音倒數就定位，偵測到人會說「請開始」。每完成一下，語音只報平均數字（槓鈴報 m/s、非槓鈴報平均角速度 rad/s，含小數，例如「零點七二」），不報次數與單位；損失率超過設定門檻時，語音改用英文說「stop」。量完按「結束」儲存本組、直接關閉相機並退出全螢幕，帶到本組結果畫面。<b>量測過程會自動錄製影片</b>（相機畫面＋骨架＋即時數據合成，就定位「請開始」時開始錄、按「結束」停止，最長 3 分鐘自動停止）；結束後在本組結果按「下載影片」存檔（MP4 優先、瀏覽器不支援才 WebM）。影片只在本機產生、不上傳，未下載就在清除本組或開始下一組時捨棄。</p>
     <p>4. <b>選動作自動切換，不用自己配</b>：<b>①槓鈴類</b>（深蹲／硬舉／臥推／肩推／划船）留 <b>m/s</b>——器材單點追<b>槓片中心</b>、槓片直徑校準，平均向心速度為主、峰值僅供參考，可對照 %1RM 速度區間。 <b>②啞鈴／壺鈴類</b>統一<b>骨架角速度</b> rad/s（同步 deg/s）：啞鈴臥推／肩推／划船用<b>肩＋肘</b>角速度、壺鈴 swing 用<b>肩</b>角速度、壺鈴硬舉用髖鉸鏈＋肩（肘打直幾乎不變）、壺鈴深蹲（高腳杯）用髖＋膝（抱鈴肩肘等長、角速度近零）。 <b>③引體向上</b>用<b>肘＋肩</b>角速度，髖水平擺盪過大會提示僅供參考。角速度與距離無關、免校準、器材被擋也不中斷；代價是不能套槓鈴速度區間、不可與 m/s 或不同動作的角速度直接比絕對值，同一動作前後比較與損失率判斷最可靠。</p>
     <p>5. <b>單點追蹤是可選參考</b>：想要絕對速度對照時，量測前按「器材參考圈選＋校準（可選）」圈住器材並輸入器材直徑，或倒數中點一下畫面上的器材（swing 點壺鈴得壺鈴角速度參考、引體點髖部＋填身高估算參考 m/s）。參考值顯示在結果表「單點參考」欄，被遮擋就缺席、<b>不推估</b>，不影響主指標計數與語音。不需要就完全不用圈選。</p>
     <p class="muted">準度說明：槓鈴速度由 2D 追蹤點位移換算，角速度由 2D 側面投影關節角變化率計算，受幀數與角度影響，適合訓練監控與前後比較，不是實驗室等級量測。幀數越高越準，畫面會顯示實際相機／推論 fps。</p>
@@ -3217,11 +3227,354 @@ function renderLiveTable(){
     qualityTableHTML(setState.reps,curEx().id);
 }
 function clearCurrentSet(){
+  clearVideo(); /* 未下載的量測影片隨清除本組／下一組開始捨棄 */
   setState.reps=[];setState.best=0;setState.alerted=false;
   resetJointLive();extLive={samples:[]};
   $("hudVel").textContent="--";$("hudRep").textContent="第 0 下";$("hudDeg").textContent="";
   renderRepStrip();renderLiveTable();updateLossUI(0);
   $("setSummary").classList.add("hidden");
+}
+
+/* ===== 量測過程影片錄製（照 ROM 做法）=====
+   就定位語音「請開始」時自動開始錄製實際量測畫面：相機畫面＋骨架
+   （overlay）＋即時數據面板（速度／角速度、次數、關節角速度、每下
+   結果、損失率）合成到 canvas，再用 captureStream＋MediaRecorder 錄
+   成影片（MP4 優先，不支援才 WebM，依瀏覽器）；按「結束」自動停止，
+   本組結果與量測畫面按鍵變「下載影片」供存檔。錄製中按該按鍵可提前
+   停止並下載已錄部分。影片只在本機產生、不上傳；未下載就清除本組／
+   開始下一組，影片會捨棄。最長錄 3 分鐘自動停止。 */
+var liveRec={recorder:null,chunks:[],canvas:null,stream:null,mime:"",blob:null,url:null,
+  ready:false,finishing:false,note:"",fileLabel:"",startedAt:0,gen:0,raf:0,
+  lastDraw:0,lastSec:-1,stopReason:"",maxTimer:0,stopTimer:0};
+function videoElapsed(){
+  var sec=Math.max(0,Math.floor((Date.now()-liveRec.startedAt)/1000));
+  return Math.floor(sec/60)+":"+((sec%60)<10?"0":"")+(sec%60);
+}
+function updateVideoBtn(){
+  var recording=!!liveRec.recorder&&!liveRec.finishing;
+  var show=recording||liveRec.finishing||liveRec.ready||!!liveRec.note;
+  ["hudVideoBtn","resultVideoBtn"].forEach(function(id){
+    var btn=$(id);if(!btn)return;
+    btn.classList.toggle("recording",recording);
+    btn.classList.toggle("videoready",!!liveRec.ready);
+    if(id==="hudVideoBtn")btn.classList.toggle("hidden",!show||!!liveRec.note&&!liveRec.ready);
+    if(liveRec.finishing){
+      btn.textContent="產生影片中…";btn.disabled=true;
+      btn.setAttribute("aria-label","影片產生中");
+    }else if(recording){
+      btn.textContent="● 錄製中 "+videoElapsed();btn.disabled=false;
+      btn.setAttribute("aria-label","錄製中，按下提前停止並下載已錄影片");
+    }else{
+      btn.textContent="下載影片";btn.disabled=!liveRec.ready;
+      btn.setAttribute("aria-label",liveRec.ready?"下載量測過程影片":"下載影片（量測開始後自動錄製）");
+    }
+  });
+  var row=$("videoRow");if(row)row.classList.toggle("hidden",!show);
+  var note=$("videoNote");
+  if(note)note.textContent=liveRec.note||
+    (liveRec.ready?"量測過程影片已錄好（相機＋骨架＋數據），按左邊按鍵存檔；未下載就在清除本組或開始下一組時捨棄。"
+      :(recording?"量測過程錄製中（相機＋骨架＋數據），按「結束」後可下載影片。":""));
+}
+function clearVideo(){
+  liveRec.gen++;
+  if(liveRec.raf)cancelAnimationFrame(liveRec.raf);
+  clearTimeout(liveRec.maxTimer);clearTimeout(liveRec.stopTimer);
+  if(liveRec.recorder&&liveRec.recorder.state!=="inactive"){
+    try{liveRec.recorder.stop();}catch(e){}
+  }
+  if(liveRec.stream){liveRec.stream.getTracks().forEach(function(t){t.stop();});}
+  if(liveRec.url)URL.revokeObjectURL(liveRec.url);
+  liveRec.recorder=null;liveRec.chunks=[];liveRec.stream=null;liveRec.blob=null;liveRec.url=null;
+  liveRec.ready=false;liveRec.finishing=false;liveRec.note="";liveRec.fileLabel="";
+  liveRec.raf=0;liveRec.maxTimer=0;liveRec.stopTimer=0;liveRec.stopReason="";
+  updateVideoBtn();
+}
+function vidRoundRect(ctx,x,y,w,h,r){
+  r=Math.min(r,w/2,h/2);
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+function vidFitFont(ctx,text,maxW,weight,size){
+  ctx.font=weight+" "+Math.round(size)+"px 'Noto Sans TC',sans-serif";
+  var w=ctx.measureText(text).width;
+  if(w>maxW&&w>0)ctx.font=weight+" "+Math.max(8,Math.round(size*maxW/w))+"px 'Noto Sans TC',sans-serif";
+}
+function vidWrap(ctx,text,maxW,maxLines){
+  var lines=[],line="";
+  for(var i=0;i<text.length;i++){
+    if(ctx.measureText(line+text[i]).width>maxW&&line){lines.push(line);line=text[i];}
+    else line+=text[i];
+    if(lines.length>=maxLines)break;
+  }
+  if(lines.length<maxLines&&line)lines.push(line);
+  if(lines.length===maxLines&&i<text.length-1)
+    lines[maxLines-1]=lines[maxLines-1].slice(0,-1)+"…";
+  return lines;
+}
+function vidPanel(ctx,x,y,w,h,u){
+  vidRoundRect(ctx,x,y,w,h,Math.min(12*u,h/3));
+  ctx.fillStyle="rgba(10,26,13,.55)";ctx.fill();
+}
+/* 合成一幀實際量測畫面：相機（cover 裁切）＋骨架 overlay＋數據面板 */
+function drawVideoComposite(ctx,W,H){
+  var v=$("cam");
+  ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);
+  if(v.videoWidth){
+    var scale=Math.max(W/v.videoWidth,H/v.videoHeight);
+    var dw=v.videoWidth*scale,dh=v.videoHeight*scale;
+    ctx.drawImage(v,(W-dw)/2,(H-dh)/2,dw,dh);
+  }
+  var ov=$("overlay");
+  if(ov.width&&ov.height)ctx.drawImage(ov,0,0,W,H);
+  var u=Math.min(W,H)/400; /* 字級單位，依畫面短邊縮放 */
+  var pad=10*u;
+  /* 左上：狀態＋量測資訊 */
+  var lw=W*0.54,lh=92*u;
+  vidPanel(ctx,pad,pad,lw,lh,u);
+  ctx.fillStyle="#fff";ctx.textAlign="left";ctx.textBaseline="alphabetic";
+  vidFitFont(ctx,$("hudState").textContent,lw-20*u,"900",16*u);
+  ctx.fillText($("hudState").textContent,pad+10*u,pad+24*u);
+  ctx.font="500 "+Math.round(12.5*u)+"px 'Noto Sans TC',sans-serif";
+  ctx.fillStyle="rgba(255,255,255,.9)";
+  vidWrap(ctx,$("hudMeta").textContent,lw-20*u,3).forEach(function(ln,i){
+    ctx.fillText(ln,pad+10*u,pad+(44+i*16)*u);
+  });
+  /* 右上：主指標大字＋次數 */
+  var rw=W-lw-pad*3,rx=pad*2+lw;
+  vidPanel(ctx,rx,pad,rw,lh,u);
+  ctx.fillStyle="#fff";ctx.textAlign="right";
+  var vel=$("hudVel").textContent+" "+$("hudUnit").textContent;
+  vidFitFont(ctx,vel,rw-20*u,"900",34*u);
+  ctx.fillText(vel,rx+rw-10*u,pad+40*u);
+  ctx.font="700 "+Math.round(12.5*u)+"px 'Noto Sans TC',sans-serif";
+  ctx.fillStyle="rgba(255,255,255,.9)";
+  var deg=$("hudDeg").textContent;
+  if(deg)vidWrap(ctx,deg,rw-20*u,1).forEach(function(ln){
+    ctx.fillText(ln,rx+rw-10*u,pad+60*u);
+  });
+  vidFitFont(ctx,$("hudRep").textContent,rw-20*u,"700",13*u);
+  ctx.fillText($("hudRep").textContent,rx+rw-10*u,pad+82*u);
+  /* 錄製指示：左上盒下方紅點＋時間 */
+  if(liveRec.recorder&&!liveRec.finishing){
+    var label="● "+videoElapsed();
+    ctx.font="700 "+Math.round(15*u)+"px 'Noto Sans TC',sans-serif";
+    var tw=ctx.measureText(label).width;
+    vidRoundRect(ctx,pad,pad+lh+8*u,tw+20*u,30*u,9*u);
+    ctx.fillStyle="rgba(0,0,0,.5)";ctx.fill();
+    ctx.fillStyle="#ff5252";ctx.textAlign="left";
+    ctx.fillText(label,pad+10*u,pad+lh+8*u+21*u);
+  }
+  /* 底部堆疊：關節面板／每下結果／損失率（由下往上排） */
+  var bw=W-pad*2,by=H-pad;
+  var lossH=46*u;by-=lossH;
+  vidPanel(ctx,pad,by,bw,lossH,u);
+  ctx.fillStyle="#fff";ctx.textAlign="left";
+  ctx.font="700 "+Math.round(13*u)+"px 'Noto Sans TC',sans-serif";
+  ctx.fillText($("lossLabel").textContent+" "+$("lossTxt").textContent,pad+10*u,by+19*u);
+  ctx.textAlign="right";
+  ctx.fillText("門檻 "+$("lossThreshTxt").textContent,pad+bw-10*u,by+19*u);
+  var barY=by+27*u,barH=10*u;
+  vidRoundRect(ctx,pad+10*u,barY,bw-20*u,barH,barH/2);
+  ctx.fillStyle="rgba(255,255,255,.25)";ctx.fill();
+  var pct=parseFloat($("lossFill").style.width)||0;
+  if(pct>0){
+    vidRoundRect(ctx,pad+10*u,barY,Math.max(barH,(bw-20*u)*Math.min(100,pct)/100),barH,barH/2);
+    ctx.fillStyle=$("lossFill").classList.contains("over")?"#ef5350":"#43a047";ctx.fill();
+  }
+  /* 每下結果 chips（最多顯示最後 12 下，兩列） */
+  var reps=setState.reps.slice(-12);
+  if(reps.length){
+    ctx.font="700 "+Math.round(13*u)+"px 'Noto Sans TC',sans-serif";
+    var chips=reps.map(function(r,i){
+      var idx=setState.reps.length-reps.length+i;
+      return{txt:(idx+1)+"："+r.mean.toFixed(2)+(isAngular()?" rad/s":"")+(r.estimated?"・推估":""),
+        over:r.loss>=settings.threshold&&idx>0};
+    });
+    var rows=[[]],rowW=0;
+    chips.forEach(function(c){
+      c.w=ctx.measureText(c.txt).width+18*u;
+      if(rowW+c.w>bw&&rows[rows.length-1].length){rows.push([]);rowW=0;}
+      rows[rows.length-1].push(c);rowW+=c.w+6*u;
+    });
+    rows=rows.slice(-2);
+    var chipH=26*u;
+    by-=rows.length*(chipH+6*u);
+    rows.forEach(function(row,ri){
+      var cx=pad;
+      row.forEach(function(c){
+        vidRoundRect(ctx,cx,by+ri*(chipH+6*u),c.w,chipH,9*u);
+        ctx.fillStyle=c.over?"rgba(198,40,40,.85)":"rgba(10,26,13,.62)";ctx.fill();
+        ctx.fillStyle="#fff";ctx.textAlign="left";
+        ctx.fillText(c.txt,cx+9*u,by+ri*(chipH+6*u)+18*u);
+        cx+=c.w+6*u;
+      });
+    });
+    by-=6*u;
+  }
+  /* 骨架關節角速度面板 */
+  var jpH=88*u;by-=jpH;
+  vidPanel(ctx,pad,by,bw,jpH,u);
+  ctx.fillStyle="#fff";ctx.textAlign="left";
+  ctx.font="900 "+Math.round(12.5*u)+"px 'Noto Sans TC',sans-serif";
+  ctx.fillText("骨架關節角速度",pad+10*u,by+19*u);
+  ctx.textAlign="right";ctx.font="500 "+Math.round(11*u)+"px 'Noto Sans TC',sans-serif";
+  ctx.fillStyle="rgba(255,255,255,.85)";
+  var jpNote=$("jointPanelNote").textContent;
+  vidFitFont(ctx,jpNote,bw*0.62,"500",11*u);
+  ctx.fillText(jpNote,pad+bw-10*u,by+19*u);
+  var joints=[["髖 Hip","hip"],["膝 Knee","knee"],["踝 Ankle","ankle"],
+              ["軀幹 Trunk","trunk"],["骨盆 Pelvic","pelvis"]];
+  var gap=6*u,iw=(bw-20*u-gap*4)/5,iy=by+27*u,ih=jpH-35*u;
+  joints.forEach(function(j,i){
+    var ix=pad+10*u+i*(iw+gap);
+    vidRoundRect(ctx,ix,iy,iw,ih,9*u);
+    ctx.fillStyle="rgba(255,255,255,.10)";ctx.fill();
+    ctx.textAlign="center";ctx.fillStyle="#fff";
+    vidFitFont(ctx,j[0],iw-6*u,"900",12*u);
+    ctx.fillText(j[0],ix+iw/2,iy+17*u);
+    vidFitFont(ctx,$("jv-"+j[1]).textContent,iw-6*u,"900",18*u);
+    ctx.fillText($("jv-"+j[1]).textContent,ix+iw/2,iy+39*u);
+    vidFitFont(ctx,$("jd-"+j[1]).textContent,iw-6*u,"500",11*u);
+    ctx.fillStyle="rgba(255,255,255,.85)";
+    ctx.fillText($("jd-"+j[1]).textContent,ix+iw/2,iy+ih-7*u);
+  });
+  /* 品牌小字：關節面板上方靠右 */
+  ctx.fillStyle="rgba(255,255,255,.75)";ctx.textAlign="right";
+  ctx.font="700 "+Math.round(12*u)+"px 'Noto Sans TC',sans-serif";
+  ctx.fillText("Hank Motion Lab VBT",W-pad,by-8*u);
+}
+function pickVideoMimes(){
+  if(!window.MediaRecorder||!MediaRecorder.isTypeSupported)return [];
+  var list=["video/mp4;codecs=avc1.640028","video/mp4;codecs=avc1","video/mp4",
+    "video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"],out=[];
+  for(var i=0;i<list.length;i++){
+    try{if(MediaRecorder.isTypeSupported(list[i]))out.push(list[i]);}catch(e){}
+  }
+  return out;
+}
+function videoFileLabel(){
+  var w=parseFloat($("weightKg").value);
+  return curEx().name+(isNaN(w)?"":"_"+w+"kg")+"_"+setState.reps.length+"下"+
+    (setState.best>0?"_最佳"+setState.best.toFixed(2)+curEx().unit.replace("/",""):"");
+}
+function startVideoRecording(){
+  if(liveRec.recorder||liveRec.finishing||liveRec.ready)return;
+  if(!live.running||setState.demo)return; /* 示範模式無相機，不錄 */
+  var v=$("cam"),stage=$("stage");
+  if(!v.videoWidth||!stage.clientWidth)return;
+  var mimes=pickVideoMimes();
+  if(!mimes.length||!document.createElement("canvas").captureStream){
+    liveRec.note="此瀏覽器不支援錄製影片，請用 Android Chrome 開啟再量測。";
+    updateVideoBtn();return;
+  }
+  /* 錄製尺寸：與實際量測畫面同比例，長邊約 960px，寬高取偶數（MP4 編碼需要） */
+  var sw=stage.clientWidth,sh=stage.clientHeight;
+  var k=Math.min(2,960/Math.max(sw,sh));
+  var W=Math.max(2,Math.round(sw*k/2)*2),H=Math.max(2,Math.round(sh*k/2)*2);
+  if(!liveRec.canvas)liveRec.canvas=document.createElement("canvas");
+  var c=liveRec.canvas;c.width=W;c.height=H;
+  var ctx=c.getContext("2d");
+  var gen=++liveRec.gen;
+  liveRec.note="";liveRec.fileLabel="";
+  drawVideoComposite(ctx,W,H); /* 錄製前先畫一幀，第一格不是黑畫面 */
+  try{
+    liveRec.stream=c.captureStream(30);
+    liveRec.chunks=[];liveRec.blob=null;liveRec.ready=false;
+    liveRec.stopReason="";liveRec.startedAt=Date.now();liveRec.lastSec=-1;liveRec.lastDraw=0;
+    var rec=null,lastErr=null;
+    for(var mi=0;mi<mimes.length&&!rec;mi++){
+      try{
+        var cand=new MediaRecorder(liveRec.stream,{
+          mimeType:mimes[mi],videoBitsPerSecond:(W*H>500000?3500000:2500000)});
+        cand.start(1000); /* 先啟動確認編碼可用，失敗就換下一個格式 */
+        rec=cand;liveRec.mime=mimes[mi];
+      }catch(e){lastErr=e;}
+    }
+    if(!rec)throw lastErr||new Error("MediaRecorder 無法啟動");
+    liveRec.recorder=rec;
+    rec.ondataavailable=function(e){if(e.data&&e.data.size)liveRec.chunks.push(e.data);};
+    rec.onerror=function(){
+      if(gen!==liveRec.gen)return;
+      liveRec.finishing=false;liveRec.recorder=null;
+      if(liveRec.raf)cancelAnimationFrame(liveRec.raf);liveRec.raf=0;
+      clearTimeout(liveRec.maxTimer);
+      liveRec.note="錄製發生錯誤，影片未保存，請重測。";
+      updateVideoBtn();
+    };
+    rec.onstop=function(){
+      if(gen!==liveRec.gen)return; /* 已被清除本組／下一組捨棄 */
+      if(liveRec.stream){liveRec.stream.getTracks().forEach(function(t){t.stop();});liveRec.stream=null;}
+      liveRec.recorder=null;liveRec.finishing=false;
+      var blob=new Blob(liveRec.chunks,{type:liveRec.mime});
+      liveRec.chunks=[];
+      if(blob.size>0){
+        liveRec.blob=blob;liveRec.ready=true;liveRec.note=
+          liveRec.stopReason==="max"?"錄製已達 3 分鐘自動停止，按「下載影片」存檔。":"";
+      }else liveRec.note="影片產生失敗，請重測。";
+      updateVideoBtn();
+    };
+    drawVideoComposite(ctx,W,H);
+  }catch(err){
+    liveRec.recorder=null;
+    liveRec.note="錄製啟動失敗（"+errText(err)+"），請重測。";
+    updateVideoBtn();return;
+  }
+  updateVideoBtn();
+  var frame=function(){
+    if(gen!==liveRec.gen||!liveRec.recorder||liveRec.finishing)return;
+    var now=performance.now();
+    if(now-liveRec.lastDraw>=33){ /* 約 30fps 合成 */
+      liveRec.lastDraw=now;
+      drawVideoComposite(ctx,W,H);
+      var sec=Math.floor((Date.now()-liveRec.startedAt)/1000);
+      if(sec!==liveRec.lastSec){liveRec.lastSec=sec;updateVideoBtn();}
+    }
+    liveRec.raf=requestAnimationFrame(frame);
+  };
+  liveRec.raf=requestAnimationFrame(frame);
+  liveRec.maxTimer=setTimeout(function(){finishVideo("max");},180000);
+}
+function finishVideo(reason){
+  if(!liveRec.recorder||liveRec.finishing)return;
+  liveRec.finishing=true;liveRec.stopReason=reason||"";
+  liveRec.fileLabel=videoFileLabel();
+  clearTimeout(liveRec.maxTimer);
+  if(liveRec.raf)cancelAnimationFrame(liveRec.raf);liveRec.raf=0;
+  /* 畫最後一幀（本組結果數據已更新），稍等串流收到再停；
+     之後關相機／退出全螢幕不影響已合成的最後一幀 */
+  var c=liveRec.canvas;
+  if(c)drawVideoComposite(c.getContext("2d"),c.width,c.height);
+  updateVideoBtn();
+  var gen=liveRec.gen;
+  liveRec.stopTimer=setTimeout(function(){
+    if(gen!==liveRec.gen||!liveRec.recorder)return;
+    try{liveRec.recorder.stop();}catch(e){}
+  },180);
+}
+function downloadVideo(){
+  if(!liveRec.ready||!liveRec.blob)return;
+  var ext=liveRec.mime.indexOf("mp4")>=0?"mp4":"webm";
+  var now=new Date(),pad=function(n){return (n<10?"0":"")+n;};
+  var name="VBT量測_"+(liveRec.fileLabel||videoFileLabel()).replace(/[\\\/:*?"<>|]/g,"")+"_"+
+    now.getFullYear()+pad(now.getMonth()+1)+pad(now.getDate())+"-"+
+    pad(now.getHours())+pad(now.getMinutes())+pad(now.getSeconds())+"."+ext;
+  if(liveRec.url)URL.revokeObjectURL(liveRec.url);
+  liveRec.url=URL.createObjectURL(liveRec.blob);
+  var a=document.createElement("a");
+  a.href=liveRec.url;a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  ["hudVideoBtn","resultVideoBtn"].forEach(function(id){
+    var btn=$(id);if(btn)btn.textContent="已下載 ✓";
+  });
+  setTimeout(updateVideoBtn,1600);
+}
+function onVideoBtn(){
+  if(liveRec.finishing)return;
+  if(liveRec.recorder){finishVideo("manual");return;} /* 提前停止，下載已錄部分 */
+  if(liveRec.ready)downloadVideo();
 }
 
 /* ===== 器材單點追蹤（樣板比對） ===== */
@@ -4251,7 +4604,7 @@ function armSet(){
   if(isEquip()&&equip.point){
     setState.armed=true;resetRepTrack();resetFilter();trail=[];
     $("hudState").textContent="量測中："+curEx().name+"（器材單點）";
-    speak("請開始");
+    speak("請開始");startVideoRecording();
     return;
   }
   $("hudState").textContent="偵測到人後開始…";
@@ -4260,14 +4613,14 @@ function armSet(){
     if(live.person||setState.demo){
       setState.armed=true;resetRepTrack();resetFilter();resetSwingRef(true);resetAllOccl();
       $("hudState").textContent="量測中："+curEx().name+(isAngular()?"（"+angLabel()+" rad/s）":"（m/s）");
-      speak("請開始");
+      speak("請開始");startVideoRecording();
       return;
     }
     waited+=250;
     if(waited>15000){
       setState.armed=true;resetRepTrack();
       $("hudState").textContent="量測中（未確認偵測到人）";
-      speak("請開始");
+      speak("請開始");startVideoRecording();
       return;
     }
     setTimeout(wait,250);
@@ -4301,6 +4654,7 @@ function stopSet(save){
         :"未量到次數（確認全身入鏡、已填身高估算）");
   }
   setState.demo=false;
+  finishVideo("end"); /* 按結束：停錄，帶到本組結果後可下載影片 */
 }
 
 /* ===== 示範模式 ===== */
