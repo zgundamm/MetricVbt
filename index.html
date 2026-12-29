@@ -61,7 +61,11 @@ font-size:16px;font-weight:900;cursor:pointer;font-family:inherit}
 .btn.ghost{background:#fff;color:var(--accent);border:1.5px solid var(--accent)}
 .btn.danger{background:var(--warn)}
 .btn.big{width:100%;font-size:18px;min-height:56px}
-progress{width:100%;height:14px;accent-color:var(--accent)}
+progress{width:100%;height:16px;accent-color:var(--accent);border:0;border-radius:99px;overflow:hidden;background:var(--accent-soft)}
+progress::-webkit-progress-bar{background:var(--accent-soft);border-radius:99px}
+progress::-webkit-progress-value{background:var(--accent);border-radius:99px;transition:width .3s ease}
+progress::-moz-progress-bar{background:var(--accent);border-radius:99px}
+#modelProgPct{font-weight:900;font-size:20px;color:var(--accent);min-width:56px;text-align:right;font-variant-numeric:tabular-nums}
 .notice{border-radius:12px;padding:12px 14px;font-size:14px;margin-top:10px;background:var(--accent-soft)}
 .notice.warn{background:var(--warn-soft);color:var(--warn)}
 .switch{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;cursor:pointer}
@@ -227,13 +231,19 @@ font-size:13px;line-height:1.45;color:var(--muted)}
     <h2>AI 模型（RTMPose 本機分析）</h2>
     <div class="notice hidden" id="equipModelNote" style="margin:0 0 10px">槓片單點 m/s 不需 AI 模型：按「開始量測」自動開啟相機全螢幕，圈選槓片校準後自動開始檢測。骨架關節角速度觀察（髖／膝／踝／軀幹／骨盆）需要模型，會在開始量測時於背景載入、不阻擋 m/s；想第一組就有關節數據，請先按下方載入。</div>
     <p class="muted" id="modelStatus">首次約 38MB，從免費 CDN 下載並快取在本機；之後開啟免重下。影像只在本機運算，不上傳。</p>
-    <progress id="modelProg" class="hidden" max="100" value="0"></progress>
-    <p class="muted hidden" id="modelProgText"></p>
+    <div id="modelProgWrap" class="hidden" style="margin:10px 0" role="status" aria-live="polite">
+      <div style="display:flex;align-items:center;gap:12px">
+        <progress id="modelProg" value="0" max="100" style="flex:1" aria-label="AI 模型載入進度"></progress>
+        <span id="modelProgPct">0%</span>
+      </div>
+      <div id="modelProgText" class="muted" style="margin-top:6px"></div>
+    </div>
     <button class="btn big" id="loadModelBtn" onclick="loadModels(true).catch(function(){})">載入 AI 模型（首次共約 38MB，建議用 Wi-Fi）</button>
     <div class="row hidden" id="modelCancelRow" style="margin-top:8px">
       <button class="btn ghost" onclick="cancelLoad()">取消載入</button>
     </div>
     <div class="row hidden" id="modelFailRow" style="margin-top:8px">
+      <button class="btn" onclick="loadModels(true).catch(function(){})">重試載入</button>
       <button class="btn ghost" onclick="clearCacheAndRetry()">清除快取並重新載入</button>
       <button class="btn ghost" onclick="copyErrorInfo(this)">複製錯誤資訊</button>
     </div>
@@ -603,12 +613,10 @@ function renderLoadProgress(){
     txt+="："+mb(ls.stageGot)+" / "+mb(ls.stageSize)+" MB（"+pct+"%）";
     if(ls.stageGot>0&&ls.stageGot<ls.stageSize)
       txt+="・約 "+mb(ls.stageGot/stageElapsed)+" MB/s";
-    var overall=Math.min(100,Math.round((ls.base+ls.stageGot)/SIZE_TOTAL*100));
-    $("modelProg").value=overall;
-    txt+="・總進度 "+overall+"%";
-  }else{
-    $("modelProg").removeAttribute("value");
   }
+  var overall=Math.min(100,Math.round((ls.base+Math.min(ls.stageGot,ls.stageSize||0))/SIZE_TOTAL*100));
+  $("modelProg").value=overall;
+  $("modelProgPct").textContent=overall+"%";
   txt+="・已等待 "+elapsed+" 秒";
   if(ls.note)txt+="・"+ls.note;
   $("modelProgText").textContent=txt;
@@ -833,7 +841,7 @@ function cancelLoad(){
   if(loadAbort)loadAbort.abort();
 }
 function errorReportText(){
-  var lines=["跳躍檢測・AI 模型載入錯誤資訊",
+  var lines=["Hank Motion Lab VBT・AI 模型載入錯誤資訊",
     "時間："+new Date().toISOString(),
     "瀏覽器："+navigator.userAgent,
     "網路狀態："+(navigator.onLine?"online":"offline")];
@@ -885,8 +893,8 @@ function loadModels(manual){
     if(mb3&&mb3.scrollIntoView)mb3.scrollIntoView({behavior:"smooth",block:"center"});
   }
   btn.disabled=true;btn.textContent="AI 模型載入中…（可先選項目）";
-  prog.classList.remove("hidden");prog.value=0;
-  $("modelProgText").classList.remove("hidden");
+  $("modelProgWrap").classList.remove("hidden");prog.value=0;
+  $("modelProgPct").textContent="0%";
   $("modelCancelRow").classList.remove("hidden");
   $("modelFailRow").classList.add("hidden");
   $("modelErrDetail").classList.add("hidden");
@@ -988,18 +996,18 @@ function loadModels(manual){
   .then(function(s){
     sessions=s;loadingModels=null;
     if(loadTick){clearInterval(loadTick);loadTick=null;}
-    prog.classList.add("hidden");$("modelProgText").classList.add("hidden");
+    $("modelProgWrap").classList.add("hidden");
     $("modelCancelRow").classList.add("hidden");$("modelFailRow").classList.add("hidden");
     btn.textContent="AI 模型已載入 ✓";btn.disabled=true;
-    st.textContent="模型就緒：可按「開始量測」即時量測。影像只在本機運算。"+
-      (loadRecovered.length?"（部分來源失敗已自動切換："+loadRecovered.join("；")+"）":"");
-    renderErrDetail();
+    st.textContent="模型就緒：可按「開始量測」即時量測。影像只在本機運算。";
+    /* 成功不顯示下載紀錄（loadLog 仍保留在記憶體，之後出問題可複製回報） */
+    $("modelErrDetail").innerHTML="";$("modelErrDetail").classList.add("hidden");
     return s;
   })
   .catch(function(err){
     loadingModels=null;
     if(loadTick){clearInterval(loadTick);loadTick=null;}
-    prog.classList.add("hidden");$("modelProgText").classList.add("hidden");
+    $("modelProgWrap").classList.add("hidden");
     $("modelCancelRow").classList.add("hidden");
     $("modelFailRow").classList.remove("hidden");
     btn.disabled=false;btn.textContent="重新載入 AI 模型（首次共約 38MB，建議用 Wi-Fi）";
